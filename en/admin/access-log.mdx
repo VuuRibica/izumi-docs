@@ -17,7 +17,7 @@ The **Access log** records who asked what, what was returned and what was refuse
 
 <Steps>
   <Step title="Open the log">
-    Click **Access log**. The columns are **Time**, **Person**, **Via**, **Action**, **Query**, **Results**, **Outcome** and **Duration**. **Via** says where the request came from: **MCP**, **Web**, **Preview**, **Web clip**, **Connected app (OAuth)**, **Push**, **Worker**, **System** or **Maintenance**. **Outcome** is **OK**, **Denied** or **Error**. The last column, **Actions**, opens the details of a row. The newest row is first. The screenshot leaves out the **Results** and **Duration** columns and the last column, so it stays readable.
+    Click **Access log**. The columns are **Time**, **Person**, **Via**, **Action**, **Query**, **Results**, **Outcome** and **Duration**. **Via** says where the request came from: **MCP**, **Web**, **Preview**, **Web clip**, **Connected app (OAuth)**, **Push**, **Agent**, **Worker**, **System** or **Maintenance**. **Outcome** is **OK**, **Denied** or **Error**. The last column, **Actions**, opens the details of a row. The newest row is first. The screenshot leaves out the **Results** and **Duration** columns and the last column, so it stays readable.
 
     <Frame>
       <img src="/images/en/tokens-and-log/05-access-log.png" alt="Izumi, Access log" />
@@ -50,6 +50,7 @@ The field and the button **Save settings** are described on the page [Companies,
 
 - The title and text of a document sent through the push API are never written. The external id, the domain, the source and the number of bytes are (see [Push API](/en/admin/push-api)).
 - The details on the web do not show the name of a token or the path of a removed file, only identifiers and fixed words (from the code).
+- Agent calls write ids and counts, never a path or a file name.
 
 ## Limits
 

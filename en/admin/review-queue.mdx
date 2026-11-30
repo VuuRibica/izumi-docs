@@ -13,6 +13,7 @@ A proposal is a note that an AI tool (or a person through their token) proposes 
 - A company admin is not automatically an editor. Only someone with the **Editor** role in that domain sees and decides its proposals (from the code: the review looks only at the editor role).
 - A proposer who is not an editor sees only their own proposals and can only withdraw them (**Withdraw**), not approve them (from the code).
 - A member without the editor role and without their own proposals sees an empty queue. Another person's proposal opens **Proposal not found**.
+- A company admin also sees a second tab in **Review queue**, **Deletions**: files that disappeared from the folder of a **Files from a folder** source. Nothing is deleted until the admin decides. See [Deletion requests](/en/admin/sources-upload#deletion-requests).
 
 <Info>
 A company admin who is not an editor does not see proposals. If a domain has no editor, its proposals wait until they expire. Give the **Editor** role to at least one person in every domain where AI tools may propose.

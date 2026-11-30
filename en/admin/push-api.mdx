@@ -9,6 +9,13 @@ The push API is for a system or a person that sends their own Markdown documents
 
 This page is more technical than the others: it has calls you send from your own system.
 
+## Push or upload?
+
+- **You have a file** (Word, Excel, PDF, CSV, a web page, Markdown, text): use upload. Send the file through the [file route](#send-files-from-a-folder) below, from the browser, or through the [agent](/en/admin/agent-on-a-server). The path is the id, and Izumi reads the format itself.
+- **A system makes the content** (an n8n flow writes a summary, a report or a note): use push. You send Markdown text and your own `external_id`.
+
+The comparison is on the page [Source: files from a folder](/en/admin/sources-upload#push-or-upload).
+
 ## Before you start
 
 - An Izumi account and the **Editor** role in the domain you send documents to.
@@ -73,6 +80,38 @@ The external id belongs to the person who sent it first, per company. The same i
 
 `DELETE /v1/push/documents/<external_id>?company=<company slug>` with no body. The id is URL-encoded in the path (`drive:abc/123` becomes `drive%3Aabc%2F123`). The answer is `202` with `status` `queued`. Only the owner of the id can remove it, while they are still an editor of the domain where the document is.
 
+## Send files from a folder
+
+The same token route also takes whole files, into a **Files from a folder** source with manual upload (from the code).
+
+- A company admin creates the source on the **Sources** page. The admin reads the source id from `GET /v1/companies/<company slug>/sources`, field `id`, while signed in.
+- You need a token with the `push` scope and the **editor** role in the domain of the source.
+
+`POST /v1/sources/<source id>/upload` is `multipart/form-data`. Each part is named `file` and its file name is the relative path (`Contracts/2026/contract.docx`). A part can also be a `.zip`, whose entry paths are the file paths.
+
+```
+curl -sS https://izumi.example.com/v1/sources/$SOURCE_ID/upload \
+  -H "Authorization: Bearer $IZUMI_TOKEN" \
+  -F "file=@export-1.zip;type=application/zip"
+```
+
+The answer is `202 Accepted` with `accepted` (path and domain) and `skipped` (path and reason). A file Izumi does not take is skipped, and the rest goes on. A plain upload only adds and updates, it never deletes.
+
+### Complete export
+
+When an export holds the whole folder, open a session, send one upload per zip with the same `?run=`, then close it. A missing file becomes a deletion request in **Review queue**, tab **Deletions**. Nothing is deleted on its own.
+
+| Route | Answer |
+|---|---|
+| `POST /v1/sources/<id>/snapshots` | `201` with `run_id` and `expires_at`. No body. |
+| `POST /v1/sources/<id>/upload?run=<run_id>` | As an upload, `202`. The files wait for the close. |
+| `POST /v1/sources/<id>/snapshots/<run_id>/close` | `202` with `status` `closing`. The comparison runs in the background. |
+| `POST /v1/sources/<id>/snapshots/<run_id>/cancel` | `200` with `status` `cancelled`. What was sent stays in as a plain upload. |
+
+- A session that is not closed within 24 hours (`expires_at`) is cancelled.
+- If something breaks in the middle, cancel the session. Nothing is compared.
+- An export only judges the documents the person behind the token may change, and only the top-level folders it contains.
+
 ## n8n
 
 In n8n use the HTTP Request node (from the install guide, not checked live).
@@ -95,6 +134,8 @@ Every accepted call writes one row in the **Access log**: the action `push.upser
 - A web clip token (`tb_clip_`) and a token without the push scope do not work for push. A browser session never opens push routes.
 - A token is valid for at most 90 days. After that, create a new one.
 - Deleting the "Push" source deletes all pushed documents of the company.
+- File upload: at most 50 MB per file (also inside a zip), 1000 parts and 256 MB per call, counting what a zip unpacks to. A zip of docx and pdf files fits about 128 MB. Unzip a bigger export and send it in several calls.
+- A source fed by the agent takes no upload with a token.
 
 ## Troubleshooting
 
@@ -108,3 +149,7 @@ The error body is `{"error": {"code": "...", "message": "..."}}`.
 - `413 too_large`: more than 1 MiB of Markdown or a body over 1.5 MiB.
 - `429 rate_limited`: more than 60 calls per minute. Wait `retry_after_s` from the answer.
 - The source card shows the raw key `sources.kind.push` instead of "Push". This is a display bug in Izumi up to 0.5.7, the source works normally. From 0.5.8 the card shows "Push" (notes and AIOS app sources also have their own names).
+- `404 not_found` on upload: the same answer for a source you may not use, a source that is not a manual upload source, and a session that is not yours, is closed, cancelled or expired.
+- `409 agent_fed_source`: the agent feeds this source. Send the files to a manual upload source.
+- `400 invalid_input` with `reason` `empty_snapshot` on close: the session holds no accepted file, but the source has documents. Nothing is compared and the session stays open. Cancel it or send the files.
+- `413 too_large` on upload: the call is over 256 MB, counting the unpacked zip. Inside a session nothing is written, so cancel the session.

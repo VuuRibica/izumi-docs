@@ -13,6 +13,9 @@ This page says what is deleted when you remove something, what stays and how lon
 |---|---|---|---|
 | You delete a source (**Delete source**) | The source and all documents it imported, with the text and the search index. It cannot be undone. | Files in the outside system (Drive, SharePoint). Rows in the access log. | Live (Drive, Upload, Push, Web clip, SharePoint) |
 | A file disappears from the outside source | The document is removed at the next import (outcome **Removed** in the **Import report**). | The log entry. | From the code |
+| A file disappears from the folder (agent or complete export) | Nothing on its own. A request appears in **Review queue**, tab **Deletions**. The document stays in search until an admin decides. | The document. | From the code |
+| An admin clicks **Delete from Izumi** in **Deletions** | That document, after the confirmation. | Other documents of the source. | From the code |
+| You revoke the agent's pairing (**Revoke pairing**) | Nothing. The agent can no longer send files. | The source and all documents. | From the code |
 | You change the import rules so that a file is no longer included | The document is removed at the next import. The confirmation **Save the rules?** tells you in advance how many documents are removed. | The file in the outside system. | Live (confirmation), from the code (removal) |
 | You remove a member (**Remove**) | The membership in the company and all their roles. | The person's account and all documents they added. | From the dialog text and the install guide |
 | You revoke a token (**Revoke**) | The token stops working at once. | The log entries about its use. | Live |

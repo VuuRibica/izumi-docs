@@ -9,6 +9,13 @@ Push API je za sistem ili osobu koja šalje svoje Markdown dokumente u Izumi spo
 
 Ova stranica je tehničkija od ostalih: ima pozive koje šaljete iz svog sistema.
 
+## Push ili upload?
+
+- **Imate fajl** (Word, Excel, PDF, CSV, web stranicu, Markdown, tekst): koristite upload. Fajl pošaljete [rutom za fajlove](#pošaljite-fajlove-iz-foldera) niže, iz pregledača ili [agentom](/sr/admin/agent-na-serveru). Putanja je id, a Izumi sam čita format.
+- **Sistem pravi sadržaj** (n8n tok piše sažetak, izveštaj ili belešku): koristite push. Šaljete Markdown tekst i svoj `external_id`.
+
+Poređenje je na stranici [Izvor: fajlovi iz foldera](/sr/admin/izvori-upload#push-ili-upload).
+
 ## Pre nego što počnete
 
 - Nalog u Izumiju i uloga **urednika** u domenu u koji šaljete dokumente.
@@ -73,6 +80,38 @@ Spoljni id pripada osobi koja ga je prva poslala, po firmi. Isti id opet je ažu
 
 `DELETE /v1/push/documents/<external_id>?company=<slug firme>` bez tela. Id je URL-kodiran u putanji (`drive:abc/123` postaje `drive%3Aabc%2F123`). Odgovor je `202` sa `status` `queued`. Uklanja samo vlasnik id-a, dok je još urednik domena u kome je dokument.
 
+## Pošaljite fajlove iz foldera
+
+Ista ruta sa tokenom prima i cele fajlove, u izvor **Fajlovi iz foldera** sa ručnim uploadom (iz koda).
+
+- Admin firme pravi izvor na stranici **Izvori**. Id izvora čita iz `GET /v1/companies/<slug firme>/sources`, polje `id`, dok je prijavljen.
+- Treba vam token sa dozvolom `push` i uloga **urednika** u domenu izvora.
+
+`POST /v1/sources/<id izvora>/upload` je `multipart/form-data`. Svaki deo se zove `file`, a ime fajla je relativna putanja (`Ugovori/2026/ugovor.docx`). Deo može biti i `.zip`, čije su putanje unutra putanje fajlova.
+
+```
+curl -sS https://izumi.example.com/v1/sources/$SOURCE_ID/upload \
+  -H "Authorization: Bearer $IZUMI_TOKEN" \
+  -F "file=@izvoz-1.zip;type=application/zip"
+```
+
+Odgovor je `202 Accepted` sa `accepted` (putanja i domen) i `skipped` (putanja i razlog). Fajl koji Izumi ne prima se preskače, a ostatak ide dalje. Običan upload samo dodaje i menja, nikad ne briše.
+
+### Kompletan izvoz
+
+Kad izvoz sadrži ceo folder, otvorite sesiju, pošaljite jedan upload po zip fajlu sa istim `?run=`, pa je zatvorite. Fajl koji nedostaje postaje zahtev za brisanje u **Red za pregled**, kartica **Brisanja**. Ništa se ne briše samo.
+
+| Ruta | Odgovor |
+|---|---|
+| `POST /v1/sources/<id>/snapshots` | `201` sa `run_id` i `expires_at`. Bez tela. |
+| `POST /v1/sources/<id>/upload?run=<run_id>` | Kao upload, `202`. Fajlovi čekaju zatvaranje. |
+| `POST /v1/sources/<id>/snapshots/<run_id>/close` | `202` sa `status` `closing`. Poređenje ide u pozadini. |
+| `POST /v1/sources/<id>/snapshots/<run_id>/cancel` | `200` sa `status` `cancelled`. Poslato ostaje kao običan upload. |
+
+- Sesija koja se ne zatvori za 24 sata (`expires_at`) se otkazuje.
+- Ako nešto pukne u sredini, otkažite sesiju. Ništa se ne poredi.
+- Izvoz ocenjuje samo dokumente koje osoba iza tokena sme da menja, i samo foldere prvog nivoa koje sadrži.
+
 ## n8n
 
 U n8n koristite HTTP Request čvor (iz vodiča za instalaciju, nije provereno uživo).
@@ -95,6 +134,8 @@ Svaki prihvaćen poziv piše jedan red u **Log pristupa**: radnja `push.upsert` 
 - Token za web clip (`tb_clip_`) i token bez dozvole push ne rade za push. Sesija pregledača nikad ne otvara push rute.
 - Token važi najviše 90 dana. Posle toga napravite novi.
 - Brisanje izvora "Push" briše sve pushovane dokumente firme.
+- Upload fajlova: najviše 50 MB po fajlu (i u zip fajlu), 1000 delova i 256 MB po pozivu, računajući i ono što se raspakuje iz zip fajla. Zip sa docx i pdf fajlovima staje do oko 128 MB. Veći izvoz raspakujte i pošaljite u više poziva.
+- Izvor koji puni agent ne prima upload sa tokenom.
 
 ## Rešavanje problema
 
@@ -108,3 +149,7 @@ Telo greške je `{"error": {"code": "...", "message": "..."}}`.
 - `413 too_large`: više od 1 MiB Markdowna ili telo preko 1,5 MiB.
 - `429 rate_limited`: više od 60 poziva u minutu. Sačekajte `retry_after_s` iz odgovora.
 - Kartica izvora piše sirov ključ `sources.kind.push` umesto "Push". To je greška prikaza u Izumiju do 0.5.7, izvor radi normalno. Od 0.5.8 kartica piše "Push" (Beleške i izvori iz AIOS aplikacije takođe imaju svoje nazive).
+- `404 not_found` kod uploada: ista poruka za izvor koji ne smete da koristite, izvor koji nije ručni upload i sesiju koja nije vaša, zatvorena je, otkazana ili istekla.
+- `409 agent_fed_source`: izvor puni agent. Pošaljite fajlove u izvor sa ručnim uploadom.
+- `400 invalid_input` sa `reason` `empty_snapshot` pri zatvaranju: sesija nema nijedan primljen fajl, a izvor ima dokumente. Ništa se ne poredi, a sesija ostaje otvorena. Otkažite je ili pošaljite fajlove.
+- `413 too_large` kod uploada: poziv je preko 256 MB, računajući raspakovan zip. U sesiji se ništa ne upisuje, pa sesiju otkažite.

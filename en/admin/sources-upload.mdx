@@ -1,40 +1,43 @@
 ---
-title: "Source: upload"
-description: "Add documents by hand."
+title: "Source: files from a folder"
+description: "Add documents from a folder, by hand or through the agent."
 ---
 
 Checked on Izumi 0.5.7, 2026-11-21.
 
-An **Upload** source is for documents you upload by hand, from a folder or as files, with no connection to an outside system. This page also covers the **Web clip** source, installing the web clip extension and the policy text your people see in the extension.
+A **Files from a folder** source is for documents you have as files: Word, Excel, CSV, PDF, web pages, Markdown and text. You upload the files yourself from the browser, or the agent on the server that holds the shared folder sends them (see [Agent on a server](/en/admin/agent-on-a-server)). This page also covers the **Web clip** source, installing the web clip extension and the policy text your people see in the extension.
 
 ## Before you start
 
 - You must be a company admin.
-- The company must have at least one domain. Every uploaded file goes into the domain you choose.
-- `.md` and `.txt` files are accepted, or a `.zip` that contains them (from the code).
+- The company must have at least one domain. Every file of this source goes into the domain you choose.
+- `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.md` and `.txt` files are accepted, one by one or inside a `.zip` (from the code). They are read by the same parser as Google Drive and Microsoft 365.
 
-## Create an Upload source
+## Create the source
 
 <Steps>
   <Step title="Add a source">
-    Open **Sources** and click **Add source**. Choose the card **Upload** ("Upload Markdown (.md) and text (.txt) files from a folder."). The dialog **Upload a Markdown folder** opens.
+    Open **Sources** and click **Add source**. Choose the card **Files from a folder** ("Upload documents, spreadsheets, PDFs, web pages, Markdown and text files from a folder."). The dialog **Upload a folder of files** opens.
 
     <Frame>
-      <img src="/images/en/sources-upload/01-add-upload.png" alt="Izumi, Upload a Markdown folder dialog" />
+      <img src="/images/en/sources-upload/01-add-upload.png" alt="Izumi, Upload a folder of files dialog" />
     </Frame>
   </Step>
+  <Step title="Choose how the files arrive">
+    Under **How the files arrive** choose **Manual upload** ("You upload the files yourself from the browser.") or **Agent on a server** ("A small program on the server that holds the shared folder sends the changes by itself."). **Manual upload** is the default. The choice stays for the life of the source: a source fed by the agent takes no manual upload.
+  </Step>
   <Step title="Enter a name and choose a domain">
-    **Source name** has up to 120 characters, otherwise it says _"Enter a name (up to 120 characters)."_ The **Domain** list offers the domains of the company: "Every uploaded file goes to this domain. You can change it later." Click **Create source**. The message is _"The source was created. Add files under Rules and scope."_ The new card has the label **New**.
+    **Source name** has up to 120 characters, otherwise it says _"Enter a name (up to 120 characters)."_ The **Domain** list offers the domains of the company: "Every uploaded file goes to this domain. You can change it later." Click **Create source**. The message is _"The source was created. Add files under Rules and scope."_ For the agent the message is _"The source was created. Pair the agent under Rules and scope."_, then go on to [Agent on a server](/en/admin/agent-on-a-server).
   </Step>
   <Step title="Open Upload files">
-    Click **Rules and scope**. The section **Upload files** has the fields **Domain**, **Folder** and **Files**. The buttons for choosing a file are drawn by the browser, so their text follows the browser language, not the Izumi language.
+    Click **Rules and scope**. The section **Upload files** has the **Domain** list, the box **This is a complete export of the folder** and the buttons **Folder** and **Files**. The buttons for choosing a file are drawn by the browser, so their text follows the browser language, not the Izumi language.
 
     <Frame>
       <img src="/images/en/sources-upload/02-upload-files.png" alt="Izumi, Upload files section on the source card" />
     </Frame>
   </Step>
   <Step title="Upload">
-    Choose a folder or files. The upload starts at once. The message is for example _"Uploaded: 1, skipped: 0."_ After a few seconds the card shows the number of **Documents** and the state **OK**.
+    Choose a folder or files. The upload starts at once. Izumi sends a big folder in parts, and every zip on its own. The message is for example _"Uploaded: 12, skipped: 0."_ After a few seconds the card shows the number of **Documents** and the state **OK**.
 
     <Frame>
       <img src="/images/en/sources-upload/03-upload-done.png" alt="Izumi, upload finished" />
@@ -42,11 +45,71 @@ An **Upload** source is for documents you upload by hand, from a folder or as fi
   </Step>
 </Steps>
 
-The same file with the same path and changed content updates the existing document, it does not create a new one (checked live: the number of documents stayed the same). You change the domain of the source in the **Domain** list in the **Upload files** section: _"Domain saved. New files go there."_ Files that were already uploaded stay in the old domain (from the code).
+The path of a file in the folder is its id. The same file with the same path and changed content updates the existing document, it does not create a new one. A plain upload only adds and updates: a file missing from an upload is never deleted. You change the domain of the source in the **Domain** list in the **Upload files** section: _"Domain saved. New files go there."_ Files that were already uploaded stay in the old domain (from the code).
 
-### Deleting an Upload source
+Who sees these documents is set by the domain and the roles in Izumi. Access rights of the folder or the file share do not carry over into Izumi.
 
-The three-dot menu on the card has **Delete source**. The dialog **Delete the source?** says that the source and all its documents are removed and that this cannot be undone. Click **Delete**. The message is _"The source was deleted."_ The source and the documents are gone (checked live).
+### Deleting the source
+
+The three-dot menu on the card has **Delete source**. The dialog **Delete the source?** says that the source and all its documents are deleted and that this cannot be undone. Click **Delete**. The message is _"The source was deleted."_ The source and the documents are gone.
+
+## Complete export of the folder
+
+When you upload the whole folder, not just the new files, tell Izumi. Then Izumi compares the export with what it already has (from the code).
+
+<Steps>
+  <Step title="Mark it as a complete export">
+    In the **Upload files** section tick **This is a complete export of the folder**. Below it says: "Files that are missing from this export become deletion requests. An admin decides in the Review queue."
+  </Step>
+  <Step title="Upload the whole folder">
+    Choose the folder, or several zip files at once. Everything goes as one export. The message is for example _"Complete export sent: 240 accepted, 2 skipped. The comparison is running."_
+  </Step>
+  <Step title="Check the result">
+    The source card shows **Last complete export** with the date, so everyone knows how old the data is. Files that disappeared wait for a decision in **Review queue**, tab **Deletions**.
+  </Step>
+</Steps>
+
+What happens in the comparison:
+
+- A file that only moved or was renamed, with the same content, keeps its document and gets the new path. It is not a deletion request.
+- A file that was there and is gone now becomes a deletion request. Nothing is deleted on its own.
+- An export only judges the top-level folders it contains. An export of the folder `Sales` never creates requests for `HR`.
+- A file that arrived but was skipped (too large, no text) counts as present. Its document stays as it was.
+- Names with č, ć, š, ž and đ from a Mac and from Windows are matched as the same file, never as a deletion.
+- When the upload breaks halfway, Izumi cancels the export. The files already sent stay in as a plain upload, nothing is compared and nothing is deleted.
+
+## Deletion requests
+
+A file that disappears from the folder is not deleted from Izumi on its own. A company admin decides in **Review queue**, tab **Deletions** ("Files that disappeared from a folder. Nothing is deleted until you decide."). Requests come from a complete export and from the agent (from the code).
+
+<Steps>
+  <Step title="Open Deletions">
+    Click **Review queue**, then the tab **Deletions**. Only a company admin sees the tab. The number on the tab says how many requests wait. The list refreshes by itself every 30 seconds.
+  </Step>
+  <Step title="Decide on one file">
+    The row shows the path, the source, the date and the reason: **Gone from the folder** or **Moved out of the source's scope**. **Keep** keeps the document. **Delete from Izumi** asks _"Delete "&lt;path&gt;" from Izumi? The document leaves search."_ and deletes it once you confirm.
+  </Step>
+  <Step title="Decide on a group">
+    More than 10 vanished files from one export or one agent run arrive as one group. Click **Review the files**. No file is ticked in advance. Ticked files are deleted, unticked files stay, and **select all** ticks them all. The button names the result, for example **Delete 15, keep 5**. The message is for example _"Deleted: 15, kept: 5."_
+  </Step>
+</Steps>
+
+While a request waits, the document stays in search. A file that comes back to the folder, or that you upload again, withdraws its request by itself. A kept document gets no new requests, and the admin can still delete it later.
+
+## Push or upload?
+
+Both add documents from outside. The rule is simple:
+
+- **You have a file** (Word, Excel, PDF, CSV, a web page, Markdown, text): use upload. Here from the browser, through the [token route](/en/admin/push-api#send-files-from-a-folder) from your own system, or through the [agent](/en/admin/agent-on-a-server) from a shared folder. The path of the file is its id, and Izumi reads the format itself.
+- **A system makes the content** (an n8n flow writes a summary, a report or a note): use [push](/en/admin/push-api). You send Markdown text and your own id, and you can also remove a single document.
+
+| | Upload | Push |
+|---|---|---|
+| What you send | Files or a zip | Markdown text in JSON |
+| Document id | The file path | Your `external_id` |
+| Domain | The domain of the source | The domain you name in the call |
+| Removing | A complete export, then a decision in **Deletions** | A `DELETE` call |
+| Size | Up to 50 MB per file | Up to 1 MiB of Markdown per document |
 
 ## The Web clip source
 
@@ -100,15 +163,21 @@ The extension is not in the extension store. The administrator sets it up, and e
 
 ## Limits
 
-- Upload accepts `.md`, `.txt` and a `.zip` that contains them. Other kinds are skipped and counted in "skipped" (from the code).
-- At most 50 MB per file, 1000 files per upload, 10000 entries from zip files and 256 MiB in total in one upload (from the code).
-- The path of a file is its outside id in the source. The same name with the same path updates the document.
+- `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.htm`, `.md`, `.markdown` and `.txt` are accepted, and a `.zip` that contains them. Other kinds are skipped and counted in "skipped" (from the code).
+- At most 50 MB per file, also for every file inside a zip.
+- One upload holds at most 256 MB, counting what a zip unpacks to. Word and PDF files hardly shrink in a zip, so a zip of docx and pdf files fits about 128 MB. For a bigger export, unzip it and pick the folder: a folder is sent in parts.
+- A complete export that is not finished within 24 hours is cancelled. The files already sent stay in as a plain upload.
+- A source fed by the agent takes no manual upload, and a manual upload source takes no agent.
+- The path of a file is its id in the source. The same name with the same path updates the document.
 - A web clip is not deleted one by one. The whole **Web clip** source is deleted.
 
 ## Troubleshooting
 
-- _"The upload is too large. Send fewer or smaller files."_ Send fewer files at once (from the code).
-- _"The files could not be read. Send .md, .txt or .zip files."_ The file is not in a supported format (from the code).
+- _"The upload is too large. One upload holds at most 256 MB, counting what a zip unpacks to, and each file at most 50 MB. For a bigger export, unzip it and pick the folder: a folder is sent in parts."_ Do exactly that: unzip and pick the folder.
+- _"The files could not be read. Send .docx, .xlsx, .csv, .pdf, .html, .md, .txt or .zip files."_ The file is not in a supported format.
 - _"The upload failed. Try again."_ A general error. Repeat the upload.
+- _"The upload failed, so the complete export session was cancelled. The files already sent were added as a plain upload. Nothing was compared or deleted."_ Repeat the whole complete export.
+- _"The upload failed and the complete export session could not be cancelled. It ends by itself after 24 hours."_ Nothing is compared. Repeat the export later.
+- _"No file was accepted, so nothing was compared. The session was cancelled."_ The export was empty or every file was skipped. An empty export never marks everything as gone.
 - The card still says **New** and 0 documents after the first upload. Once we saw a card not refreshing for almost half a minute, and only the second uploaded file helped. We did not check whether reloading the page is enough.
 - The **Web clip** source does not exist. It appears only after the first clip in the company.

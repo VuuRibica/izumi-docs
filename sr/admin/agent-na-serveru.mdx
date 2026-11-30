@@ -1,0 +1,178 @@
+---
+title: "Agent na serveru"
+description: "Neka Izumi sam prati deljeni folder na vašem serveru."
+---
+
+<Note>Ova stranica opisuje Izumi 0.7.1 i agenta 1.0.1, prema kodu.</Note>
+
+Agent je mali program na serveru na kome je deljeni folder. Na svakih 15 minuta pogleda folder i pošalje Izumiju nove, izmenjene, premeštene i nestale fajlove. Puni jedan izvor **Fajlovi iz foldera** (iz koda).
+
+- Radi kao Windows servis ili kao Docker kontejner (Synology, QNAP, Linux).
+- Folder samo čita. Nikad ne piše, ne briše i ne menja fajlove na disku.
+- Priča samo sa vašim Izumijem, samo preko HTTPS-a, i nikad obrnuto: na serveru ne otvarate nijedan port. Ne šalje telemetriju.
+- Fajl koji nestane iz foldera ne briše se iz Izumija sam. Postaje zahtev za brisanje, a odlučuje admin (vidi [Zahtevi za brisanje](/sr/admin/izvori-upload#zahtevi-za-brisanje)).
+- Svi fajlovi idu u domen izvora. Prava pristupa iz deljenog foldera se ne prenose u Izumi.
+
+## Pre nego što počnete
+
+- Morate biti admin firme.
+- Napravite izvor **Fajlovi iz foldera** sa izborom **Agent na serveru** (vidi [Izvor: fajlovi iz foldera](/sr/admin/izvori-upload#napravite-izvor)).
+- Server koji vidi deljeni folder i sme da otvori HTTPS vezu ka adresi Izumija.
+- Windows: konzola otvorena kao administrator. Za folder na drugom računaru (`\\server\deljeno`) i nalog servisa koji sme da čita taj folder.
+- Docker: Docker na serveru i putanja do foldera.
+
+## Napravite kod za uparivanje
+
+<Steps>
+  <Step title="Otvorite karticu agenta">
+    Na stranici **Izvori** otvorite izvor i kliknite **Pravila i opseg**. Odeljak **Agent na serveru** kaže _"Agent još nije uparen."_
+  </Step>
+  <Step title="Napravite kod">
+    Kliknite **Napravi kod za uparivanje**. Pojavljuje se **Kod za uparivanje** u obliku `XXXX-XXXX`: "Kod važi do &lt;vreme&gt; i može da se upotrebi jednom. Prikazan je samo sada." Kod važi 15 minuta.
+  </Step>
+  <Step title="Kopirajte komandu">
+    Ispod koda su **Windows komanda** i **Docker komanda**, već sa adresom vašeg Izumija i kodom. **Preuzmi agenta** ima linkove **Windows (.exe)**, **Docker amd64 (.tar)** i **Docker arm64 (.tar)**. Paketi stižu sa vašeg Izumija, ne sa drugog servera.
+  </Step>
+</Steps>
+
+Kartica se sama osvežava dok je kod prikazan. Kad agent upotrebi kod, kod nestaje sa kartice. Istekao kod javlja _"Kod je istekao. Napravite novi."_
+
+## Instalirajte na Windows
+
+<Steps>
+  <Step title="Preuzmite agenta">
+    Preuzmite **Windows (.exe)** na server. To je jedan fajl, `izumi-agent-windows-amd64.exe`, bez ičega drugog za instalaciju. Komanda na kartici ga zove `izumi-agent.exe`, pa ga tako preimenujte.
+  </Step>
+  <Step title="Otvorite konzolu kao administrator">
+    Desni klik na PowerShell, **Pokreni kao administrator**. Bez toga agent javlja _"Otvorite konzolu kao administrator (desni klik, Pokreni kao administrator) i pokrenite komandu ponovo."_
+  </Step>
+  <Step title="Pokrenite komandu">
+    Nalepite **Windows komanda** i zamenite `D:\YOUR-SHARED-FOLDER` punom putanjom foldera:
+
+    ```
+    izumi-agent.exe install --url https://izumi.example.com --code ABCD-EFGH --root "D:\Deljeno"
+    ```
+
+    Za folder na drugom računaru dodajte `--user` sa nalogom servisa, na primer `--root "\\fs01\deljeno" --user "FIRMA\svc-izumi"`. Agent pita lozinku naloga u konzoli, nikad je ne uzima iz komande.
+  </Step>
+  <Step title="Proverite">
+    Poruka je _"Servis Izumi Agent je instaliran i pokrenut. Proverite ga komandom izumi-agent.exe status."_ Kartica u Izumiju prvo kaže _"Agent je uparen. Čeka se prvi izveštaj."_, a posle prvog prolaza _"Agent radi."_ sa **Poslednji izveštaj** i **Verzija agenta**.
+  </Step>
+</Steps>
+
+Šta install radi (iz koda):
+
+- Kopira agenta u `C:\Program Files\Izumi Agent` i pravi servis **Izumi Agent** (ime servisa `IzumiAgent`).
+- Stanje agenta (uparivanje, log) čuva u `C:\ProgramData\Izumi Agent`. Log je u podfolderu `logs`.
+- Kod troši tek kad sve ostalo prođe: provere, nalog i lozinka, kopija, servis. Greška pre toga ne troši kod.
+
+Nalog servisa (`--user`):
+
+- Bez `--user` servis radi kao LocalSystem. LocalSystem ne može da čita deljene foldere na drugim računarima, pa putanja `\\server\...` traži `--user`.
+- Prima lokalni ili domenski nalog (`.\svc-izumi`, `FIRMA\svc-izumi`, `svc-izumi@firma.local`), grupni upravljani nalog servisa (gMSA, `FIRMA\gmsa-izumi$`) i `NT AUTHORITY\NetworkService` ili `NT AUTHORITY\LocalService`.
+- Običnom nalogu agent sam daje pravo "Log on as a service" i odmah proverava lozinku.
+- gMSA nema lozinku, pa mu agent pravo ne daje. Dodelite "Log on as a service" sami, na primer GPO-om, pre install komande.
+
+## Instalirajte u Docker
+
+<Steps>
+  <Step title="Preuzmite i učitajte sliku">
+    Preuzmite **Docker amd64 (.tar)** ili **Docker arm64 (.tar)**, prema procesoru servera. Učitajte je:
+
+    ```
+    docker load -i izumi-agent-linux-amd64.tar
+    ```
+  </Step>
+  <Step title="Pokrenite kontejner">
+    Nalepite **Docker komanda** i zamenite `/YOUR-SHARED-FOLDER` putanjom foldera na serveru:
+
+    ```
+    docker run -d --restart unless-stopped -v /volume1/deljeno:/share:ro -v izumi-agent:/state -e IZUMI_URL=https://izumi.example.com -e IZUMI_PAIRING_CODE=ABCD-EFGH izumi-agent:1.0.1
+    ```
+
+    Folder je montiran samo za čitanje (`:ro`). Volumen `izumi-agent` čuva uparivanje i log.
+  </Step>
+  <Step title="Proverite">
+    Kartica u Izumiju prvo kaže _"Agent je uparen. Čeka se prvi izveštaj."_, a posle prvog prolaza _"Agent radi."_ Log vidite sa `docker logs` i u volumenu stanja.
+  </Step>
+</Steps>
+
+- Proverite putanju pre pokretanja. Docker za putanju koja ne postoji sam napravi prazan folder. Na novom izvoru kartica tada kaže _"Agent radi."_, a dokumenata nema.
+- Agent u kontejneru radi kao korisnik `65532`. Fajlovi u folderu moraju biti čitljivi tom korisniku.
+- Proxy: `-e HTTPS_PROXY=...`. Privatni CA: `-e IZUMI_CA_FILE=<putanja do pem fajla u kontejneru>`. Na Windowsu je to `--ca-file <pem>`.
+
+## Šta agent šalje
+
+- Fajlove koje Izumi prima (`.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.md`, `.txt` i ostale iz [Izvor: fajlovi iz foldera](/sr/admin/izvori-upload)). Listu dobija od Izumija, pa nov format ne traži novog agenta.
+- Šalje samo nove i izmenjene fajlove. Izmenu prepoznaje po sadržaju, ne po datumu.
+- Preskače sistemske i privremene fajlove: `~$*`, `*.tmp`, `Thumbs.db`, `desktop.ini`, `.DS_Store`, `$RECYCLE.BIN`, `#recycle`, `@eaDir`, `.snapshot`, `System Volume Information`.
+- Ne prati linkove: simbolički link, junction i prečica do drugog foldera se ne čitaju.
+- Prvi prolaz ide oko 6 fajlova u sekundi. Folder od 50.000 fajlova traje oko 4 sata. Posle toga idu samo promene.
+
+## Stanja na kartici
+
+Dokumenti ostaju u pretrazi u svakom stanju. Nijedno stanje ne pravi zahteve za brisanje.
+
+| Kartica kaže | Šta znači |
+|---|---|
+| _Agent još nije uparen._ | Kod nije upotrebljen. |
+| _Agent je uparen. Čeka se prvi izveštaj._ | Agent je uparen, prvi prolaz još nije stigao. |
+| _Agent radi._ | Sve je u redu. |
+| _Agent radi. Nepročitani folderi: N. Zaključani fajlovi: N._ | Liste su ispod, u **Nepročitani folderi** i **Zaključani fajlovi**. |
+| _Agent se nije javio tokom tri intervala. Dokumenti ostaju pretraživi._ | Nema izveštaja tri intervala. Izumi proverava na svakih 5 minuta. |
+| _Verzija agenta je zastarela. Agent ne šalje fajlove dok se ne ažurira. Dokumenti ostaju pretraživi._ | Vidi [Ažuriranja](#ažuriranja). |
+| _Uparivanje je prekinuto. Napravite novi kod za uparivanje._ | Neko je kliknuo **Prekini uparivanje**. |
+| _Izvor je pauziran. Agent nastavlja sam kad nastavite izvor._ | Izvor je pauziran. Agent čuva uparivanje. |
+| _Agent ne vidi folder jer putanja ne postoji._ | Putanja je pogrešna ili disk nije povezan. |
+| _Agent nema pravo da čita folder._ | Nalog servisa ili korisnik kontejnera nema pravo čitanja. |
+| _Putanja koju agent čita nije folder._ | `--root` ili montirana putanja pokazuje na fajl. |
+| _Folder je prazan, a izvor ima dokumente. Proverite da li je deljeni folder povezan._ | Prazan folder se ne šalje, da se ne bi sve označilo kao nestalo. |
+| _Deljeni folder ima previše fajlova za jedan izvor (najviše 200.000). Podelite ga na više izvora._ | Ništa se ne šalje dok folder ne bude manji. |
+| _Agent ne može da pročita folder._ | Drugi razlog. Pogledajte log agenta. |
+
+- **Nepročitani folderi**: agent nije mogao da otvori folder. Dokumenti iz tog foldera ostaju i ne postaju zahtevi za brisanje.
+- **Zaključani fajlovi**: fajl je otvoren na nečijem računaru (na primer Excel) ili ga agent nije mogao otvoriti iz drugog razloga. Šalje se u sledećem prolazu i nikad se ne računa kao nestao.
+- Isto stanje vidi i admin na mapi **Struktura i zdravlje**, na kartici domena.
+
+## Ponovo uparite ili prekinite uparivanje
+
+- **Upari ponovo** pravi nov kod. Na Windowsu, kao administrator, pokrenite `izumi-agent.exe pair --url <adresa Izumija> --code <kod> --root <folder>`. Servis koristi novo uparivanje od sledećeg prolaza, a odmah posle `Restart-Service IzumiAgent`. U Dockeru pokrenite kontejner ponovo sa novim `IZUMI_PAIRING_CODE`.
+- Novo uparivanje gasi stari ključ agenta na serveru.
+- **Prekini uparivanje** pita **Prekinuti uparivanje?**: "Agent više ne može da šalje fajlove. Dokumenti ostaju. Novi kod ga ponovo uparuje." Ništa se ne briše.
+
+## Ažuriranja
+
+- Agent prima ažuriranja samo od Izumija sa kojim je uparen.
+- Izumi prima trenutnu i prethodnu verziju agenta. Agent noviji od Izumija takođe radi. Samo agent stariji od prethodne verzije dobija _"Verzija agenta je zastarela."_ i ne šalje fajlove.
+- Windows: agent se ažurira sam, za jedan do dva intervala posle nadogradnje Izumija. Pre zamene proverava potpis i kontrolni zbir paketa. Servis se sam pokreće ponovo.
+- Docker: kartica kaže _"Nova verzija je dostupna: &lt;verzija&gt;."_ i daje **Komanda za učitavanje slike**. Preuzmite novu sliku, učitajte je, uklonite kontejner i pokrenite ga istom `docker run` komandom, sa `izumi-agent:&lt;verzija&gt;` na kraju. Volumen stanja čuva uparivanje.
+
+## Uklonite agenta
+
+- Windows, kao administrator: `izumi-agent.exe uninstall`. Folder stanja ostaje (uparivanje i log). Ako agent više ne treba, kliknite **Prekini uparivanje** i obrišite `C:\ProgramData\Izumi Agent`.
+- Docker: uklonite kontejner i volumen `izumi-agent`, pa kliknite **Prekini uparivanje**.
+- Dokumente uklanja samo **Obriši izvor**.
+
+## Ograničenja
+
+- Windows paket je za 64-bitni Windows (amd64). Docker slike su za amd64 i arm64.
+- Jedan izvor ima najviše 200.000 fajlova. Svaki fajl najviše 50 MB.
+- Jedan izvor, jedan folder, jedan domen. Za više domena napravite više izvora.
+- Agent šalje na svakih 15 minuta. Interval se ne menja na kartici.
+- Fajl sa putanjom dužom od 1024 znaka ili sa prelomom reda u imenu se preskače i beleži u log.
+- Dok agent šalje jedan fajl, čuvanje tog fajla u Officeu može da javi da je fajl u upotrebi. Sačuvajte ponovo.
+- Dokument iz foldera nema vlasnika iz Windowsa. Autor nije osoba iz Izumija.
+
+## Rešavanje problema
+
+- _"Uparivanje nije uspelo: kod nije važeći ili je istekao. Napravite novi kod u delu Pravila i opseg."_ Kod važi 15 minuta i jednom. Napravite nov.
+- _"Adresa Izumija mora da počinje sa https://."_ Popravite `--url`.
+- _"Folder na drugom računaru (\\server\deljeno) traži --user: ..."_ Dodajte `--user` sa nalogom koji sme da čita folder.
+- _"Nalog ... ne može da se prijavi kao servis (lozinka ili pravo prijave): ..."_ Pogrešna lozinka, ili gMSA nema pravo "Log on as a service". Dodelite ga GPO-om.
+- _"Servis Izumi Agent je već instaliran. Prvo pokrenite: izumi-agent.exe uninstall"_ Uklonite servis, pa instalirajte ponovo.
+- Kartica kaže da se agent nije javio, a servis radi. Pogledajte log agenta (`C:\ProgramData\Izumi Agent\logs` ili `docker logs`). Odgovor 400 u logu znači da Izumi odbija prolaz, a red u logu kaže zašto.
+- Agent posle ponovnog uparivanja nije uparen, a log kaže da stanje nije moglo da se upiše. Kod je potrošen, a stari ključ ugašen. Napravite nov kod i uparite ponovo.
+- Ažuriranje je odbijeno (potpis, kontrolni zbir ili provera verzije). Agent pamti odbijenu verziju i ne pokušava je ponovo dok ne stigne novija. Za nov pokušaj obrišite `update-refused.json` u folderu stanja, ili instalirajte agenta ponovo. Greška mreže se ne pamti, pa sledeći interval pokušava ponovo.
+- Log kaže "update failed and the old build was not put back: the agent's binary is missing; install the agent again". U `C:\Program Files\Izumi Agent` preimenujte `izumi-agent.exe.old` nazad u `izumi-agent.exe` i pokrenite servis, ili instalirajte agenta ponovo.
+- Agent pokrenut iz konzole (`run`) se ažurirao i ugasio sa _"Agent je ažuriran na &lt;verzija&gt;. Pokrenite ga ponovo."_ Pokrenite ga ponovo. Servis to radi sam.
+- Docker: kontejner ne prihvata kod. Odbijen kod agent pamti i ne šalje ga ponovo. Pokrenite kontejner sa novim kodom.

@@ -17,7 +17,7 @@ Provereno na Izumi 0.5.7, 2026-11-21.
 
 <Steps>
   <Step title="Otvorite log">
-    Kliknite **Log pristupa**. Kolone su **Vreme**, **Osoba**, **Putem**, **Radnja**, **Upit**, **Rezultata**, **Ishod** i **Trajanje**. **Putem** kaže odakle je zahtev došao: **MCP**, **Veb**, **Pregled**, **Veb isečak**, **Povezana aplikacija (OAuth)**, **Slanje**, **Obrada**, **Sistem** ili **Održavanje**. **Ishod** je **U redu**, **Odbijeno** ili **Greška**. Poslednja kolona, **Radnje**, otvara detalje reda. Najnoviji red je prvi. Slika izostavlja kolone **Rezultata** i **Trajanje** i poslednju kolonu, da ostane čitljiva.
+    Kliknite **Log pristupa**. Kolone su **Vreme**, **Osoba**, **Putem**, **Radnja**, **Upit**, **Rezultata**, **Ishod** i **Trajanje**. **Putem** kaže odakle je zahtev došao: **MCP**, **Veb**, **Pregled**, **Veb isečak**, **Povezana aplikacija (OAuth)**, **Slanje**, **Agent**, **Obrada**, **Sistem** ili **Održavanje**. **Ishod** je **U redu**, **Odbijeno** ili **Greška**. Poslednja kolona, **Radnje**, otvara detalje reda. Najnoviji red je prvi. Slika izostavlja kolone **Rezultata** i **Trajanje** i poslednju kolonu, da ostane čitljiva.
 
     <Frame>
       <img src="/images/sr/tokens-and-log/05-access-log.png" alt="Izumi, Log pristupa" />
@@ -50,6 +50,7 @@ Polje i dugme **Sačuvaj podešavanja** su opisani na stranici [Kompanije, domen
 
 - Naslov i tekst dokumenta poslatog push API-jem se nikad ne upisuju. Upisuju se spoljni id, domen, izvor i broj bajtova (vidi [Push API](/sr/admin/push-api)).
 - Detalji na vebu ne prikazuju naziv tokena ni putanju uklonjenog fajla, samo identifikatore i fiksne reči (iz koda).
+- Pozivi agenta upisuju id-jeve i brojeve, nikad putanju ni ime fajla.
 
 ## Ograničenja
 

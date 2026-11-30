@@ -1,0 +1,178 @@
+---
+title: "Agent on a server"
+description: "Let Izumi follow a shared folder on your server by itself."
+---
+
+<Note>This page describes Izumi 0.7.1 and agent 1.0.1, from the code.</Note>
+
+The agent is a small program on the server that holds a shared folder. Every 15 minutes it looks at the folder and sends Izumi the new, changed, moved and vanished files. It feeds one **Files from a folder** source (from the code).
+
+- It runs as a Windows service or as a Docker container (Synology, QNAP, Linux).
+- It only reads the folder. It never writes, deletes or changes files on the share.
+- It talks only to your Izumi, only over HTTPS, and never the other way round: you open no port on the server. It sends no telemetry.
+- A file that disappears from the folder is not deleted from Izumi on its own. It becomes a deletion request and an admin decides (see [Deletion requests](/en/admin/sources-upload#deletion-requests)).
+- All files go into the domain of the source. Access rights of the shared folder do not carry over into Izumi.
+
+## Before you start
+
+- You must be a company admin.
+- Create a **Files from a folder** source with **Agent on a server** chosen (see [Source: files from a folder](/en/admin/sources-upload#create-the-source)).
+- A server that sees the shared folder and may open an HTTPS connection to the Izumi address.
+- Windows: a console opened as administrator. For a folder on another computer (`\\server\shared`), also a service account that may read that folder.
+- Docker: Docker on the server and the path to the folder.
+
+## Make a pairing code
+
+<Steps>
+  <Step title="Open the agent card">
+    On the **Sources** page open the source and click **Rules and scope**. The section **Agent on a server** says _"No agent is paired yet."_
+  </Step>
+  <Step title="Make the code">
+    Click **Make a pairing code**. A **Pairing code** appears in the form `XXXX-XXXX`: "The code is valid until &lt;time&gt; and works once. It is shown only now." The code is valid for 15 minutes.
+  </Step>
+  <Step title="Copy the command">
+    Below the code are the **Windows command** and the **Docker command**, already with your Izumi address and the code. **Download the agent** has the links **Windows (.exe)**, **Docker amd64 (.tar)** and **Docker arm64 (.tar)**. The packages come from your Izumi, not from another server.
+  </Step>
+</Steps>
+
+The card refreshes by itself while the code is shown. Once the agent uses the code, the code leaves the card. An expired code says _"The code has expired. Make a new one."_
+
+## Install on Windows
+
+<Steps>
+  <Step title="Download the agent">
+    Download **Windows (.exe)** to the server. It is one file, `izumi-agent-windows-amd64.exe`, with nothing else to install. The command on the card calls it `izumi-agent.exe`, so rename it to that.
+  </Step>
+  <Step title="Open the console as administrator">
+    Right click PowerShell, **Run as administrator**. Without that the agent says _"Open the console as administrator (right click, Run as administrator) and run the command again."_
+  </Step>
+  <Step title="Run the command">
+    Paste the **Windows command** and replace `D:\YOUR-SHARED-FOLDER` with the full path of the folder:
+
+    ```
+    izumi-agent.exe install --url https://izumi.example.com --code ABCD-EFGH --root "D:\Shared"
+    ```
+
+    For a folder on another computer add `--user` with the service account, for example `--root "\\fs01\shared" --user "COMPANY\svc-izumi"`. The agent asks for the account's password on the console and never takes it from the command.
+  </Step>
+  <Step title="Check">
+    The message is _"The Izumi Agent service is installed and started. Check it with izumi-agent.exe status."_ The card in Izumi first says _"The agent is paired. Waiting for its first report."_, and after the first run _"The agent is running."_ with **Last report** and **Agent version**.
+  </Step>
+</Steps>
+
+What install does (from the code):
+
+- It copies the agent to `C:\Program Files\Izumi Agent` and creates the service **Izumi Agent** (service name `IzumiAgent`).
+- It keeps the agent's state (pairing, log) in `C:\ProgramData\Izumi Agent`. The log is in the `logs` subfolder.
+- It uses the code only after everything else went through: checks, account and password, the copy, the service. An error before that does not use up the code.
+
+The service account (`--user`):
+
+- Without `--user` the service runs as LocalSystem. LocalSystem cannot read shared folders on other computers, so a `\\server\...` path needs `--user`.
+- It takes a local or domain account (`.\svc-izumi`, `COMPANY\svc-izumi`, `svc-izumi@company.local`), a group managed service account (gMSA, `COMPANY\gmsa-izumi$`), and `NT AUTHORITY\NetworkService` or `NT AUTHORITY\LocalService`.
+- For a normal account the agent grants the "Log on as a service" right itself and checks the password right away.
+- A gMSA has no password, so the agent does not grant it the right. Grant "Log on as a service" yourself, for example with a GPO, before the install command.
+
+## Install in Docker
+
+<Steps>
+  <Step title="Download and load the image">
+    Download **Docker amd64 (.tar)** or **Docker arm64 (.tar)**, to match the server's processor. Load it:
+
+    ```
+    docker load -i izumi-agent-linux-amd64.tar
+    ```
+  </Step>
+  <Step title="Start the container">
+    Paste the **Docker command** and replace `/YOUR-SHARED-FOLDER` with the folder's path on the server:
+
+    ```
+    docker run -d --restart unless-stopped -v /volume1/shared:/share:ro -v izumi-agent:/state -e IZUMI_URL=https://izumi.example.com -e IZUMI_PAIRING_CODE=ABCD-EFGH izumi-agent:1.0.1
+    ```
+
+    The folder is mounted read only (`:ro`). The `izumi-agent` volume keeps the pairing and the log.
+  </Step>
+  <Step title="Check">
+    The card in Izumi first says _"The agent is paired. Waiting for its first report."_, and after the first run _"The agent is running."_ You see the log with `docker logs` and in the state volume.
+  </Step>
+</Steps>
+
+- Check the path before you start. For a path that does not exist Docker creates an empty folder by itself. On a new source the card then says _"The agent is running."_ and there are no documents.
+- The agent in the container runs as user `65532`. The files in the folder must be readable for that user.
+- Proxy: `-e HTTPS_PROXY=...`. Private CA: `-e IZUMI_CA_FILE=<path to the pem file in the container>`. On Windows it is `--ca-file <pem>`.
+
+## What the agent sends
+
+- The files Izumi accepts (`.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.md`, `.txt` and the others in [Source: files from a folder](/en/admin/sources-upload)). It gets the list from Izumi, so a new format needs no new agent.
+- Only new and changed files. It sees a change by the content, not by the date.
+- It skips system and temp files: `~$*`, `*.tmp`, `Thumbs.db`, `desktop.ini`, `.DS_Store`, `$RECYCLE.BIN`, `#recycle`, `@eaDir`, `.snapshot`, `System Volume Information`.
+- It does not follow links: a symbolic link, a junction or a link to another folder is not read.
+- The first run goes at about 6 files per second. A folder of 50,000 files takes about 4 hours. After that only the changes go.
+
+## States on the card
+
+Documents stay in search in every state. No state creates deletion requests.
+
+| The card says | What it means |
+|---|---|
+| _No agent is paired yet._ | The code was not used. |
+| _The agent is paired. Waiting for its first report._ | The agent is paired, its first run has not arrived. |
+| _The agent is running._ | All is well. |
+| _The agent is running. Unreadable folders: N. Locked files: N._ | The lists are below, under **Unreadable folders** and **Locked files**. |
+| _The agent has not reported for three intervals. Documents stay searchable._ | No report for three intervals. Izumi checks every 5 minutes. |
+| _The agent version is out of date. The agent sends no files until it is updated. Documents stay searchable._ | See [Updates](#updates). |
+| _Pairing was revoked. Make a new pairing code._ | Someone clicked **Revoke pairing**. |
+| _The source is paused. The agent picks up again when you resume the source._ | The source is paused. The agent keeps its pairing. |
+| _The agent cannot see the folder because the path does not exist._ | The path is wrong or the drive is not connected. |
+| _The agent has no right to read the folder._ | The service account or the container user has no read right. |
+| _The path the agent reads is not a folder._ | `--root` or the mounted path points to a file. |
+| _The folder is empty, but the source has documents. Check that the share is connected._ | An empty folder is not sent, so that nothing is marked as gone. |
+| _The shared folder has too many files for one source (at most 200,000). Split it into several sources._ | Nothing is sent until the folder is smaller. |
+| _The agent cannot read the folder._ | Another reason. Check the agent log. |
+
+- **Unreadable folders**: the agent could not open a folder. Documents from that folder stay and do not become deletion requests.
+- **Locked files**: the file is open on someone's computer (Excel, for example) or the agent could not open it for another reason. It goes in a later run and never counts as gone.
+- A company admin sees the same state on the **Structure & health** map, on the domain card.
+
+## Pair again or revoke
+
+- **Pair again** makes a new code. On Windows, as administrator, run `izumi-agent.exe pair --url <Izumi address> --code <code> --root <folder>`. The service uses the new pairing from its next run, or at once after `Restart-Service IzumiAgent`. In Docker start the container again with the new `IZUMI_PAIRING_CODE`.
+- A new pairing turns off the agent's old key on the server.
+- **Revoke pairing** asks **Revoke pairing?**: "The agent can no longer send files. Documents stay. A new code pairs it again." Nothing is deleted.
+
+## Updates
+
+- The agent gets updates only from the Izumi it is paired with.
+- Izumi accepts the current and the previous agent version. An agent newer than Izumi works too. Only an agent older than the previous version gets _"The agent version is out of date."_ and sends no files.
+- Windows: the agent updates itself, within one or two intervals after Izumi is upgraded. Before the swap it checks the package's signature and checksum. The service starts again by itself.
+- Docker: the card says _"A new version is available: &lt;version&gt;."_ and gives the **Command to load the image**. Download the new image, load it, remove the container and start it with the same `docker run` command, ending in `izumi-agent:&lt;version&gt;`. The state volume keeps the pairing.
+
+## Remove the agent
+
+- Windows, as administrator: `izumi-agent.exe uninstall`. The state folder stays (pairing and log). If the agent is no longer needed, click **Revoke pairing** and delete `C:\ProgramData\Izumi Agent`.
+- Docker: remove the container and the `izumi-agent` volume, then click **Revoke pairing**.
+- Only **Delete source** removes the documents.
+
+## Limits
+
+- The Windows package is for 64-bit Windows (amd64). The Docker images are for amd64 and arm64.
+- One source holds at most 200,000 files. Each file at most 50 MB.
+- One source, one folder, one domain. For more domains make more sources.
+- The agent sends every 15 minutes. The interval cannot be changed on the card.
+- A file with a path longer than 1024 characters or a line break in its name is skipped and written to the log.
+- While the agent sends a file, saving that file in Office can say the file is in use. Save again.
+- A document from the folder has no Windows owner. Its author is not a person in Izumi.
+
+## Troubleshooting
+
+- _"Pairing failed: the code is not valid or has expired. Make a new code under Rules and scope."_ A code is valid for 15 minutes and once. Make a new one.
+- _"The Izumi address must start with https://."_ Fix `--url`.
+- _"A folder on another computer (\\server\shared) needs --user: ..."_ Add `--user` with an account that may read the folder.
+- _"The account ... cannot log on as a service (password or logon right): ..."_ A wrong password, or the gMSA has no "Log on as a service" right. Grant it with a GPO.
+- _"The Izumi Agent service is already installed. First run: izumi-agent.exe uninstall"_ Remove the service, then install again.
+- The card says the agent has not reported, but the service runs. Check the agent log (`C:\ProgramData\Izumi Agent\logs` or `docker logs`). A 400 answer in the log means Izumi refuses the run, and the log line says why.
+- After pairing again the agent is not paired, and the log says the state could not be written. The code is used up and the old key is off. Make a new code and pair again.
+- An update was refused (signature, checksum or version check). The agent remembers the refused version and does not try it again until a newer one appears. To try again, delete `update-refused.json` in the state folder, or install the agent again. A network error is not remembered, so the next interval tries again.
+- The log says "update failed and the old build was not put back: the agent's binary is missing; install the agent again". In `C:\Program Files\Izumi Agent` rename `izumi-agent.exe.old` back to `izumi-agent.exe` and start the service, or install the agent again.
+- An agent started from the console (`run`) updated itself and stopped with _"The agent updated itself to &lt;version&gt;. Start it again."_ Start it again. The service does this by itself.
+- Docker: the container does not take the code. The agent remembers a refused code and does not send it again. Start the container with a new code.

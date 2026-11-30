@@ -1,40 +1,43 @@
 ---
-title: "Izvor: upload"
-description: "Dodajte dokumente ručno."
+title: "Izvor: fajlovi iz foldera"
+description: "Dodajte dokumente iz foldera, ručno ili preko agenta."
 ---
 
 Provereno na Izumi 0.5.7, 2026-11-21.
 
-Izvor **Upload** je za dokumente koje otpremate ručno, iz foldera ili kao fajlove, bez veze sa spoljnim sistemom. Ova stranica pokriva i izvor **Web clip**, instalaciju proširenja za web clip i tekst politike koji vaši ljudi vide u proširenju.
+Izvor **Fajlovi iz foldera** je za dokumente koje imate kao fajlove: Word, Excel, CSV, PDF, web stranice, Markdown i tekst. Fajlove otpremate sami iz pregledača, ili ih šalje agent sa servera na kome je deljeni folder (vidi [Agent na serveru](/sr/admin/agent-na-serveru)). Ova stranica pokriva i izvor **Web clip**, instalaciju proširenja za web clip i tekst politike koji vaši ljudi vide u proširenju.
 
 ## Pre nego što počnete
 
 - Morate biti admin firme.
-- Firma mora imati bar jedan domen. Svaki otpremljeni fajl ide u domen koji izaberete.
-- Prihvataju se `.md` i `.txt` fajlovi, ili `.zip` koji ih sadrži (iz koda).
+- Firma mora imati bar jedan domen. Svaki fajl ovog izvora ide u domen koji izaberete.
+- Prihvataju se `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.md` i `.txt` fajlovi, pojedinačno ili u `.zip` fajlu (iz koda). Čita ih isti parser kao za Google Drive i Microsoft 365.
 
-## Napravite izvor Upload
+## Napravite izvor
 
 <Steps>
   <Step title="Dodajte izvor">
-    Otvorite **Izvori** i kliknite **Dodaj izvor**. Izaberite karticu **Upload** ("Otpremite Markdown (.md) i tekstualne (.txt) fajlove iz foldera."). Otvara se dijalog **Upload Markdown foldera**.
+    Otvorite **Izvori** i kliknite **Dodaj izvor**. Izaberite karticu **Fajlovi iz foldera** ("Otpremite dokumente, tabele, PDF-ove, web stranice, Markdown i tekstualne fajlove iz foldera."). Otvara se dijalog **Upload foldera sa fajlovima**.
 
     <Frame>
-      <img src="/images/sr/sources-upload/01-add-upload.png" alt="Izumi, dijalog Upload Markdown foldera" />
+      <img src="/images/sr/sources-upload/01-add-upload.png" alt="Izumi, dijalog Upload foldera sa fajlovima" />
     </Frame>
   </Step>
+  <Step title="Izaberite kako stižu fajlovi">
+    U delu **Kako stižu fajlovi** izaberite **Ručni upload** ("Fajlove otpremate sami iz pregledača.") ili **Agent na serveru** ("Mali program na serveru sa deljenim folderom šalje promene sam."). Podrazumevano je **Ručni upload**. Izbor ostaje za ceo život izvora: izvor koji puni agent ne prima ručni upload.
+  </Step>
   <Step title="Upišite naziv i izaberite domen">
-    **Naziv izvora** ima do 120 znakova, inače javlja _"Unesite naziv (do 120 znakova)."_ Lista **Domen** nudi domene firme: "Svaki otpremljeni fajl ide u ovaj domen. Domen možete promeniti kasnije." Kliknite **Napravi izvor**. Poruka je _"Izvor je napravljen. Fajlove dodajte u Pravila i opseg."_ Nova kartica ima oznaku **Novo**.
+    **Naziv izvora** ima do 120 znakova, inače javlja _"Unesite naziv (do 120 znakova)."_ Lista **Domen** nudi domene firme: "Svaki otpremljeni fajl ide u ovaj domen. Domen možete promeniti kasnije." Kliknite **Napravi izvor**. Poruka je _"Izvor je napravljen. Fajlove dodajte u Pravila i opseg."_ Za agenta poruka je _"Izvor je napravljen. Agenta uparite u delu Pravila i opseg."_, pa nastavite na [Agent na serveru](/sr/admin/agent-na-serveru).
   </Step>
   <Step title="Otvorite Upload fajlova">
-    Kliknite **Pravila i opseg**. Odeljak **Upload fajlova** ima polja **Domen**, **Folder** i **Fajlovi**. Dugmad za izbor fajla prikazuje pregledač, pa njihov tekst prati jezik pregledača, ne Izumija.
+    Kliknite **Pravila i opseg**. Odeljak **Upload fajlova** ima listu **Domen**, polje **Ovo je kompletan izvoz foldera** i dugmad **Folder** i **Fajlovi**. Dugmad za izbor fajla prikazuje pregledač, pa njihov tekst prati jezik pregledača, ne Izumija.
 
     <Frame>
       <img src="/images/sr/sources-upload/02-upload-files.png" alt="Izumi, odeljak Upload fajlova na kartici izvora" />
     </Frame>
   </Step>
   <Step title="Otpremite">
-    Izaberite folder ili fajlove. Otpremanje kreće odmah. Poruka je na primer _"Otpremljeno: 1, preskočeno: 0."_ Posle nekoliko sekundi kartica pokazuje broj **Dokumenata** i stanje **U redu**.
+    Izaberite folder ili fajlove. Otpremanje kreće odmah. Veliki folder Izumi šalje u delovima, a svaki zip ide posebno. Poruka je na primer _"Otpremljeno: 12, preskočeno: 0."_ Posle nekoliko sekundi kartica pokazuje broj **Dokumenata** i stanje **U redu**.
 
     <Frame>
       <img src="/images/sr/sources-upload/03-upload-done.png" alt="Izumi, otpremanje je završeno" />
@@ -42,11 +45,71 @@ Izvor **Upload** je za dokumente koje otpremate ručno, iz foldera ili kao fajlo
   </Step>
 </Steps>
 
-Isti fajl sa istom putanjom i izmenjenim sadržajem ažurira postojeći dokument, ne pravi novi (proveren uživo: broj dokumenata je ostao isti). Domen izvora menjate u listi **Domen** u odeljku **Upload fajlova**: _"Domen je sačuvan. Novi fajlovi idu u njega."_ Već otpremljeni fajlovi ostaju u starom domenu (iz koda).
+Putanja fajla u folderu je njegov id. Isti fajl sa istom putanjom i izmenjenim sadržajem ažurira postojeći dokument, ne pravi novi. Običan upload samo dodaje i menja: fajl koji nedostaje u uploadu se nikad ne briše. Domen izvora menjate u listi **Domen** u odeljku **Upload fajlova**: _"Domen je sačuvan. Novi fajlovi idu u njega."_ Već otpremljeni fajlovi ostaju u starom domenu (iz koda).
 
-### Brisanje izvora Upload
+Ko vidi ove dokumente određuju domen i uloge u Izumiju. Prava pristupa iz foldera ili deljenog diska se ne prenose u Izumi.
 
-Meni sa tri tačke na kartici ima **Obriši izvor**. Dijalog **Obrisati izvor?** kaže da se brišu izvor i svi njegovi dokumenti i da se ovo ne može poništiti. Kliknite **Obriši**. Poruka je _"Izvor je obrisan."_ Izvor i dokumenti nestaju (provereno uživo).
+### Brisanje izvora
+
+Meni sa tri tačke na kartici ima **Obriši izvor**. Dijalog **Obrisati izvor?** kaže da se brišu izvor i svi njegovi dokumenti i da se ovo ne može poništiti. Kliknite **Obriši**. Poruka je _"Izvor je obrisan."_ Izvor i dokumenti nestaju.
+
+## Kompletan izvoz foldera
+
+Kad otpremate ceo folder, a ne samo nove fajlove, recite to Izumiju. Tada Izumi poredi izvoz sa onim što već ima (iz koda).
+
+<Steps>
+  <Step title="Označite kompletan izvoz">
+    U odeljku **Upload fajlova** označite **Ovo je kompletan izvoz foldera**. Ispod piše: "Fajlovi koji nedostaju u ovom izvozu postaju zahtevi za brisanje. Admin odlučuje u Redu za pregled."
+  </Step>
+  <Step title="Otpremite ceo folder">
+    Izaberite folder, ili više zip fajlova odjednom. Sve ide kao jedan izvoz. Poruka je na primer _"Kompletan izvoz je poslat: primljeno 240, preskočeno 2. Poređenje je u toku."_
+  </Step>
+  <Step title="Pogledajte rezultat">
+    Kartica izvora pokazuje **Poslednji kompletan izvoz** sa datumom, da svi znaju koliko su podaci stari. Fajlovi koji su nestali čekaju odluku u **Red za pregled**, kartica **Brisanja**.
+  </Step>
+</Steps>
+
+Šta se dešava pri poređenju:
+
+- Fajl koji je samo premešten ili preimenovan, sa istim sadržajem, zadržava svoj dokument i dobija novu putanju. Nije zahtev za brisanje.
+- Fajl koji je bio, a sada ga nema, postaje zahtev za brisanje. Ništa se ne briše samo.
+- Izvoz ocenjuje samo foldere prvog nivoa koje sadrži. Izvoz foldera `Prodaja` nikad ne pravi zahteve za `HR`.
+- Fajl koji je stigao, ali je preskočen (prevelik, bez teksta), računa se kao prisutan. Njegov dokument ostaje kakav je bio.
+- Imena sa č, ć, š, ž i đ sa Mac-a i sa Windowsa se prepoznaju kao isti fajl, nikad kao brisanje.
+- Ako upload pukne na pola, Izumi otkaže izvoz. Poslati fajlovi ostaju kao običan upload, ništa se ne poredi i ništa se ne briše.
+
+## Zahtevi za brisanje
+
+Fajl koji nestane iz foldera ne briše se iz Izumija sam. Odlučuje admin firme u **Red za pregled**, kartica **Brisanja** ("Fajlovi koji su nestali iz foldera. Ništa se ne briše dok ne odlučite."). Zahtevi stižu iz kompletnog izvoza i od agenta (iz koda).
+
+<Steps>
+  <Step title="Otvorite Brisanja">
+    Kliknite **Red za pregled**, pa karticu **Brisanja**. Karticu vidi samo admin firme. Broj na kartici kaže koliko zahteva čeka. Lista se osvežava sama na svakih 30 sekundi.
+  </Step>
+  <Step title="Odlučite o jednom fajlu">
+    Red pokazuje putanju, izvor, datum i razlog: **Nestao iz foldera** ili **Premešten van opsega izvora**. **Zadrži** ostavlja dokument. **Obriši iz Izumija** pita _"Obrisati „&lt;putanja&gt;” iz Izumija? Dokument više neće biti u pretrazi."_ i briše ga posle potvrde.
+  </Step>
+  <Step title="Odlučite o grupi">
+    Više od 10 nestalih fajlova iz istog izvoza ili prolaza agenta stiže kao jedna grupa. Kliknite **Pregledaj fajlove**. Nijedan fajl nije označen unapred. Označeni fajlovi se brišu, neoznačeni ostaju, a **označi sve** označava sve. Dugme kaže ishod, na primer **Obriši 15, zadrži 5**. Poruka je na primer _"Obrisano: 15, zadržano: 5."_
+  </Step>
+</Steps>
+
+Dok zahtev čeka, dokument ostaje u pretrazi. Fajl koji se vrati u folder, ili ga ponovo otpremite, sam povlači svoj zahtev. Zadržan dokument ne dobija nove zahteve, a admin ga i dalje može obrisati kasnije.
+
+## Push ili upload?
+
+Oba puta dodaju dokumente spolja. Pravilo je jednostavno:
+
+- **Imate fajl** (Word, Excel, PDF, CSV, web stranicu, Markdown, tekst): koristite upload. Ovde iz pregledača, [rutom sa tokenom](/sr/admin/push-api#pošaljite-fajlove-iz-foldera) iz svog sistema, ili [agentom](/sr/admin/agent-na-serveru) iz deljenog foldera. Putanja fajla je njegov id, a Izumi sam čita format.
+- **Sistem pravi sadržaj** (n8n tok piše sažetak, izveštaj ili belešku): koristite [push](/sr/admin/push-api). Šaljete Markdown tekst i svoj id, a pojedinačan dokument možete i da uklonite.
+
+| | Upload | Push |
+|---|---|---|
+| Šta šaljete | Fajlove ili zip | Markdown tekst u JSON-u |
+| Id dokumenta | Putanja fajla | Vaš `external_id` |
+| Domen | Domen izvora | Domen koji navedete u pozivu |
+| Uklanjanje | Kompletan izvoz, pa odluka u **Brisanja** | `DELETE` poziv |
+| Veličina | Do 50 MB po fajlu | Do 1 MiB Markdowna po dokumentu |
 
 ## Izvor Web clip
 
@@ -100,15 +163,21 @@ Proširenje nije u prodavnici proširenja. Postavlja ga administrator, a svaka o
 
 ## Ograničenja
 
-- Upload prima `.md`, `.txt` i `.zip` koji ih sadrži. Ostale vrste se preskaču i ulaze u broj "preskočeno" (iz koda).
-- Najviše 50 MB po fajlu, 1000 fajlova po slanju, 10000 unosa iz zip fajlova i 256 MiB ukupno u jednom slanju (iz koda).
-- Putanja fajla je njegov spoljni id u izvoru. Isti naziv sa istom putanjom ažurira dokument.
+- Prihvataju se `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.htm`, `.md`, `.markdown` i `.txt`, i `.zip` koji ih sadrži. Ostale vrste se preskaču i ulaze u broj "preskočeno" (iz koda).
+- Najviše 50 MB po fajlu, i za svaki fajl u zip fajlu.
+- Jedan upload ima najviše 256 MB, računajući i ono što se raspakuje iz zip fajla. Word i PDF se u zipu skoro ne smanjuju, pa zip sa docx i pdf fajlovima staje do oko 128 MB. Veći izvoz raspakujte i izaberite folder: folder se šalje u delovima.
+- Kompletan izvoz koji nije završen za 24 sata se otkazuje. Poslati fajlovi ostaju kao običan upload.
+- Izvor koji puni agent ne prima ručni upload, a izvor sa ručnim uploadom ne prima agenta.
+- Putanja fajla je njegov id u izvoru. Isti naziv sa istom putanjom ažurira dokument.
 - Isečak sa veba se ne briše pojedinačno. Briše se ceo izvor **Web clip**.
 
 ## Rešavanje problema
 
-- _"Upload je prevelik. Pošaljite manje fajlova ili fajlove manje veličine."_ Pošaljite manje fajlova odjednom (iz koda).
-- _"Fajlovi se nisu mogli pročitati. Pošaljite .md, .txt ili .zip fajlove."_ Fajl nije u podržanom formatu (iz koda).
+- _"Upload je prevelik. Jedan upload ima najviše 256 MB, računajući i ono što se raspakuje iz zip fajla, a svaki fajl najviše 50 MB. Veći izvoz raspakujte i izaberite folder: folder se šalje u delovima."_ Uradite tačno to: raspakujte zip i izaberite folder.
+- _"Fajlovi se nisu mogli pročitati. Pošaljite .docx, .xlsx, .csv, .pdf, .html, .md, .txt ili .zip fajlove."_ Fajl nije u podržanom formatu.
 - _"Upload nije uspeo. Pokušajte ponovo."_ Opšta greška. Ponovite otpremanje.
+- _"Upload nije uspeo, pa je sesija kompletnog izvoza otkazana. Fajlovi koji su već poslati dodati su kao običan upload. Ništa nije upoređeno ni obrisano."_ Ponovite ceo kompletan izvoz.
+- _"Upload nije uspeo, a sesiju kompletnog izvoza nije bilo moguće otkazati. Istiće sama posle 24 sata."_ Ništa se ne poredi. Ponovite izvoz kasnije.
+- _"Nijedan fajl nije primljen, pa nema šta da se poredi. Sesija je otkazana."_ Izvoz je bio prazan ili su svi fajlovi preskočeni. Prazan izvoz nikad ne označava sve kao nestalo.
 - Kartica posle prvog otpremanja i dalje kaže **Novo** i 0 dokumenata. Jednom smo videli da se kartica nije osvežila skoro pola minuta, pa je pomogao tek drugi otpremljeni fajl. Da li je dovoljno ponovo učitati stranicu, nismo proverili.
 - Izvor **Web clip** ne postoji. Pojavljuje se tek posle prvog isečka u firmi.
