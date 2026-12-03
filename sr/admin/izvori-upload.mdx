@@ -3,7 +3,7 @@ title: "Izvor: fajlovi iz foldera"
 description: "Dodajte dokumente iz foldera, ručno ili preko agenta."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21.
+Važi za Izumi 0.10.1.
 
 Izvor **Fajlovi iz foldera** je za dokumente koje imate kao fajlove: Word, Excel, CSV, PDF, web stranice, Markdown i tekst. Fajlove otpremate sami iz pregledača, ili ih šalje agent sa servera na kome je deljeni folder (vidi [Agent na serveru](/sr/admin/agent-na-serveru)). Ova stranica pokriva i izvor **Web clip**, instalaciju proširenja za web clip i tekst politike koji vaši ljudi vide u proširenju.
 
@@ -11,7 +11,7 @@ Izvor **Fajlovi iz foldera** je za dokumente koje imate kao fajlove: Word, Excel
 
 - Morate biti admin firme.
 - Firma mora imati bar jedan domen. Svaki fajl ovog izvora ide u domen koji izaberete.
-- Prihvataju se `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.md` i `.txt` fajlovi, pojedinačno ili u `.zip` fajlu (iz koda). Čita ih isti parser kao za Google Drive i Microsoft 365.
+- Prihvataju se `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.md` i `.txt` fajlovi, pojedinačno ili u `.zip` fajlu. Čita ih isti parser kao za Google Drive i Microsoft 365.
 
 ## Napravite izvor
 
@@ -45,7 +45,7 @@ Izvor **Fajlovi iz foldera** je za dokumente koje imate kao fajlove: Word, Excel
   </Step>
 </Steps>
 
-Putanja fajla u folderu je njegov id. Isti fajl sa istom putanjom i izmenjenim sadržajem ažurira postojeći dokument, ne pravi novi. Običan upload samo dodaje i menja: fajl koji nedostaje u uploadu se nikad ne briše. Domen izvora menjate u listi **Domen** u odeljku **Upload fajlova**: _"Domen je sačuvan. Novi fajlovi idu u njega."_ Već otpremljeni fajlovi ostaju u starom domenu (iz koda).
+Putanja fajla u folderu je njegov id. Isti fajl sa istom putanjom i izmenjenim sadržajem ažurira postojeći dokument, ne pravi novi. Običan upload samo dodaje i menja: fajl koji nedostaje u uploadu se nikad ne briše. Domen izvora menjate u listi **Domen** u odeljku **Upload fajlova**: _"Domen je sačuvan. Novi fajlovi idu u njega."_ Već otpremljeni fajlovi ostaju u starom domenu.
 
 Ko vidi ove dokumente određuju domen i uloge u Izumiju. Prava pristupa iz foldera ili deljenog diska se ne prenose u Izumi.
 
@@ -55,7 +55,7 @@ Meni sa tri tačke na kartici ima **Obriši izvor**. Dijalog **Obrisati izvor?**
 
 ## Kompletan izvoz foldera
 
-Kad otpremate ceo folder, a ne samo nove fajlove, recite to Izumiju. Tada Izumi poredi izvoz sa onim što već ima (iz koda).
+Kad otpremate ceo folder, a ne samo nove fajlove, recite to Izumiju. Tada Izumi poredi izvoz sa onim što već ima.
 
 <Steps>
   <Step title="Označite kompletan izvoz">
@@ -80,7 +80,7 @@ Kad otpremate ceo folder, a ne samo nove fajlove, recite to Izumiju. Tada Izumi 
 
 ## Zahtevi za brisanje
 
-Fajl koji nestane iz foldera ne briše se iz Izumija sam. Odlučuje admin firme u **Red za pregled**, kartica **Brisanja** ("Fajlovi koji su nestali iz foldera. Ništa se ne briše dok ne odlučite."). Zahtevi stižu iz kompletnog izvoza i od agenta (iz koda).
+Fajl koji nestane iz foldera ne briše se iz Izumija sam. Odlučuje admin firme u **Red za pregled**, kartica **Brisanja** ("Fajlovi koji su nestali iz foldera. Ništa se ne briše dok ne odlučite."). Zahtevi stižu iz kompletnog izvoza i od agenta.
 
 <Steps>
   <Step title="Otvorite Brisanja">
@@ -147,7 +147,7 @@ Tekst politike je kratko pravilo firme koje proširenje prikazuje pre slanja str
   </Step>
 </Steps>
 
-Tekst se prikazuje kao običan tekst iznad izbora domena, svaki put kad osoba izabere tu firmu u proširenju (iz vodiča za instalaciju, nije provereno uživo). Podsetite ljude da je isečak kopija stranice kao tekst, da se vodi kao nepouzdan izvor i da ga rezultati pretrage označavaju kao isečak sa veba.
+Tekst se prikazuje kao običan tekst iznad izbora domena, svaki put kad osoba izabere tu firmu u proširenju. Podsetite ljude da je isečak kopija stranice kao tekst, da se vodi kao nepouzdan izvor i da ga rezultati pretrage označavaju kao isečak sa veba.
 
 ## Instalacija proširenja za web clip
 
@@ -163,7 +163,7 @@ Proširenje nije u prodavnici proširenja. Postavlja ga administrator, a svaka o
 
 ## Ograničenja
 
-- Prihvataju se `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.htm`, `.md`, `.markdown` i `.txt`, i `.zip` koji ih sadrži. Ostale vrste se preskaču i ulaze u broj "preskočeno" (iz koda).
+- Prihvataju se `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.htm`, `.md`, `.markdown` i `.txt`, i `.zip` koji ih sadrži. Ostale vrste se preskaču i ulaze u broj "preskočeno".
 - Najviše 50 MB po fajlu, i za svaki fajl u zip fajlu.
 - Jedan upload ima najviše 256 MB, računajući i ono što se raspakuje iz zip fajla. Word i PDF se u zipu skoro ne smanjuju, pa zip sa docx i pdf fajlovima staje do oko 128 MB. Veći izvoz raspakujte i izaberite folder: folder se šalje u delovima.
 - Kompletan izvoz koji nije završen za 24 sata se otkazuje. Poslati fajlovi ostaju kao običan upload.

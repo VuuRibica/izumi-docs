@@ -3,14 +3,14 @@ title: "Log pristupa"
 description: "Ko je šta tražio i dobio."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21.
+Važi za Izumi 0.10.1.
 
 **Log pristupa** beleži ko je šta pitao, šta je vraćeno i šta je odbijeno. Svaki poziv, iz veba, iz AI alata, iz web clip proširenja i kroz push API, upisuje jedan red. Admin firme ovde vidi sve što se dešava u njegovoj firmi, a svaki član vidi samo svoje.
 
 ## Pre nego što počnete
 
-- Stavku **Log pristupa** u levom meniju vide svi članovi. Admin firme vidi zapise svih ljudi u firmi, član samo svoje (proveri uživo: član vidi samo svoje redove, nema filter **Osoba**, a **Preuzmi CSV** daje samo te redove).
-- Red bez firme ne vidi niko na vebu, ni vlasnik tog reda. Vidi ga samo operator servera (iz koda).
+- Stavku **Log pristupa** u levom meniju vide svi članovi. Admin firme vidi zapise svih ljudi u firmi, član samo svoje Član nema filter **Osoba**, a **Preuzmi CSV** daje samo njegove redove.
+- Red bez firme ne vidi niko na vebu, ni vlasnik tog reda. Vidi ga samo operator servera.
 - Koliko se zapisi čuvaju podešavate u **Podešavanja firme**.
 
 ## Pregledajte zapise
@@ -31,9 +31,26 @@ Provereno na Izumi 0.5.7, 2026-11-21.
     </Frame>
   </Step>
   <Step title="Otvorite detalje">
-    Strelica na kraju reda otvara **Detalji**. Za pretragu piše **Dokumenti u odgovoru**: naslovi koje je AI alat dobio. Za odbijen poziv piše **Šifra greške**. Naslov vidite samo za dokument koji i sami smete da čitate. Za ostale piše broj, na primer "2 dokumenta van vašeg pristupa".
+    Strelica na kraju reda otvara **Detalji**. Za pretragu piše **Dokumenti u odgovoru**: naslovi koje je AI alat dobio. Za odbijen poziv piše **Šifra greške**. Naslov vidite samo za dokument koji i sami smete da čitate. Za ostale piše broj, na primer "2 dokumenta van vašeg pristupa". Kad je AI alat tražio dokument, detalji imaju i **Verzija** i vezu **Otvori tekst koji je vraćen**, koja otvara tačno onaj tekst koji je alat dobio. Ako Izumi taj tekst više ne čuva, piše "Izumi više ne čuva tekst koji je vraćen."
   </Step>
 </Steps>
+
+## Radnje o stanju, roku čuvanja i zadržavanjima
+
+Filter **Radnja** ima i ove radnje:
+
+| Radnja | Kad se upisuje |
+|---|---|
+| **Promena stanja dokumenta** | Neko je promenio status ili datume dokumenta. |
+| **Dokument proveren** | Neko je kliknuo **Označi kao proverenu**. |
+| **Rok čuvanja postavljen** | Neko je postavio ili pomerio **Čuvaj do**. |
+| **Odluka o roku čuvanja** | Neko je u tabu **Rok čuvanja** produžio, arhivirao ili zatražio brisanje. |
+| **Istorija dokumenta obrisana** | Admin je obrisao istoriju dokumenta ili domena. |
+| **Čišćenje istorije** | Noćno čišćenje je uklonilo ranije verzije po pravilu čuvanja. |
+| **Zadržavanje napravljeno**, **Dodato u zadržavanje**, **Zadržavanje oslobođeno** | Admin je napravio zadržavanje, dodao dokumente ili ga oslobodio. |
+| **Uklanjanje zadržano** | Izvor je uklonio dokument na zadržavanju, pa je Izumi zadržao tekst. |
+
+Stranice za ove radnje: [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija), [Rok čuvanja](/sr/koriscenje/rok-cuvanja), [Zadržavanja](/sr/admin/zadrzavanja).
 
 ## Podesite čuvanje
 
@@ -49,7 +66,7 @@ Polje i dugme **Sačuvaj podešavanja** su opisani na stranici [Kompanije, domen
 ## Šta se ne upisuje
 
 - Naslov i tekst dokumenta poslatog push API-jem se nikad ne upisuju. Upisuju se spoljni id, domen, izvor i broj bajtova (vidi [Push API](/sr/admin/push-api)).
-- Detalji na vebu ne prikazuju naziv tokena ni putanju uklonjenog fajla, samo identifikatore i fiksne reči (iz koda).
+- Detalji na vebu ne prikazuju naziv tokena ni putanju uklonjenog fajla, samo identifikatore i fiksne reči.
 - Pozivi agenta upisuju id-jeve i brojeve, nikad putanju ni ime fajla.
 
 ## Ograničenja

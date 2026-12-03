@@ -3,14 +3,14 @@ title: "Access log"
 description: "Who asked what and got what."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21.
+Applies to Izumi 0.10.1.
 
 The **Access log** records who asked what, what was returned and what was refused. Every call, from the web, from AI tools, from the web clip extension and through the push API, writes one row. A company admin sees here everything that happens in their company, and every member sees only their own.
 
 ## Before you start
 
 - All members see the **Access log** item in the left menu. A company admin sees the entries of all people in the company, a member only their own (checked live: a member sees only their own rows, has no **Person** filter, and **Download CSV** gives only those rows).
-- A row with no company is seen by nobody on the web, not even the person it belongs to. Only the server operator sees it (from the code).
+- A row with no company is seen by nobody on the web, not even the person it belongs to. Only the server operator sees it.
 - You set how long entries are kept in **Company settings**.
 
 ## Review the entries
@@ -31,16 +31,33 @@ The **Access log** records who asked what, what was returned and what was refuse
     </Frame>
   </Step>
   <Step title="Open the details">
-    The arrow at the end of a row opens **Details**. For a search it says **Documents in the answer**: the titles the AI tool received. For a refused call it says **Error code**. You see a title only for a document you may read yourself. For the others it shows a count, for example "2 documents outside your access".
+    The arrow at the end of a row opens **Details**. For a search it says **Documents in the answer**: the titles the AI tool received. For a refused call it says **Error code**. You see a title only for a document you may read yourself. For the others it shows a count, for example "2 documents outside your access". When an AI tool asked for a document, the details also show **Version** and a link **Open the text that was returned**, which opens exactly the text the tool received. If Izumi no longer keeps that text, it says "Izumi no longer keeps the text that was returned."
   </Step>
 </Steps>
+
+## Actions about state, retention and holds
+
+The **Action** filter also has these actions:
+
+| Action | When it is written |
+|---|---|
+| **Document state changed** | Someone changed the status or dates of a document. |
+| **Document reviewed** | Someone clicked **Mark as reviewed**. |
+| **Retention date set** | Someone set or moved **Keep until**. |
+| **Retention decision** | Someone extended, archived or requested deletion in the **Retention** tab. |
+| **Document history deleted** | An admin deleted the history of a document or domain. |
+| **History cleanup** | The nightly cleanup removed earlier versions by the keep rule. |
+| **Hold created**, **Added to hold**, **Hold released** | An admin created a hold, added documents or released it. |
+| **Removal held** | A source removed a document on hold, so Izumi kept the text. |
+
+Pages for these actions: [Validity and history](/en/using/validity-and-history), [Retention](/en/using/retention), [Holds](/en/admin/holds).
 
 ## Set the retention
 
 Entries are not kept forever. You set the period in **Companies and members**, section **Settings**, field **Audit retention (days)**.
 
 - The allowed range is 30 to 3650 days. The default is 365.
-- The worker deletes entries older than the period once a day (from the install guide).
+- The worker deletes entries older than the period once a day.
 - Entries of a deleted company or person stay until their period ends.
 - A change of the period is logged as a change of audit retention.
 
@@ -49,7 +66,7 @@ The field and the button **Save settings** are described on the page [Companies,
 ## What is not written
 
 - The title and text of a document sent through the push API are never written. The external id, the domain, the source and the number of bytes are (see [Push API](/en/admin/push-api)).
-- The details on the web do not show the name of a token or the path of a removed file, only identifiers and fixed words (from the code).
+- The details on the web do not show the name of a token or the path of a removed file, only identifiers and fixed words.
 - Agent calls write ids and counts, never a path or a file name.
 
 ## Limits

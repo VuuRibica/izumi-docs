@@ -3,7 +3,7 @@ title: "Moji tokeni i log"
 description: "Vaši tokeni, povezane aplikacije i log vašeg pristupa."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-20.
+Važi za Izumi 0.10.1.
 
 **Moji tokeni i profil** i **Log pristupa** su otvoreni svakom članu firme. Tokeni su ključevi koje dajete AI alatima (i proširenju za web clip) da rade u vaše ime. Log pokazuje ko je šta pitao.
 
@@ -72,7 +72,7 @@ U odeljku **Povezani nalozi** vidite naloge kojima se prijavljujete: davaoca, na
     </Frame>
   </Step>
   <Step title="Otvorite detalje">
-    Strelica na kraju reda otvara **Detalji**. Za pretragu piše **Dokumenti u odgovoru** (naslovi koje je AI alat dobio), a za odbijen poziv **Šifra greške**.
+    Strelica na kraju reda otvara **Detalji**. Za pretragu piše **Dokumenti u odgovoru** (naslovi koje je AI alat dobio), a za odbijen poziv **Šifra greške**. Kad je AI alat tražio dokument, detalji imaju i **Verzija** i vezu **Otvori tekst koji je vraćen**, koja otvara tačno onaj tekst koji je alat dobio, i ako je dokument u međuvremenu izmenjen. Ako Izumi taj tekst više ne čuva, piše "Izumi više ne čuva tekst koji je vraćen."
   </Step>
 </Steps>
 
@@ -80,7 +80,7 @@ U odeljku **Povezani nalozi** vidite naloge kojima se prijavljujete: davaoca, na
 
 - Najviše 50 aktivnih tokena po osobi, rok važenja najviše 90 dana.
 - Token pripada osobi, ne firmi: lista je ista u svim firmama kojima pripadate. Ograničenje (firme i domeni) sužava šta token sme.
-- Admin firme vidi zapise svih ljudi u firmi. Član vidi samo svoje zapise (iz koda).
+- Admin firme vidi zapise svih ljudi u firmi. Član vidi samo svoje zapise.
 - Kolona **Radnja** prikazuje tehnički naziv radnje (na primer `search`), a filter **Radnja** nudi nazive na jeziku ekrana.
 - Promena jezika (**SR** ili **EN** u zaglavlju) čuva se u profilu i vidi se u logu kao izmena profila.
 - Izgubljen token se ne može ponovo videti. Opozovite ga i napravite novi.

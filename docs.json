@@ -41,6 +41,8 @@
                 "pages": [
                   "sr/koriscenje/pretraga",
                   "sr/koriscenje/dokumenti",
+                  "sr/koriscenje/vazenje-i-istorija",
+                  "sr/koriscenje/rok-cuvanja",
                   "sr/koriscenje/struktura-i-zdravlje",
                   "sr/koriscenje/ko-zna",
                   "sr/koriscenje/predlozi",
@@ -83,6 +85,7 @@
                   "sr/admin/push-api",
                   "sr/admin/pregled-predloga",
                   "sr/admin/log-pristupa",
+                  "sr/admin/zadrzavanja",
                   "sr/admin/brisanje"
                 ]
               }
@@ -136,6 +139,8 @@
                 "pages": [
                   "en/using/search",
                   "en/using/documents",
+                  "en/using/validity-and-history",
+                  "en/using/retention",
                   "en/using/structure-and-health",
                   "en/using/who-knows",
                   "en/using/proposals",
@@ -178,6 +183,7 @@
                   "en/admin/push-api",
                   "en/admin/review-queue",
                   "en/admin/access-log",
+                  "en/admin/holds",
                   "en/admin/deletion"
                 ]
               }

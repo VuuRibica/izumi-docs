@@ -3,7 +3,7 @@ title: "Nadogradnja"
 description: "Kako se prelazi na novu verziju."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21: `./tb upgrade` uživo na probnom steku (Docker Desktop, Mac, arm64), a produkcija čitanjem.
+Važi za Izumi 0.10.1.
 
 Nadogradnja je jedna komanda, `./tb upgrade <verzija>`, koja prvo pravi backup, pa menja verziju. Ova stranica opisuje korake, izlazne kodove i put nazad.
 
@@ -12,6 +12,25 @@ Nadogradnja je jedna komanda, `./tb upgrade <verzija>`, koja prvo pravi backup, 
 - Pročitajte `CHANGELOG.md` novog izdanja. Svaki unos kaže "No migration" ili imenuje migraciju i kako se vraća. Na primer, 0.5.3 je imao jednu migraciju (`0036_pending_clips.sql`, samo nova funkcija), a većina izdanja 0.5.x nema nijednu.
 - Proverite da `.env` ima `TB_BACKUP_KEY`. Nadogradnja bez njega staje, jer prvo pravi backup.
 - Migracija može da zaključa tabelu: planirajte prozor. `app`, `worker` i `backup` su tokom nadogradnje ionako zaustavljeni.
+
+## Nadogradnja na 0.8.0 do 0.10.1
+
+Tri izdanja dodaju vreme i verzije dokumenata. Svako ima po jednu migraciju koja se primenjuje sa `./tb upgrade` kao i obično i ne menja nijedan postojeći red. Ništa ne postavljate u `.env`.
+
+| Izdanje | Migracija | Šta dodaje |
+|---|---|---|
+| 0.8.0 | 0043 | Stanje dokumenta: status, datumi važenja, provera i pravila zastarelosti po domenu. |
+| 0.9.0 | 0044 | Istorija verzija. Uključena je podrazumevano za svaku firmu. |
+| 0.10.0 | 0045 | Rok čuvanja i zadržavanja. |
+| 0.10.1 | nema | Zadržavanje štiti i `retain_until` iz zaglavlja fajla. |
+
+- Odmah posle nadogradnje svaki dokument ima status **Aktuelno** bez datuma, nijedan domen nema pravilo čuvanja i nema zadržavanja, pa pretraga, mapa i liste rade kao pre.
+- **Proverite zaglavlja fajlova pre nadogradnje.** Zaglavlje (front matter) u fajlovima počinje da važi fajl po fajl, pri sledećoj sinhronizaciji svakog fajla: ključevi `status`, `effective_from`, `valid_until`, `review_due` i `retain_until`. Fajl sa `status: draft`, budućim `effective_from` ili prošlim `valid_until` posle toga izlazi iz podrazumevane pretrage. Pretražite sinhronizovane foldere, na primer `grep -rnE '^(status|effective_from|valid_until|review_due|retain_until):' <folder>`, i uklonite ili ispravite svaki ključ koji ne želite.
+- Fajl čiji `status` nije `draft`, `current`, `superseded` ili `archived` (na primer Obsidian `status: wip`) ili čiji datum nije pravi datum u obliku `YYYY-MM-DD` ne prolazi sinhronizaciju, uz razlog. Poslednja dobra verzija ostaje. Ispravite zaglavlje i sinhronizujte ponovo.
+- Istorija verzija počinje od prve sinhronizacije posle nadogradnje. Tekstovi zamenjeni ranije nisu sačuvani. Radnik čisti istoriju jednom dnevno. Opciona promenljiva `TB_HISTORY_PRUNE_MS` (podrazumevano 86400000, od 1000 do 86400000) menja koliko često. Za podrazumevano ponašanje ne treba ništa menjati u `.env`.
+- Ako je firmi bitan `reviewed_at`: sinhronizacija bez te vrednosti sada zadržava staru, ranije ju je brisala.
+
+Šta nova izdanja znače za rad: [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija), [Rok čuvanja](/sr/koriscenje/rok-cuvanja), [Zadržavanja](/sr/admin/zadrzavanja).
 
 ## Nadogradite
 
@@ -51,7 +70,7 @@ Na kraju ispisuje staru i novu verziju, fajl backupa i primenjene migracije.
 
 | Kod | Značenje |
 |---|---|
-| 1 | Slika nije ni lokalno ni dostupna za preuzimanje, ili zaustavljanje servisa ili upis env fajla nije uspeo (iz koda). |
+| 1 | Slika nije ni lokalno ni dostupna za preuzimanje, ili zaustavljanje servisa ili upis env fajla nije uspeo. |
 | 2 | Verzija nije `MAJOR.MINOR.PATCH`, ili je to već verzija koja radi, ili je prethodna nadogradnja pala i vraćanje nije završeno. |
 | 4 | Backup nije uspeo. Ništa nije promenjeno. |
 | 5 | `migrate` je pao. `app`, `worker` i `backup` ostaju zaustavljeni, jer je šema možda napola migrirana i nijedna verzija ne sme da radi na njoj (a noćni backup takve baze stajao bi pored čistog). |

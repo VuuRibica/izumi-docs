@@ -3,7 +3,7 @@ title: "Source: files from a folder"
 description: "Add documents from a folder, by hand or through the agent."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21.
+Applies to Izumi 0.10.1.
 
 A **Files from a folder** source is for documents you have as files: Word, Excel, CSV, PDF, web pages, Markdown and text. You upload the files yourself from the browser, or the agent on the server that holds the shared folder sends them (see [Agent on a server](/en/admin/agent-on-a-server)). This page also covers the **Web clip** source, installing the web clip extension and the policy text your people see in the extension.
 
@@ -11,7 +11,7 @@ A **Files from a folder** source is for documents you have as files: Word, Excel
 
 - You must be a company admin.
 - The company must have at least one domain. Every file of this source goes into the domain you choose.
-- `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.md` and `.txt` files are accepted, one by one or inside a `.zip` (from the code). They are read by the same parser as Google Drive and Microsoft 365.
+- `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.md` and `.txt` files are accepted, one by one or inside a `.zip`. They are read by the same parser as Google Drive and Microsoft 365.
 
 ## Create the source
 
@@ -45,7 +45,7 @@ A **Files from a folder** source is for documents you have as files: Word, Excel
   </Step>
 </Steps>
 
-The path of a file in the folder is its id. The same file with the same path and changed content updates the existing document, it does not create a new one. A plain upload only adds and updates: a file missing from an upload is never deleted. You change the domain of the source in the **Domain** list in the **Upload files** section: _"Domain saved. New files go there."_ Files that were already uploaded stay in the old domain (from the code).
+The path of a file in the folder is its id. The same file with the same path and changed content updates the existing document, it does not create a new one. A plain upload only adds and updates: a file missing from an upload is never deleted. You change the domain of the source in the **Domain** list in the **Upload files** section: _"Domain saved. New files go there."_ Files that were already uploaded stay in the old domain.
 
 Who sees these documents is set by the domain and the roles in Izumi. Access rights of the folder or the file share do not carry over into Izumi.
 
@@ -55,7 +55,7 @@ The three-dot menu on the card has **Delete source**. The dialog **Delete the so
 
 ## Complete export of the folder
 
-When you upload the whole folder, not just the new files, tell Izumi. Then Izumi compares the export with what it already has (from the code).
+When you upload the whole folder, not just the new files, tell Izumi. Then Izumi compares the export with what it already has.
 
 <Steps>
   <Step title="Mark it as a complete export">
@@ -80,7 +80,7 @@ What happens in the comparison:
 
 ## Deletion requests
 
-A file that disappears from the folder is not deleted from Izumi on its own. A company admin decides in **Review queue**, tab **Deletions** ("Files that disappeared from a folder. Nothing is deleted until you decide."). Requests come from a complete export and from the agent (from the code).
+A file that disappears from the folder is not deleted from Izumi on its own. A company admin decides in **Review queue**, tab **Deletions** ("Files that disappeared from a folder. Nothing is deleted until you decide."). Requests come from a complete export and from the agent.
 
 <Steps>
   <Step title="Open Deletions">
@@ -147,7 +147,7 @@ The policy text is a short company rule that the extension shows before a page i
   </Step>
 </Steps>
 
-The text is shown as plain text above the choice of domain, every time a person selects that company in the extension (from the install guide, not checked live). Remind people that a clip is a copy of the page as text, that it is kept as an untrusted source, and that search results mark it as a web clip.
+The text is shown as plain text above the choice of domain, every time a person selects that company in the extension. Remind people that a clip is a copy of the page as text, that it is kept as an untrusted source, and that search results mark it as a web clip.
 
 ## Install the web clip extension
 
@@ -163,7 +163,7 @@ The extension is not in the extension store. The administrator sets it up, and e
 
 ## Limits
 
-- `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.htm`, `.md`, `.markdown` and `.txt` are accepted, and a `.zip` that contains them. Other kinds are skipped and counted in "skipped" (from the code).
+- `.docx`, `.xlsx`, `.csv`, `.pdf`, `.html`, `.htm`, `.md`, `.markdown` and `.txt` are accepted, and a `.zip` that contains them. Other kinds are skipped and counted in "skipped".
 - At most 50 MB per file, also for every file inside a zip.
 - One upload holds at most 256 MB, counting what a zip unpacks to. Word and PDF files hardly shrink in a zip, so a zip of docx and pdf files fits about 128 MB. For a bigger export, unzip it and pick the folder: a folder is sent in parts.
 - A complete export that is not finished within 24 hours is cancelled. The files already sent stay in as a plain upload.

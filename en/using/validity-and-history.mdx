@@ -1,0 +1,143 @@
+---
+title: "Validity and history"
+description: "Whether a document is valid, when to review it and what it said before."
+---
+
+Applies to Izumi 0.10.1.
+
+Every document in Izumi has a state: whether it is valid, from when and until when, and when it should be reviewed. Izumi also keeps the earlier texts of a document. This way search and AI tools do not hand out a replaced or expired rule as if it were in force, and you can see what a document said before a change.
+
+## What the document state means
+
+The state is a status and three dates. The dates have no time, and "today" is the UTC date.
+
+| Field | Meaning |
+|---|---|
+| **Status** | **Draft**, **Current**, **Superseded** or **Archived**. The default is **Current**. |
+| **Valid from** | The first day of validity. Before that day the document shows **Upcoming**. |
+| **Valid until** | The last day of validity. A document with a date in the past shows **Expired**. On that day itself the document is still valid. |
+| **Review due** | The date by which the document should be checked for accuracy. Once it passes, the document is marked **Review overdue**. |
+| **Replaced by** | The document that replaced this one. You pick it by title. |
+
+The label on the **Documents** list and on the document title is the one Izumi derives from the state: **Valid**, **Draft**, **Upcoming**, **Expired**, **Superseded** or **Archived**. A document with the status **Superseded** or **Archived** is valid until its **Valid until** date, if it has one.
+
+<Frame>
+  <img src="/images/en/documents/01-documents-list.png" alt="Izumi, the documents list with validity labels" />
+</Frame>
+
+## Where the state comes from
+
+- **From the file.** For Markdown files Izumi reads the keys `status`, `effective_from`, `valid_until` and `review_due` from the file's front matter. The values apply at the next sync of the file. Under the state it says **Set from the file**.
+- **By hand.** When an editor changes the state in the app, the panel shows who changed it and when, and later syncs do not change it. **Use the source's values again** goes back to reading the file.
+- **Push API.** The call has the same fields, see [Push API](/en/admin/push-api).
+
+A file whose `status` is not `draft`, `current`, `superseded` or `archived`, or whose date is not a real date written as `YYYY-MM-DD`, fails its sync. Izumi keeps the last good version and records the reason. Fix the front matter in the file and sync again.
+
+## View and change the state
+
+<Steps>
+  <Step title="Open a document">
+    On **Documents** click a title. On the right is the **Document state** panel. A reader sees it read-only, and an editor of the domain can change it.
+
+    <Frame>
+      <img src="/images/en/documents/02-document-view.png" alt="Izumi, the document page with the Document state panel" />
+    </Frame>
+  </Step>
+  <Step title="Change the fields">
+    Choose a **Status**, enter the dates and click **Save**. In **Replaced by** you search for a document by title. The replacing document must be one you can read, from the same company. A document cannot be replaced by itself or by a document that it replaces.
+
+    <Frame>
+      <img src="/images/en/documents/05-document-state.png" alt="Izumi, the Document state panel" />
+    </Frame>
+  </Step>
+  <Step title="Mark as reviewed">
+    **Mark as reviewed** records the review time. If the domain has a review interval, **Review due** moves to today plus that interval. If the domain has no interval, the review date stays and Izumi says so in a message. Then set a new date yourself.
+  </Step>
+</Steps>
+
+## Filters on the documents list
+
+Above the **Documents** list are the filters for the state:
+
+- **Validity**: **Any**, **Valid**, **Draft**, **Upcoming**, **Expired**, **Superseded** or **Archived**.
+- **Review overdue**: documents whose **Review due** has passed.
+- **Expires within 30 days**: documents whose **Valid until** falls in the next 30 days.
+- **Freshness** (**Stale (past the domain limit)**): documents that are stale under the domain's rule.
+
+Two filters belong to retention, see [Retention](/en/using/retention): **Past retention date** and **On hold**.
+
+## A stale document
+
+Only a document with the status **Current** or **Draft** can be stale. A document is stale when its **Review due** is in the past. If it has no **Review due**, it is stale when it is older than the domain limit (**Stale after (days)**, 180 by default). A company admin sets both numbers per domain, see [Companies, domains, roles](/en/admin/companies-domains-roles). The map in **Structure & health** uses the same rule.
+
+## The "Due for review" tab
+
+In the **Review queue** the **Due for review** tab shows what is waiting for review:
+
+1. Documents whose **Review due** is within the next 14 days or has passed.
+2. Then documents with no review date that are stale by age.
+
+Only documents with the status **Current** or **Draft** are on the list. **Mark as reviewed** in a row does the same as in the panel.
+
+<Frame>
+  <img src="/images/en/proposals/10-due-for-review.png" alt="Izumi, the Due for review tab in the Review queue" />
+</Frame>
+
+## Change many documents at once
+
+An editor can select documents on the list (up to 500 at once, **Select all on this page** or **Select all in the list**) and set their **Status** and dates together. The change is all or nothing: if the editor has no right over one of the selected documents, nothing changes and Izumi says why. A date cannot be cleared in bulk. Clear it in the panel, one document at a time.
+
+<Frame>
+  <img src="/images/en/documents/08-bulk-bar.png" alt="Izumi, the bar for changing many documents" />
+</Frame>
+
+## Version history
+
+When a sync brings changed text, Izumi keeps the text it replaces as an earlier version, with its title, dates, size and author. The current text is always the document itself.
+
+<Steps>
+  <Step title="Open the History tab">
+    On the document page click **History**. The list shows the current version (**Current**) and the earlier versions that are kept, with the columns **Version**, **Kept since**, **Replaced** and **Size**.
+
+    <Frame>
+      <img src="/images/en/documents/06-history-tab.png" alt="Izumi, the History tab of a document" />
+    </Frame>
+  </Step>
+  <Step title="Open an earlier version">
+    Click a row with a version. Below the table its text opens, with the message "Version 2 of 4, not current." and the button **Show the current version**. An address with `?version=2` opens that version directly.
+
+    <Frame>
+      <img src="/images/en/documents/07-version-view.png" alt="Izumi, an earlier version of a document with the message that it is not current" />
+    </Frame>
+  </Step>
+</Steps>
+
+Good to know:
+
+- No version is written for a new document, an unchanged file, a change of metadata only, or the same text sent again. A change of title counts as a change, so an earlier version can carry an earlier title.
+- Version numbers can have gaps: versions from before history was turned on, cleaned versions, and any period while history was off.
+- History starts with the first sync after history was turned on. Texts replaced before that are not kept.
+- Izumi keeps the text as it synced it, not as the source system held it.
+- Search finds only the current text. Earlier versions are not searched.
+- Google Drive documents and web clips have no history. The tab says so: "Izumi keeps no history for Google Drive documents and web clips."
+- An earlier version is read wherever its document is read, with the same domain rights. When a document moves to another domain, its versions move with it.
+- A link to a version that is no longer kept shows "This version is no longer kept."
+- A company admin has the button **Delete history of this document**. It deletes all earlier versions, the current text stays, and it cannot be undone. Use it for text that should never have been stored, for example a document number or a password pasted by mistake.
+- How many versions are kept, and for how long, is set by the company admin, see [Companies, domains, roles](/en/admin/companies-domains-roles#version-history).
+
+## Limits
+
+- Only an editor of the domain that holds the document can change its state. A reader sees it but cannot change it.
+- Changing many documents at once cannot clear a date.
+- Choosing a replacing document filters up to 1000 titles in the browser.
+- History is not an archive of the source system. It keeps only what Izumi synced.
+- The **History** tab is not shown when you view as another member (**Preview**).
+
+## Troubleshooting
+
+- _"This version is no longer kept."_ The version was cleaned by the keep rule or the history was deleted. The current text is still there.
+- _"No earlier versions kept."_ The document has not changed since history was turned on.
+- _"Version history is turned off in Admin settings."_ A company admin turned history off. It is turned on in **Companies and members**, **Settings**.
+- _You cannot see a document in search, but it exists._ It may not be valid today. Search shows a notice about hidden documents and a **Show all** button, see [Search](/en/using/search).
+- _"You cannot change one or more of these documents. Nothing was changed."_ You are not an editor of the domain of one of the selected documents.
+- _"The replacing document no longer exists. Nothing was changed."_ The replacing document was deleted in the meantime. Choose another.

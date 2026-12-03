@@ -3,7 +3,7 @@ title: "Tools and example questions"
 description: "The five tools the AI sees in Izumi, the errors they can return and example questions."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-20. The tools and errors were checked against the server code, and the calls `whoami`, `search`, `get_document`, `who_knows` and `propose_note` were checked live in ChatGPT and claude.ai, and `propose_note` also in Slackbot (see the pages of those tools).
+Applies to Izumi 0.10.1.
 
 Izumi gives an AI tool five tools. You do not call tools yourself: you ask your AI tool and it picks the tool. Here you see what each one does, so you know what to ask for.
 
@@ -12,8 +12,8 @@ Izumi gives an AI tool five tools. You do not call tools yourself: you ask your 
 | Tool | What it does | Scope |
 |---|---|---|
 | `whoami` | Tells the tool who you are and which companies and domains the connection may read. | `read` |
-| `search` | Searches the company's knowledge and returns passages as evidence, with source, link, author and freshness. It does not answer questions, the AI tool writes the answer. It returns up to 8 documents. | `read` |
-| `get_document` | Returns the full text of one document by ID, in pages. | `read` |
+| `search` | Searches the company's knowledge and returns passages as evidence, with source, link, author and freshness. It does not answer questions, the AI tool writes the answer. It returns up to 8 documents, by default only those valid today. | `read` |
+| `get_document` | Returns the full text of one document by ID, in pages, with its validity. It can return an earlier version and a list of the kept versions. | `read` |
 | `who_knows` | Suggests up to five colleagues who know a topic, with the reason. | `read` |
 | `propose_note` | Proposes a new note for one domain (`company/domain`, a title and a Markdown text). | `propose` |
 
@@ -46,8 +46,17 @@ Izumi gives an AI tool five tools. You do not call tools yourself: you ask your 
 - "Write this conclusion down as a proposal for review."
 
 <Info>
-The AI tool picks the tool itself, so a good question does not have to name the tool. In our checks we named them ("Call the Izumi tool search …") to be sure which one is called.
+The AI tool picks the tool itself, so a good question does not have to name the tool. If you want to be sure which one is called, name it ("Call the Izumi tool search …").
 </Info>
+
+## Validity and history
+
+The tools see the state of a document (status, **Valid from**, **Valid until**, **Review due**), see [Validity and history](/en/using/validity-and-history).
+
+- `search` returns only documents valid today by default. The parameter `lifecycle` with the value `all` also returns drafts, documents not yet in force, expired, superseded and archived ones. The parameter `as_of` (a date `YYYY-MM-DD`, UTC) judges validity on that day instead of today, and results changed after that day carry the flag `changed_after_as_of`. The answer says how many documents were hidden and why.
+- `get_document` always returns the text, also for an expired or superseded document, together with its validity. The parameter `version` returns an earlier kept version (the answer has `version_info` with the field `is_current`), and a version Izumi did not keep gives `not_found`. The parameter `include_history` lists the kept versions on the first page, newest first, at most 50.
+- History starts with the first sync after version history was introduced. Google Drive documents and web clips have no history.
+- Every `get_document` call is written to the [Access log](/en/admin/access-log) with the version number, so an admin can open the exact text the tool received.
 
 ## What happens to a proposal
 
@@ -84,5 +93,5 @@ A tool error is an answer with a message and a code. The messages are fixed Engl
 ## Troubleshooting
 
 - The AI tool says it has no Izumi tools: the connection is not on in that chat or it expired. See the page for your tool.
-- `search` does not return what you expect: check that you can see the document in **Documents**. The tool does not see more than you.
+- `search` does not return what you expect: check that you can see the document in **Documents**. The tool does not see more than you. A document that is not valid today is hidden by default, so ask the tool to use `lifecycle` `all`.
 - A proposal is not in the **Review queue**: check the domain it was proposed in and whether the tool returned an error.

@@ -1,0 +1,69 @@
+---
+title: "Zadržavanja"
+description: "Zaštitite dokumente od brisanja i čišćenja istorije dok traje revizija ili spor."
+---
+
+Važi za Izumi 0.10.1.
+
+Zadržavanje štiti izabrane dokumente. Dokument na zadržavanju se ne briše, a njegova istorija verzija se ne čisti. Zadržavanje nije pravna arhiva: Izumi ne postaje sistem za pravno čuvanje zapisa.
+
+Zadržavanja prave i oslobađaju admini firme.
+
+## Napravite zadržavanje
+
+<Steps>
+  <Step title="Otvorite karticu Zadržavanja">
+    Otvorite **Firme i članovi**, pa karticu **Zadržavanja**. Lista ima **Naziv**, **Razlog**, broj dokumenata (**Dokumenata**) i ko je i kada napravio (**Napravljeno**).
+
+    <Frame>
+      <img src="/images/sr/holds/01-holds-list.png" alt="Izumi, kartica Zadržavanja sa listom zadržavanja" />
+    </Frame>
+  </Step>
+  <Step title="Dodajte zadržavanje">
+    Kliknite **Novo zadržavanje**, upišite **Naziv** i **Razlog** (na primer spoljnu reviziju) i kliknite **Sačuvaj**.
+
+    <Frame>
+      <img src="/images/sr/holds/02-new-hold-dialog.png" alt="Izumi, dijalog Novo zadržavanje" />
+    </Frame>
+  </Step>
+  <Step title="Dodajte dokumente">
+    Na **Dokumenti** označite dokumente, u traci izaberite zadržavanje (**Izaberite zadržavanje**) i kliknite **Dodaj u zadržavanje**. Izumi javlja koliko je dokumenata dodato. Možete da izaberete do 500 dokumenata odjednom.
+
+    <Frame>
+      <img src="/images/sr/documents/08-bulk-bar.png" alt="Izumi, traka za izmenu više dokumenata sa izborom zadržavanja" />
+    </Frame>
+  </Step>
+</Steps>
+
+Dokument na zadržavanju ima oznaku **Zadržano** na listi i u panelu stanja. Filter **Na zadržavanju** pokazuje samo takve dokumente. Ime zadržavanja vide samo admini firme, ostali vide samo "Zadržano".
+
+## Šta zadržavanje čuva
+
+- **Dokument se ne briše.** Odobravanje zahteva za brisanje za dokument na zadržavanju je odbijeno: "Neki dokumenti su na zadržavanju i ne mogu se obrisati. Ništa nije odlučeno." U redu zahteva piše **Na zadržavanju: ime**.
+- **Istorija se ne čisti.** Čišćenje po pravilu čuvanja preskače dokument na zadržavanju.
+- **Rok čuvanja se ne pomera unazad.** Ni urednik, ni zaglavlje fajla ni Push API ne mogu da stave raniji **Čuvaj do** dok je dokument na zadržavanju. Poruka kaže: "Dokument je na zadržavanju, rok čuvanja ne može da se pomeri unazad."
+- **Dokument se ne nudi za odluku o roku.** Ne pojavljuje se u tabu **Rok čuvanja**, vidi [Rok čuvanja](/sr/koriscenje/rok-cuvanja).
+- **Tekst koji je izvor uklonio ostaje.** Ako izvor ukloni fajl, Izumi zadrži tekst, postavi status **Arhivirano** i upiše datum uklanjanja. U panelu piše: "Izvor je uklonio ovaj fajl (datum). Izumi čuva tekst zbog zadržavanja." Za dokumente sa Google Drive-a to ne važi, oni se uklanjaju kao i inače.
+- **Izvor sa dokumentima na zadržavanju se ne briše.** Poruka kaže: "Ovaj izvor ima dokumente na zadržavanju (broj). Oslobodite zadržavanje pre brisanja izvora."
+
+## Oslobodite zadržavanje
+
+Kliknite **Oslobodi** u redu zadržavanja i potvrdite. Poruka kaže: "Posle oslobađanja ovi dokumenti mogu ponovo da se brišu. Dokumenti koje je izvor uklonio uklanjaju se i iz Izumija (broj)." Oslobođeno zadržavanje ostaje na listi sa datumom ("Oslobođeno ...").
+
+## Log pristupa
+
+Zadržavanja se upisuju u [Log pristupa](/sr/admin/log-pristupa): **Zadržavanje napravljeno**, **Dodato u zadržavanje**, **Zadržavanje oslobođeno** i **Uklanjanje zadržano** (kad izvor ukloni dokument na zadržavanju).
+
+## Ograničenja
+
+- Zadržavanje ne čini Izumi pravnom arhivom. Ne zamenjuje sistem za pravno čuvanje.
+- Dokument ne može da se izvadi iz zadržavanja pojedinačno: oslobodite zadržavanje i napravite novo.
+- Dokument može biti u više zadržavanja. Ostaje zaštićen dok je u bar jednom neoslobođenom.
+- Dokumenti sa Google Drive-a nemaju istoriju, pa nema ni šta da se čuva, a uklonjeni fajl sa Drive-a se ne zadržava.
+- Dodavanje u zadržavanje radi se sa liste **Dokumenti**, dokumenti se ne dodaju iz kartice **Zadržavanja**.
+
+## Rešavanje problema
+
+- Dokument ne mogu da obrišem. Verovatno je na zadržavanju. Oslobodite zadržavanje.
+- Izvor ne mogu da obrišem. Ima dokumenata na zadržavanju. Oslobodite zadržavanje ili ga uklonite sa dokumenata.
+- Ne vidim ime zadržavanja. Ime vide samo admini firme.

@@ -1,0 +1,69 @@
+---
+title: "Holds"
+description: "Protect documents from deletion and history cleanup during an audit or a dispute."
+---
+
+Applies to Izumi 0.10.1.
+
+A hold protects the documents you pick. A document on hold is not deleted and its version history is not cleaned up. A hold is not a legal archive: it does not make Izumi a system for legal record keeping.
+
+Company admins create and release holds.
+
+## Create a hold
+
+<Steps>
+  <Step title="Open the Holds tab">
+    Open **Companies and members**, then the **Holds** tab. The list has **Name**, **Reason**, the number of documents (**Documents**) and who created it and when (**Created**).
+
+    <Frame>
+      <img src="/images/en/holds/01-holds-list.png" alt="Izumi, the Holds tab with the list of holds" />
+    </Frame>
+  </Step>
+  <Step title="Add a hold">
+    Click **New hold**, enter a **Name** and a **Reason** (for example an external audit) and click **Save**.
+
+    <Frame>
+      <img src="/images/en/holds/02-new-hold-dialog.png" alt="Izumi, the New hold dialog" />
+    </Frame>
+  </Step>
+  <Step title="Add documents">
+    On **Documents** tick the documents, choose a hold in the bar (**Choose a hold**) and click **Add to hold**. Izumi reports how many documents were added. You can select up to 500 documents at once.
+
+    <Frame>
+      <img src="/images/en/documents/08-bulk-bar.png" alt="Izumi, the bar for changing many documents with a hold choice" />
+    </Frame>
+  </Step>
+</Steps>
+
+A document on hold has the label **On hold** on the list and in the state panel. The filter **On hold** shows only such documents. The name of the hold is visible only to company admins. Everyone else sees only "On hold".
+
+## What a hold protects
+
+- **The document is not deleted.** Approving a deletion request for a document on hold is refused: "Some documents are on hold and cannot be deleted. Nothing was decided." The request row shows **On hold: name**.
+- **History is not cleaned up.** Cleanup by the keep rule skips a document on hold.
+- **The retention date does not move earlier.** Not an editor, not the file's front matter and not the Push API can set an earlier **Keep until** while the document is on hold. The message says: "The document is on hold, its retention date cannot be moved earlier."
+- **The document is not offered for a decision.** It does not appear in the **Retention** tab, see [Retention](/en/using/retention).
+- **Text the source removed stays.** If the source removes the file, Izumi keeps the text, sets the status **Archived** and records the removal date. The panel says: "The source removed this file on (date). Izumi keeps the text because of a hold." This does not apply to Google Drive documents, which are removed as usual.
+- **A source with documents on hold cannot be deleted.** The message says: "This source has documents on hold (number). Release the hold before deleting the source."
+
+## Release a hold
+
+Click **Release** in the hold's row and confirm. The message says: "After release these documents can be deleted again. Documents their source removed are removed from Izumi too (number)." A released hold stays in the list with its date ("Released ...").
+
+## Access log
+
+Holds are written to the [Access log](/en/admin/access-log): **Hold created**, **Added to hold**, **Hold released** and **Removal held** (when a source removes a document on hold).
+
+## Limits
+
+- A hold does not make Izumi a legal archive. It does not replace a system for legal record keeping.
+- A document cannot be taken out of a hold one by one: release the hold and create a new one.
+- A document can be on several holds. It stays protected while it is on at least one unreleased hold.
+- Google Drive documents have no history, so there is nothing to keep, and a file removed from Drive is not held.
+- You add documents to a hold from the **Documents** list, not from the **Holds** tab.
+
+## Troubleshooting
+
+- I cannot delete a document. It is probably on hold. Release the hold.
+- I cannot delete a source. It has documents on hold. Release the hold.
+- I do not see the name of the hold. Only company admins see it.

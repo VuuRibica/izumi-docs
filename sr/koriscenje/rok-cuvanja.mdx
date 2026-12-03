@@ -1,0 +1,80 @@
+---
+title: "Rok čuvanja"
+description: "Kako Izumi pokazuje dokumente kojima je prošao rok čuvanja i šta urednik može da uradi."
+---
+
+Važi za Izumi 0.10.1.
+
+Dokument može da ima rok čuvanja: datum posle koga treba odlučiti da li ga zadržati, arhivirati ili obrisati. Izumi ništa ne briše sam. On samo pokazuje dokumente kojima je rok prošao, a odluku donosi urednik domena, a brisanje odobrava admin firme.
+
+## Odakle dolazi rok
+
+- **Datum na dokumentu** (**Čuvaj do**). Dolazi iz zaglavlja fajla (`retain_until`, oblik `YYYY-MM-DD`), iz Push API poziva ili od urednika: u panelu **Stanje dokumenta** ili za više dokumenata odjednom u traci za izmenu.
+- **Pravilo domena** (**Čuvanje (godina)**). Admin firme postavlja broj godina od 1 do 100 u **Firme i članovi**, **Domeni**. Prazno znači bez pravila. Rok se računa od kraja važenja dokumenta (**Važi do**), a ako ga nema, od poslednje izmene ili provere.
+
+Datum na dokumentu zamenjuje pravilo domena, ne dopunjuje ga. Dokument je "prošao rok" kad je njegov datum pre današnjeg (po UTC datumu), ne na sam dan. U panelu stanja piše **Rok čuvanja** sa datumom ili **Bez roka**.
+
+<Frame>
+  <img src="/images/sr/companies-domains-roles/05-domain-rules.png" alt="Izumi, pravila domena: zastarelo posle, interval provere i čuvanje u godinama" />
+</Frame>
+
+## Odlučite o dokumentima kojima je prošao rok
+
+<Steps>
+  <Step title="Otvorite tab Rok čuvanja">
+    U **Red za pregled** kliknite **Rok čuvanja**. Tab vide urednici domena i admini firme (admin vidi domene koje sme da čita). Lista ima dokumente kojima je rok prošao, koji nisu na zadržavanju i za koje nema otvorenog zahteva za brisanje. Za svaki piše **Rok čuvanja** i **Osnov**: **Datum na dokumentu** ili **Pravilo domena (1 god.)**.
+
+    <Frame>
+      <img src="/images/sr/proposals/11-retention-tab.png" alt="Izumi, tab Rok čuvanja u Red za pregled" />
+    </Frame>
+  </Step>
+  <Step title="Izaberite odluku">
+    Za jedan dokument kliknite dugme u redu, a za više dokumenata označite redove i koristite traku iznad liste. Postoje tri odluke:
+
+    - **Produži**: upisujete novi datum **Čuvaj do**, mora biti posle današnjeg.
+    - **Arhiviraj**: dokument dobija status **Arhivirano**, ne pojavljuje se u podrazumevanoj pretrazi, ali ostaje u Izumiju.
+    - **Zatraži brisanje**: zahtev ide admin firme.
+
+    <Frame>
+      <img src="/images/sr/proposals/12-extend-dialog.png" alt="Izumi, dijalog Produži čuvanje" />
+    </Frame>
+  </Step>
+  <Step title="Potvrdite zahtev za brisanje">
+    Dijalog kaže: "Zahtev ide administratoru kompanije i ništa se ne briše dok ga ne odobri. Briše se samo Izumijeva kopija: ako je fajl i dalje u izvoru, Izumi će ga ponovo učitati."
+
+    <Frame>
+      <img src="/images/sr/proposals/13-request-deletion-dialog.png" alt="Izumi, dijalog Zatraži brisanje" />
+    </Frame>
+  </Step>
+  <Step title="Pročitajte rezultat">
+    Izumi javlja koliko je dokumenata produženo, arhivirano i za koliko je zatraženo brisanje. Preskočeni dokumenti su oni koji su u međuvremenu stavljeni na zadržavanje, već imaju zahtev ili im rok više nije istekao.
+  </Step>
+</Steps>
+
+## Šta se dešava posle odluke
+
+- **Produži** vraća dokument sa liste dok novi datum ne prođe.
+- **Arhiviraj** postavlja status **Arhivirano** i **Važi do** na današnji datum. Ako je dokument već imao raniji **Važi do**, taj datum ostaje. Dokument čiji rok dolazi iz pravila domena i koji je imao **Važi do** u budućnosti ili ga nije imao nestaje sa liste, jer se rok sada računa od danas. Dokument sa sopstvenim datumom **Čuvaj do** ili sa ranijim **Važi do** ostaje na listi dok ga ne produžite ili ne zatražite brisanje.
+- **Zatraži brisanje** pravi zahtev sa razlogom "Prošao rok čuvanja". Admin firme ga odlučuje u **Red za pregled**, **Brisanja**, kao svaki drugi zahtev, vidi [Brisanje i čuvanje](/sr/admin/brisanje). Odbijen zahtev vraća dokument na listu **Rok čuvanja**.
+
+<Frame>
+  <img src="/images/sr/proposals/14-deletions-retention.png" alt="Izumi, zahtev za brisanje sa razlogom Prošao rok čuvanja" />
+</Frame>
+
+## Zadržano
+
+Dokument na zadržavanju (admin firme ga stavlja, vidi [Zadržavanja](/sr/admin/zadrzavanja)) nikad nije na listi **Rok čuvanja**, a urednik ne može da pomeri njegov **Čuvaj do** unazad. U listi **Dokumenti** ima oznaku **Zadržano**, a filteri **Na zadržavanju** i **Prošao rok čuvanja** pokazuju oba stanja. Urednici i čitaoci vide samo "Zadržano". Ime zadržavanja vide samo admini firme.
+
+## Ograničenja
+
+- Izumi ništa ne briše sam. Svaki dokument kome je rok prošao čeka odluku.
+- Brisanje uklanja samo Izumijevu kopiju. Za izvor koji Izumi sam čita (SharePoint, OneDrive, Google Drive, agent na serveru) fajl koji je i dalje u izvoru vraća se kad se promeni.
+- Arhiviranje ne menja datum **Čuvaj do** na dokumentu.
+- Tab **Rok čuvanja** pokazuje do 50 dokumenata po strani. Ostalo dolazi preko **Učitaj još**.
+
+## Rešavanje problema
+
+- _"Nema dokumenata kojima je prošao rok čuvanja."_ Nijedan dokument nije prošao rok, ili su svi na zadržavanju ili već imaju zahtev.
+- _"Datum mora biti posle današnjeg."_ **Produži** traži datum posle današnjeg.
+- _Dokument kome je rok prošao nije na listi._ Možda je na zadržavanju, ima otvoren zahtev za brisanje ili ga ne vidite jer niste urednik domena.
+- _"Neki dokumenti su na zadržavanju i ne mogu se obrisati. Ništa nije odlučeno."_ Admin ne može da odobri brisanje dok je dokument na zadržavanju. Sačekajte oslobađanje.

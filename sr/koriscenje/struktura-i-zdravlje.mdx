@@ -3,7 +3,7 @@ title: "Struktura i zdravlje"
 description: "Pregled strukture znanja i njegovog zdravlja."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-20.
+Važi za Izumi 0.10.1.
 
 **Struktura i zdravlje** je mapa vaše firme. Krugovi su domeni (oblasti znanja), male tačke su osobe i izvori (Drive, otpremanje, beleške), a linije pokazuju ko i šta hrani koji domen. Mapa odgovara na pitanje "je li znanje ažurno i odakle dolazi". Ne pokazuje sadržaj dokumenata, već njihovu starost i stanje izvora.
 
@@ -46,7 +46,7 @@ Dugmad **Umanji**, **Uvećaj** i **Uklopi** zumiraju mapu. **Uklopi** vraća pre
 
 ## Šta znači "zdravlje"
 
-- Dokument je zastareo kad je prošlo više od 180 dana od poslednjeg pregleda, izmene u izvoru ili uvoza.
+- Samo dokument sa statusom **Aktuelno** ili **Nacrt** može da bude zastareo. Zastareo je kad mu je **Provera do** prošao. Ako **Provera do** nema, zastareo je kad je od poslednjeg pregleda, izmene u izvoru ili uvoza prošlo više dana nego što dozvoljava njegov domen (**Zastarelo posle (dana)**, podrazumevano 180). Admin firme postavlja taj broj po domenu, vidi [Kompanije, domeni, uloge](/sr/admin/kompanije-domeni-uloge#pravila-domena).
 - Domen je **Ažuran** (nijedan dokument nije zastareo), **Delimično zastareo** (neki jesu), **Zastareo** (svi jesu) ili **Prazan** (nema dokumenata). Boja prstena prati stanje.
 - Brojač "traži pažnju" broji domene koji su **Delimično zastareo** ili **Zastareo**. Klik na "N domena traži pažnju" ih istakne, drugi klik gasi isticanje.
 - Izvor ima svoje stanje: **U redu**, **Kasni** (nije sinhronizovan duže od tri intervala, najmanje 24 sata), **Pauziran** ili **Greška**.
@@ -79,14 +79,14 @@ Dugmad **Umanji**, **Uvećaj** i **Uklopi** zumiraju mapu. **Uklopi** vraća pre
 | Ko | Šta vidi |
 |---|---|
 | Admin firme | samo domene u kojima ima ulogu, kao svaki član, **Prikaži kao**, dugmad za izvore na kartici domena |
-| Urednik domena (iz koda) | samo svoje domene |
+| Urednik domena | samo svoje domene |
 | Čitalac | samo domene u kojima ima ulogu, sa dugmadima **Otvori domen** i **Otvori dokumente** |
-| Član bez uloge (iz koda) | prazna mapa |
+| Član bez uloge | prazna mapa |
 
 ## Ograničenja
 
 - Slike pokazuju stanje demo firmi na dan provere. Vaša mapa izgleda drugačije, zavisno od količine podataka i onoga što vidite.
-- "Zastareo" se računa po datumu poslednjeg pregleda, izmene u izvoru ili uvoza, ne po tome koliko se dokument čita.
+- "Zastareo" se računa po datumu **Provera do**, a bez njega po datumu poslednjeg pregleda, izmene u izvoru ili uvoza, ne po tome koliko se dokument čita.
 - Mapa ne prikazuje više od oko 3000 čvorova u jednom domenu. Za veće domene piše "Prikazano N od M dokumenata".
 - Naziv izvora na mapi je onaj koji je admin dao izvoru. Na slikama je jedan naziv zamenjen ("Company drive").
 - Zumiranje i **Uklopi** važe samo za tekući prikaz.

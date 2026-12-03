@@ -3,7 +3,7 @@ title: "Alati i primeri pitanja"
 description: "Pet alata koje AI vidi u Izumi, greške koje može da vrati i primeri pitanja."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-20. Alati i greške su provereni po kodu servera, a pozivi `whoami`, `search`, `get_document`, `who_knows` i `propose_note` provereni su uživo u ChatGPT-u i claude.ai, a `propose_note` i u Slackbotu (vidi stranice tih alata).
+Važi za Izumi 0.10.1.
 
 Izumi izlaže AI alatu pet alata. Vi ne pozivate alate sami: pitate svoj AI alat, a on bira alat. Ovde vidite šta svaki radi, da biste znali šta da tražite.
 
@@ -12,8 +12,8 @@ Izumi izlaže AI alatu pet alata. Vi ne pozivate alate sami: pitate svoj AI alat
 | Alat | Šta radi | Pravo |
 |---|---|---|
 | `whoami` | Kaže alatu ko ste i koje firme i domene veza sme da čita. | `read` |
-| `search` | Pretražuje znanje firme i vraća odlomke kao dokaz, sa izvorom, linkom, autorom i svežinom. Ne odgovara na pitanja, odgovor sastavlja AI alat. Vraća do 8 dokumenata. | `read` |
-| `get_document` | Vraća ceo tekst jednog dokumenta po ID-u, po stranicama. | `read` |
+| `search` | Pretražuje znanje firme i vraća odlomke kao dokaz, sa izvorom, linkom, autorom i svežinom. Ne odgovara na pitanja, odgovor sastavlja AI alat. Vraća do 8 dokumenata. Podrazumevano samo dokumente koji danas važe. | `read` |
+| `get_document` | Vraća ceo tekst jednog dokumenta po ID-u, po stranicama, sa stanjem važenja. Može da vrati raniju verziju i spisak sačuvanih verzija. | `read` |
 | `who_knows` | Predlaže do pet kolega koji znaju temu, sa razlogom. | `read` |
 | `propose_note` | Predlaže novu belešku za jedan domen (`firma/domen`, naslov i tekst u Markdown-u). | `propose` |
 
@@ -46,8 +46,17 @@ Izumi izlaže AI alatu pet alata. Vi ne pozivate alate sami: pitate svoj AI alat
 - "Zapiši ovaj zaključak kao predlog za pregled."
 
 <Info>
-AI alat bira alat sam, pa dobro pitanje ne mora da pominje ime alata. U proverama smo ih pominjali ("Pozovi Izumi alat search …") da bismo bili sigurni koji se poziva.
+AI alat bira alat sam, pa dobro pitanje ne mora da pominje ime alata. Ako želite da budete sigurni koji se poziva, pomenite ga ("Pozovi Izumi alat search …").
 </Info>
+
+## Važenje i istorija
+
+Alati vide stanje dokumenta (status, **Važi od**, **Važi do**, **Provera do**), vidi [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija).
+
+- `search` podrazumevano vraća samo dokumente koji danas važe. Parametar `lifecycle` sa vrednošću `all` vraća i nacrte, dokumente koji još nisu na snazi, istekle, zamenjene i arhivirane. Parametar `as_of` (datum `YYYY-MM-DD`, UTC) procenjuje važenje na taj dan umesto danas, a rezultati izmenjeni posle tog dana nose oznaku `changed_after_as_of`. Odgovor kaže koliko je dokumenata sakriveno i zašto.
+- `get_document` uvek vraća tekst, i za istekao ili zamenjen dokument, uz njegovo važenje. Parametar `version` vraća raniju sačuvanu verziju (odgovor ima `version_info` sa poljem `is_current`), a verzija koju Izumi nije sačuvao daje `not_found`. Parametar `include_history` na prvoj strani navodi sačuvane verzije, najnovije prvo, najviše 50.
+- Istorija počinje od prve sinhronizacije posle uvođenja istorije verzija. Dokumenti sa Google Drive-a i web isečci nemaju istoriju.
+- Svaki poziv `get_document` upisuje se u [Log pristupa](/sr/admin/log-pristupa) sa brojem verzije, pa admin može da otvori tačan tekst koji je alat dobio.
 
 ## Šta se desi sa predlogom
 
@@ -84,5 +93,5 @@ Greška alata je odgovor sa porukom i kodom. Poruke su fiksni engleski tekst.
 ## Rešavanje problema
 
 - AI alat kaže da nema alata Izumi: veza nije uključena u tom chatu ili je istekla. Vidi stranicu svog alata.
-- `search` ne vraća ono što očekujete: proverite da li dokument vidite u **Dokumenti**. Alat ne vidi više od vas.
+- `search` ne vraća ono što očekujete: proverite da li dokument vidite u **Dokumenti**. Alat ne vidi više od vas. Dokument koji danas ne važi je podrazumevano sakriven, pa zamolite alat da koristi `lifecycle` `all`.
 - Predloga nema u **Red za pregled**: proverite domen u kom je predložen i da li alat nije vratio grešku.

@@ -3,7 +3,7 @@ title: "Search"
 description: "How to find an answer in your company's knowledge."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-20.
+Applies to Izumi 0.10.1.
 
 Search is the first screen in Izumi. You type a question, and Izumi returns the documents and passages that match, only from the domains where you have a role.
 
@@ -25,7 +25,7 @@ Search is the first screen in Izumi. You type a question, and Izumi returns the 
     </Frame>
   </Step>
   <Step title="Narrow the results">
-    On the same screen you change the query and add filters: **Domain**, **Source**, **Type**, **Updated since**, **Flag**. **All companies** searches every company you belong to, and shows only when you are in more than one company.
+    On the same screen you change the query and add filters: **Domain**, **Source**, **Type**, **Updated since**, **Flag**, **Validity**, **Review overdue**, **Expires within 30 days**, **Past retention date** and **On hold**. **All companies** searches every company you belong to, and shows only when you are in more than one company.
   </Step>
   <Step title="Check the passage">
     Click the eye icon (**Preview**) on a result. A panel opens on the right with the path to the passage (source, document, passage), the contributors, and the passage with a copy icon (**Copy citation**). **Open document** takes you to the full page.
@@ -38,6 +38,18 @@ Search is the first screen in Izumi. You type a question, and Izumi returns the 
 
 After an earlier search, **Home** shows a **Recent** list with a **Clear** button. It is kept only in your browser, not on the server.
 
+## Documents that are not valid today
+
+By default search shows only documents that are valid today. A document with the status **Draft**, **Superseded** or **Archived**, one that has not taken effect yet, and one whose **Valid until** has passed do not appear in the results. This way a replaced rule does not look like it is in force.
+
+If such documents were among the matches, a notice above the results says how many were hidden and which, for example "Documents hidden because they are not valid today: 1 (Superseded 1)." The **Show all** button puts them back in the results, with a validity label next to the title. The **Validity** filter picks one specific state.
+
+<Frame>
+  <img src="/images/en/search/05-hidden-notice.png" alt="Izumi, search with a notice about hidden documents and the Show all button" />
+</Frame>
+
+The same rule applies to AI tools, see [Tools and sample questions](/en/ai-tools/tools#validity-and-history).
+
 ## What you see when there are no results
 
 If the filters exclude everything, you see "No results for this query." Remove the filters or change the query.
@@ -48,8 +60,9 @@ If the filters exclude everything, you see "No results for this query." Remove t
 
 ## Limits
 
-- One search returns at most 8 documents. When the answer is too long, Izumi cuts it and shows _"The best results are shown; narrow the search with the filters."_ (checked live as a member).
+- One search returns at most 8 documents. When the answer is too long, Izumi cuts it and shows _"The best results are shown; narrow the search with the filters."_.
 - Search always returns the closest matches, even for a nonsense query. A result at the top does not mean it fits: read the passage.
+- Search finds only the current text of a document. Earlier versions are not searched.
 - The query needs at least 2 characters.
 - Highlighting follows the words in your query, not every related word.
 - Diacritics do not get in the way: a query without č, ć, š, ž and đ returns the same results. A Cyrillic query finds Latin documents and the other way round, and an English query finds Serbian documents.
@@ -61,4 +74,4 @@ If the filters exclude everything, you see "No results for this query." Remove t
 - _"The query needs at least 2 characters."_ Type at least two characters.
 - _"The search failed."_ Try again. If it keeps happening, tell your company admin.
 - _The results are not what you were looking for._ Open the passage (eye icon) and check. Phrase the question the way the document does, or narrow it with the **Domain** filter.
-- _You know a document exists, but you do not see it._ You have no role in its domain. Ask your company admin.
+- _You know a document exists, but you do not see it._ It may not be valid today: look for the notice about hidden documents and click **Show all**. If there is none, you have no role in its domain. Ask your company admin.

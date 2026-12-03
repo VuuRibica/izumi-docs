@@ -3,7 +3,7 @@ title: "Documents"
 description: "Browse documents and their sources."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-20.
+Applies to Izumi 0.10.1.
 
 **Documents** is the list of every document you may see, with filters and sorting. From here you open a document and read its text.
 
@@ -11,17 +11,17 @@ Checked on Izumi 0.5.7, 2026-11-20.
 
 <Steps>
   <Step title="Open Documents">
-    Click **Documents** in the left menu. The columns are **Title**, **Domain**, **Source**, **Author**, **Updated**, **Reviewed** and **Flags**. The newest come first by default. Click a column heading to sort by it (the screenshot is sorted by **Title**).
+    Click **Documents** in the left menu. The columns are **Title**, **Domain**, **Source**, **Author**, **Updated**, **Reviewed** and **Flags**. The newest come first by default. Click a column heading to sort by it (the screenshot is sorted by **Title**). Next to the title is a validity label (**Valid**, **Draft**, **Upcoming**, **Expired**, **Superseded** or **Archived**) and, where it applies, the label **On hold**. What the labels mean is on [Validity and history](/en/using/validity-and-history).
 
     <Frame>
       <img src="/images/en/documents/01-documents-list.png" alt="Izumi, the documents list" />
     </Frame>
   </Step>
   <Step title="Sort and filter">
-    Click a column name to sort the list. The filters above the list are the same as in search, plus **Freshness** (a document is stale when it is older than 180 days). The list loads 50 rows at a time, and **Load more** brings the rest.
+    Click a column name to sort the list. The filters above the list are the same as in search, plus **Freshness** (**Stale (past the domain limit)**), **Validity**, **Review overdue**, **Expires within 30 days**, **Past retention date** and **On hold**. A document is stale when it passes the limit of its domain (180 days by default), see [Validity and history](/en/using/validity-and-history#a-stale-document). The list loads 50 rows at a time, and **Load more** brings the rest.
   </Step>
   <Step title="Open a document">
-    Click the title. You see the title, the domain, and **Open the source** (a link to the source, for example Google Drive; if the source has no link, it says "The source has no link."). On the right are the details: **Domain**, **Source**, **Type**, **Language**, **Author**, **Owner**, **Updated**, **Reviewed** and **Contributors**.
+    Click the title. You see the title, the domain, and **Open the source** (a link to the source, for example Google Drive; if the source has no link, it says "The source has no link."). On the right are the details: **Domain**, **Source**, **Type**, **Language**, **Author**, **Owner**, **Updated**, **Reviewed** and **Contributors**, and below them the **Document state** panel (status, validity dates, review, retention date). An editor of the domain changes it, everyone else only reads it. The tabs **Text** and **History** above the text show the current text and earlier versions, see [Validity and history](/en/using/validity-and-history#version-history).
 
     <Frame>
       <img src="/images/en/documents/02-document-view.png" alt="Izumi, the document page" />
@@ -41,8 +41,9 @@ Checked on Izumi 0.5.7, 2026-11-20.
 - You only see documents from the domains where you have a role. The same holds for a company admin. An admin can view the list as another member (**Preview**).
 - The circle in front of the domain is only a color tag for the domain, not a loading indicator.
 - Web clips carry the labels **Web clip** and **Untrusted (web)**. Treat them as untrusted.
-- A regular member does not see **Sources**, **Import report** and **Companies and members**. The left menu of a member (checked live) has **Home**, **Documents**, **Review queue**, **Access log**, **Structure & health** and **My tokens and profile**, and the list holds only the domains where they have a role.
-- A table inside a PDF is shown as a table in the **Formatted** view (checked live as a member on a PDF with a staff directory).
+- A regular member does not see **Sources**, **Import report** and **Companies and members**. The left menu of a member has **Home**, **Documents**, **Review queue**, **Access log**, **Structure & health** and **My tokens and profile**, and the list holds only the domains where they have a role.
+- A table inside a PDF is shown as a table in the **Formatted** view.
+- An editor can select documents on the list and change their state together or add them to a hold (up to 500 at once), see [Validity and history](/en/using/validity-and-history#change-many-documents-at-once).
 
 ## Troubleshooting
 

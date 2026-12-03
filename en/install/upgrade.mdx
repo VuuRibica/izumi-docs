@@ -3,7 +3,7 @@ title: "Upgrade"
 description: "How to move to a new version."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21: `./tb upgrade` live on a throwaway stack (Docker Desktop, Mac, arm64), and production by reading.
+Applies to Izumi 0.10.1.
 
 An upgrade is one command, `./tb upgrade <version>`, which first takes a backup and then changes the version. This page describes the steps, the exit codes and the way back.
 
@@ -12,6 +12,25 @@ An upgrade is one command, `./tb upgrade <version>`, which first takes a backup 
 - Read the `CHANGELOG.md` of the new release. Every entry says "No migration" or names the migration and how it is reverted. For example, 0.5.3 had one migration (`0036_pending_clips.sql`, only a new function), and most 0.5.x releases have none.
 - Check that `.env` has `TB_BACKUP_KEY`. An upgrade without it stops, because it takes a backup first.
 - A migration can lock a table: plan a window. `app`, `worker` and `backup` are stopped during the upgrade anyway.
+
+## Upgrading to 0.8.0 through 0.10.1
+
+Three releases add time and versions to documents. Each has one migration that is applied by `./tb upgrade` as usual and changes no existing row. You set nothing in `.env`.
+
+| Release | Migration | What it adds |
+|---|---|---|
+| 0.8.0 | 0043 | Document state: status, validity dates, review and stale rules per domain. |
+| 0.9.0 | 0044 | Version history. It is on by default for every company. |
+| 0.10.0 | 0045 | Retention dates and holds. |
+| 0.10.1 | none | A hold also protects `retain_until` from the file's front matter. |
+
+- Right after the upgrade every document has the status **Current** with no dates, no domain has a retention rule and there are no holds, so search, the map and the lists behave as before.
+- **Check the front matter of your files before you upgrade.** Front matter takes effect file by file, at the next sync of each file: the keys `status`, `effective_from`, `valid_until`, `review_due` and `retain_until`. A file with `status: draft`, a future `effective_from` or a past `valid_until` then leaves the default search. Search the synced folders, for example `grep -rnE '^(status|effective_from|valid_until|review_due|retain_until):' <folder>`, and remove or fix every key you do not want to apply.
+- A file whose `status` is not `draft`, `current`, `superseded` or `archived` (for example an Obsidian `status: wip`), or whose date is not a real date written `YYYY-MM-DD`, fails its sync with a reason. The last good version stays. Fix the front matter and sync again.
+- Version history starts with the first sync after the upgrade. Texts replaced before that are not kept. The worker cleans history once a day. The optional variable `TB_HISTORY_PRUNE_MS` (default 86400000, from 1000 to 86400000) changes how often. The default needs no change in `.env`.
+- If `reviewed_at` matters to your company: a sync without that value now keeps the old one. Before, it cleared it.
+
+What the new releases mean in daily use: [Validity and history](/en/using/validity-and-history), [Retention](/en/using/retention), [Holds](/en/admin/holds).
 
 ## Upgrade
 
@@ -51,7 +70,7 @@ At the end it prints the old and the new version, the backup file and the applie
 
 | Code | Meaning |
 |---|---|
-| 1 | The image is neither local nor available to pull, or stopping the services or writing the env file failed (from the code). |
+| 1 | The image is neither local nor available to pull, or stopping the services or writing the env file failed. |
 | 2 | The version is not `MAJOR.MINOR.PATCH`, or it is the version that already runs, or the previous upgrade failed and the way back is not finished. |
 | 4 | The backup did not succeed. Nothing was changed. |
 | 5 | `migrate` failed. `app`, `worker` and `backup` stay stopped, because the schema may be half migrated and no version may run on it (and the nightly backup of such a database would sit next to a clean one). |

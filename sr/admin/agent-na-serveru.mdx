@@ -3,9 +3,9 @@ title: "Agent na serveru"
 description: "Neka Izumi sam prati deljeni folder na vašem serveru."
 ---
 
-<Note>Ova stranica opisuje Izumi 0.7.1 i agenta 1.0.1, prema kodu.</Note>
+Važi za Izumi 0.10.1 i agenta 1.0.1.
 
-Agent je mali program na serveru na kome je deljeni folder. Na svakih 15 minuta pogleda folder i pošalje Izumiju nove, izmenjene, premeštene i nestale fajlove. Puni jedan izvor **Fajlovi iz foldera** (iz koda).
+Agent je mali program na serveru na kome je deljeni folder. Na svakih 15 minuta pogleda folder i pošalje Izumiju nove, izmenjene, premeštene i nestale fajlove. Puni jedan izvor **Fajlovi iz foldera**.
 
 - Radi kao Windows servis ili kao Docker kontejner (Synology, QNAP, Linux).
 - Folder samo čita. Nikad ne piše, ne briše i ne menja fajlove na disku.
@@ -60,7 +60,7 @@ Kartica se sama osvežava dok je kod prikazan. Kad agent upotrebi kod, kod nesta
   </Step>
 </Steps>
 
-Šta install radi (iz koda):
+Šta install radi:
 
 - Kopira agenta u `C:\Program Files\Izumi Agent` i pravi servis **Izumi Agent** (ime servisa `IzumiAgent`).
 - Stanje agenta (uparivanje, log) čuva u `C:\ProgramData\Izumi Agent`. Log je u podfolderu `logs`.
@@ -156,6 +156,7 @@ Dokumenti ostaju u pretrazi u svakom stanju. Nijedno stanje ne pravi zahteve za 
 ## Ograničenja
 
 - Windows paket je za 64-bitni Windows (amd64). Docker slike su za amd64 i arm64.
+- Windows program agenta nije potpisan Authenticode sertifikatom. SmartScreen može da upozori na fajl preuzet u pregledaču, a antivirus ili EDR program može da ga označi. Dozvolite ga po pravilima svoje firme.
 - Jedan izvor ima najviše 200.000 fajlova. Svaki fajl najviše 50 MB.
 - Jedan izvor, jedan folder, jedan domen. Za više domena napravite više izvora.
 - Agent šalje na svakih 15 minuta. Interval se ne menja na kartici.

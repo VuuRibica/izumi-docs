@@ -3,33 +3,47 @@ title: "Brisanje i čuvanje"
 description: "Šta se briše, kada i kako."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21.
+Važi za Izumi 0.10.1.
 
-Ova stranica kaže šta se briše kada nešto uklonite, šta ostaje i koliko dugo se čuvaju zapisi. Svako pravilo ima izvor: proverili smo ga uživo, ili je iz koda ili iz vodiča za instalaciju dokumenta proizvoda.
+Ova stranica kaže šta se briše kada nešto uklonite, šta ostaje i koliko dugo se čuvaju zapisi.
 
 ## Šta se briše kada...
 
-| Radnja | Šta se briše | Šta ostaje | Izvor |
-|---|---|---|---|
-| Obrišete izvor (**Obriši izvor**) | Izvor i svi dokumenti koje je uvezao, sa tekstom i indeksom za pretragu. Ne može se poništiti. | Fajlovi u spoljnom sistemu (Drive, SharePoint). Redovi u logu pristupa. | Uživo (Drive, Upload, Push, Web clip, SharePoint) |
-| Fajl nestane iz spoljnog izvora | Dokument se uklanja pri sledećem uvozu (ishod **Uklonjeno** u **Izveštaj uvoza**). | Zapis u logu. | Iz koda |
-| Fajl nestane iz foldera (agent ili kompletan izvoz) | Ništa samo. Nastaje zahtev u **Red za pregled**, kartica **Brisanja**. Dokument ostaje u pretrazi dok admin ne odluči. | Dokument. | Iz koda |
-| Admin klikne **Obriši iz Izumija** u **Brisanja** | Taj dokument, posle potvrde. | Ostali dokumenti izvora. | Iz koda |
-| Prekinete uparivanje agenta (**Prekini uparivanje**) | Ništa. Agent više ne može da šalje fajlove. | Izvor i svi dokumenti. | Iz koda |
-| Izmenite pravila uvoza tako da fajl više nije uključen | Dokument se uklanja pri sledećem uvozu. Potvrda **Sačuvati pravila?** unapred kaže koliko dokumenata se uklanja. | Fajl u spoljnom sistemu. | Uživo (potvrda), iz koda (uklanjanje) |
-| Uklonite člana (**Ukloni**) | Članstvo u firmi i sve njegove uloge. | Nalog osobe i svi dokumenti koje je dodala. | Iz teksta dijaloga i vodiča za instalaciju |
-| Opozovete token (**Opozovi**) | Token odmah prestaje da važi. | Zapisi u logu o njegovoj upotrebi. | Uživo |
-| Opozovete pozivnicu (**Opozovi**) | Pozivnica se poništava. | Ništa drugo. | Uživo |
-| Arhivirate domen (**Arhiviraj**) | Odmah ništa. Pri sledećem uvozu Drive i Microsoft izvora dokumenti tog domena se uklanjaju. Uloge u domenu više ne daju pristup. | Uloge (bez pristupa) i ostali dokumenti. | Iz koda |
-| Odobrite predlog | Ništa. Beleška nastaje. | Predlog sa statusom **Odobreno**. | Uživo |
-| Predlog istekne (30 dana) | Ništa. Status postaje **Isteklo**. | Predlog, bez teksta beleške u pretrazi. | Iz koda |
-| Obrišete dokument pushovan API-jem (`DELETE`) | Taj dokument. Samo vlasnik id-a, dok je urednik domena. | Ostali dokumenti iz izvora Push. | Iz dokumentacije push API-ja, nije provereno uživo |
+| Radnja | Šta se briše | Šta ostaje |
+|---|---|---|
+| Obrišete izvor (**Obriši izvor**) | Izvor i svi dokumenti koje je uvezao, sa tekstom i indeksom za pretragu. Ne može se poništiti. | Fajlovi u spoljnom sistemu (Drive, SharePoint). Redovi u logu pristupa. |
+| Fajl nestane iz spoljnog izvora | Dokument se uklanja pri sledećem uvozu (ishod **Uklonjeno** u **Izveštaj uvoza**). | Zapis u logu. |
+| Fajl nestane iz foldera (agent ili kompletan izvoz) | Ništa samo. Nastaje zahtev u **Red za pregled**, kartica **Brisanja**. Dokument ostaje u pretrazi dok admin ne odluči. | Dokument. |
+| Admin klikne **Obriši iz Izumija** u **Brisanja** | Taj dokument, posle potvrde. | Ostali dokumenti izvora. |
+| Prekinete uparivanje agenta (**Prekini uparivanje**) | Ništa. Agent više ne može da šalje fajlove. | Izvor i svi dokumenti. |
+| Izmenite pravila uvoza tako da fajl više nije uključen | Dokument se uklanja pri sledećem uvozu. Potvrda **Sačuvati pravila?** unapred kaže koliko dokumenata se uklanja. | Fajl u spoljnom sistemu. |
+| Uklonite člana (**Ukloni**) | Članstvo u firmi i sve njegove uloge. | Nalog osobe i svi dokumenti koje je dodala. |
+| Opozovete token (**Opozovi**) | Token odmah prestaje da važi. | Zapisi u logu o njegovoj upotrebi. |
+| Opozovete pozivnicu (**Opozovi**) | Pozivnica se poništava. | Ništa drugo. |
+| Arhivirate domen (**Arhiviraj**) | Odmah ništa. Pri sledećem uvozu Drive i Microsoft izvora dokumenti tog domena se uklanjaju. Uloge u domenu više ne daju pristup. | Uloge (bez pristupa) i ostali dokumenti. |
+| Dokumentu prođe rok čuvanja | Ništa samo. Dokument se pojavljuje u tabu **Rok čuvanja**, a urednik može da ga produži, arhivira ili zatraži brisanje. | Dokument. |
+| Urednik zatraži brisanje dokumenta kome je prošao rok | Ništa dok admin ne odluči. Nastaje zahtev u **Brisanja** sa razlogom "Prošao rok čuvanja". Kad admin odobri, briše se samo Izumijeva kopija. | Dokument do odluke. Fajl u izvoru. |
+| Dokument je na zadržavanju | Ništa. Brisanje je odbijeno, istorija se ne čisti, a tekst koji je izvor uklonio ostaje (osim za Google Drive). | Dokument i istorija. |
+| Obrišete istoriju dokumenta ili domena | Sve ranije verzije. Ne može se poništiti. | Trenutni tekst. |
+| Odobrite predlog | Ništa. Beleška nastaje. | Predlog sa statusom **Odobreno**. |
+| Predlog istekne (30 dana) | Ništa. Status postaje **Isteklo**. | Predlog, bez teksta beleške u pretrazi. |
+| Obrišete dokument pushovan API-jem (`DELETE`) | Taj dokument. Samo vlasnik id-a, dok je urednik domena. | Ostali dokumenti iz izvora Push. |
+
+## Zahtevi za brisanje
+
+Zahtev za brisanje nastaje kad fajl nestane iz foldera izvora i kad urednik zatraži brisanje dokumenta kome je prošao rok čuvanja. Admin ih odlučuje u **Red za pregled**, tab **Brisanja**: **Obriši iz Izumija** ili **Zadrži**. Zahtev iz roka čuvanja ima razlog "Prošao rok čuvanja". Dokument na zadržavanju ima oznaku **Na zadržavanju: ime** i ne može se obrisati dok se zadržavanje ne oslobodi.
+
+<Frame>
+  <img src="/images/sr/proposals/14-deletions-retention.png" alt="Izumi, zahtev za brisanje sa razlogom Prošao rok čuvanja" />
+</Frame>
+
+Briše se samo Izumijeva kopija. Ako je fajl i dalje u izvoru, Izumi će ga ponovo učitati.
 
 ## Šta ne možete da obrišete iz web strane
 
 - Pojedinačan dokument. Lista **Dokumenti** i stranica dokumenta nemaju brisanje. Dokument uklanjate brisanjem izvora, sa izvora, ili kroz push API.
 - Pojedinačan web clip isečak. Briše se ceo izvor **Web clip**, a tada nestaju svi isečci firme.
-- Odobrenu belešku. Briše se samo ceo izvor beleški, a tada nestaju sve odobrene beleške firme (iz koda).
+- Odobrenu belešku. Briše se samo ceo izvor beleški, a tada nestaju sve odobrene beleške firme.
 - Firmu i nalog osobe. To radi operator servera, vidi dole.
 
 <Info>
@@ -46,18 +60,18 @@ Izvor beleški i izvor **Web clip** imaju istu komandu **Obriši izvor** kao ost
     Dijalog **Obrisati izvor?** kaže: _"Izvor „…” i svi dokumenti koje je uvezao (N dokumenata) biće uklonjeni iz Izumija. Ovo se ne može poništiti."_ Kliknite **Obriši**. Poruka je _"Izvor je obrisan."_
   </Step>
   <Step title="Pogledajte log">
-    Za svaki uklonjen dokument u [Log pristupa](/sr/admin/log-pristupa) nastaje red `doc.removed` (u filteru **Radnja**: Dokument uklonjen) (iz koda). Naslov ni putanja se ne prikazuju u logu na vebu.
+    Za svaki uklonjen dokument u [Log pristupa](/sr/admin/log-pristupa) nastaje red `doc.removed` (u filteru **Radnja**: Dokument uklonjen). Naslov ni putanja se ne prikazuju u logu na vebu.
   </Step>
 </Steps>
 
-Brisanje je odbijeno dok je uvoz izvora u toku (iz koda). Sačekajte da se uvoz završi i ponovite.
+Brisanje je odbijeno dok je uvoz izvora u toku. Sačekajte da se uvoz završi i ponovite. Brisanje je odbijeno i dok izvor ima dokumente na zadržavanju: "Ovaj izvor ima dokumente na zadržavanju (broj). Oslobodite zadržavanje pre brisanja izvora."
 
 ## Koliko se čuvaju zapisi
 
 - **Log pristupa** se čuva po firmi: podrazumevano 365 dana, najmanje 30 i najviše 3650. Admin menja rok u **Čuvanje zapisa o pristupu (dani)** (vidi [Kompanije, domeni, uloge](/sr/admin/kompanije-domeni-uloge)).
-- Radnik jednom dnevno briše zapise starije od roka (iz vodiča za instalaciju). Zapisi obrisane firme ili osobe ostaju dok im ne istekne rok.
-- Radnik jednom na sat postavlja status **Isteklo** predlozima starijim od 30 dana (iz koda).
-- Izumi ne briše dokumente po roku. U kodu postoji samo čišćenje zapisa o pristupu i isteklih podataka za povezivanje AI alata (iz koda).
+- Radnik jednom dnevno briše zapise starije od roka. Zapisi obrisane firme ili osobe ostaju dok im ne istekne rok.
+- Radnik jednom na sat postavlja status **Isteklo** predlozima starijim od 30 dana.
+- Izumi ne briše dokumente po roku. Dokumentima kojima je prošao rok čuvanja samo se nudi odluka, vidi [Rok čuvanja](/sr/koriscenje/rok-cuvanja). Automatski se čiste samo zapisi o pristupu, istekli podaci za povezivanje AI alata i ranije verzije dokumenata po pravilu čuvanja (jednom noću, vidi [Kompanije, domeni, uloge](/sr/admin/kompanije-domeni-uloge#istorija-verzija)). Dokumenti na zadržavanju su van čišćenja, vidi [Zadržavanja](/sr/admin/zadrzavanja).
 
 ## Brisanje koje radi operator
 
@@ -74,7 +88,7 @@ Tačne komande su u vodiču za instalaciju proizvoda i nisu deo ove stranice.
 
 - Brisanje izvora se ne može poništiti.
 - Dokument obrisan sa izvorom se vraća samo novim uvozom ili novim otpremanjem, ako izvor opet postoji.
-- Fajlovi u Drive-u i SharePoint-u se nikad ne menjaju ni brišu (iz koda: Izumi traži samo dozvole za čitanje).
+- Fajlovi u Drive-u i SharePoint-u se nikad ne menjaju ni brišu: Izumi traži samo dozvole za čitanje.
 
 ## Rešavanje problema
 

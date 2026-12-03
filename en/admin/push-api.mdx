@@ -3,7 +3,7 @@ title: "Push API"
 description: "Send documents to Izumi from other systems."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21.
+Applies to Izumi 0.10.1.
 
 The push API is for a system or a person that sends their own Markdown documents to Izumi from outside, for example from an n8n flow. The document skips the review queue. The worker indexes it within seconds, the author is the owner of the token, it is never marked as reviewed and has no note label. Whoever wants a reviewed note uses the MCP tool `propose_note` (see [Review queue](/en/admin/review-queue)).
 
@@ -19,7 +19,7 @@ The comparison is on the page [Source: files from a folder](/en/admin/sources-up
 ## Before you start
 
 - An Izumi account and the **Editor** role in the domain you send documents to.
-- You do not create the **Push** source yourself. It appears by itself on the first push call in the company, exactly one per company (from the code).
+- You do not create the **Push** source yourself. It appears by itself on the first push call in the company, exactly one per company.
 - You create a token in **My tokens and profile**. The value of the token is shown only once, when it is created.
 
 ## Create a push token
@@ -52,7 +52,7 @@ Do not put the token in code or in messages. You revoke it in the token list, **
 
 <Steps>
   <Step title="Send a POST">
-    `POST /v1/push/documents` with the header `Authorization: Bearer <token>` and a JSON body (`Content-Type: application/json`). The required fields are `company` (company slug), `domain` (domain slug, you must be an editor of that domain), `external_id` (your document id, 1 to 500 visible ASCII characters without spaces), `title` (1 to 300 characters) and `markdown` (at least 1 character, at most 1 MiB UTF-8). The optional fields are `url` (http or https, up to 2048 characters), `updated_at` (ISO 8601 with a zone) and `language` (`sr`, `en` or `other`).
+    `POST /v1/push/documents` with the header `Authorization: Bearer <token>` and a JSON body (`Content-Type: application/json`). The required fields are `company` (company slug), `domain` (domain slug, you must be an editor of that domain), `external_id` (your document id, 1 to 500 visible ASCII characters without spaces), `title` (1 to 300 characters) and `markdown` (at least 1 character, at most 1 MiB UTF-8). The optional fields are `url` (http or https, up to 2048 characters), `updated_at` (ISO 8601 with a zone), `language` (`sr`, `en` or `other`) and the document state fields: `status` (`draft`, `current`, `superseded` or `archived`), `effective_from`, `valid_until`, `review_due` and `retain_until` (dates written `YYYY-MM-DD`). What these fields mean is on [Validity and history](/en/using/validity-and-history) and [Retention](/en/using/retention).
 
     ```
     curl -sS https://izumi.example.com/v1/push/documents \
@@ -74,7 +74,7 @@ Do not put the token in code or in messages. You revoke it in the token list, **
   </Step>
 </Steps>
 
-The external id belongs to the person who sent it first, per company. The same id again is an update, there is no separate route for changes. The same title and text are not indexed again. Izumi itself writes the document header (title, language, author, time, no labels) before your Markdown. If your Markdown starts with a `---` block, it stays plain text and cannot set labels or another author.
+The external id belongs to the person who sent it first, per company. The same id again is an update, there is no separate route for changes. The same title and text are not indexed again. Izumi itself writes the document header (title, language, author, time, the state fields if you sent them, no labels) before your Markdown. If your Markdown starts with a `---` block, it stays plain text and cannot set labels or another author.
 
 ## Remove a document
 
@@ -82,7 +82,7 @@ The external id belongs to the person who sent it first, per company. The same i
 
 ## Send files from a folder
 
-The same token route also takes whole files, into a **Files from a folder** source with manual upload (from the code).
+The same token route also takes whole files, into a **Files from a folder** source with manual upload.
 
 - A company admin creates the source on the **Sources** page. The admin reads the source id from `GET /v1/companies/<company slug>/sources`, field `id`, while signed in.
 - You need a token with the `push` scope and the **editor** role in the domain of the source.
@@ -114,7 +114,7 @@ When an export holds the whole folder, open a session, send one upload per zip w
 
 ## n8n
 
-In n8n use the HTTP Request node (from the install guide, not checked live).
+In n8n use the HTTP Request node.
 
 - A credential of type `Header Auth`: `Name` `Authorization`, `Value` `Bearer tb_pat_...`.
 - Push: `Method` `POST`, `URL` `https://<Izumi address>/v1/push/documents`, `Send Body` on, JSON with the fields above. Leave out `url`, `updated_at` and `language` when they have no value, because an empty string is refused.

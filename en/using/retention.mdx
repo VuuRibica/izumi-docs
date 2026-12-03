@@ -1,0 +1,80 @@
+---
+title: "Retention"
+description: "How Izumi shows documents past their retention date and what an editor can do."
+---
+
+Applies to Izumi 0.10.1.
+
+A document can have a retention date: a date after which someone should decide whether to keep, archive or delete it. Izumi deletes nothing on its own. It only shows documents whose date has passed. An editor of the domain makes the decision, and a company admin approves any deletion.
+
+## Where the date comes from
+
+- **A date on the document** (**Keep until**). It comes from the file's front matter (`retain_until`, written `YYYY-MM-DD`), from a Push API call, or from an editor: in the **Document state** panel, or for many documents at once in the bulk bar.
+- **A domain rule** (**Retention (years)**). A company admin sets a number of years from 1 to 100 in **Companies and members**, **Domains**. Empty means no rule. The date is counted from the end of the document's validity (**Valid until**), or else from its last change or review.
+
+A date on the document replaces the domain rule, it does not add to it. A document is "past retention" when its date is before today (UTC), not on the day itself. The state panel shows **Retention date** with the date, or **No retention date**.
+
+<Frame>
+  <img src="/images/en/companies-domains-roles/05-domain-rules.png" alt="Izumi, domain rules: stale after, review interval and retention in years" />
+</Frame>
+
+## Decide about documents past retention
+
+<Steps>
+  <Step title="Open the Retention tab">
+    In the **Review queue** click **Retention**. Editors of a domain and company admins see the tab (an admin sees the domains they may read). The list holds documents past their date that are not on hold and have no open deletion request. Each row shows **Retention date** and **Based on**: **Date on the document** or **Domain rule (1 years)**.
+
+    <Frame>
+      <img src="/images/en/proposals/11-retention-tab.png" alt="Izumi, the Retention tab in the Review queue" />
+    </Frame>
+  </Step>
+  <Step title="Choose a decision">
+    For one document click a button in its row. For many documents, tick the rows and use the bar above the list. There are three decisions:
+
+    - **Extend**: you enter a new **Keep until** date, which must be after today.
+    - **Archive**: the document gets the status **Archived**. It does not appear in the default search, but it stays in Izumi.
+    - **Request deletion**: the request goes to a company admin.
+
+    <Frame>
+      <img src="/images/en/proposals/12-extend-dialog.png" alt="Izumi, the Extend retention dialog" />
+    </Frame>
+  </Step>
+  <Step title="Confirm a deletion request">
+    The dialog says: "The request goes to a company admin and nothing is deleted until they approve it. Only Izumi's copy is deleted: if the file is still in the source, Izumi will read it again."
+
+    <Frame>
+      <img src="/images/en/proposals/13-request-deletion-dialog.png" alt="Izumi, the Request deletion dialog" />
+    </Frame>
+  </Step>
+  <Step title="Read the result">
+    Izumi reports how many documents were extended, archived, and how many had deletion requested. Skipped documents are those that were put on hold in the meantime, already have a request, or are no longer due.
+  </Step>
+</Steps>
+
+## What happens after a decision
+
+- **Extend** removes the document from the list until the new date passes.
+- **Archive** sets the status **Archived** and **Valid until** to today's date. If the document already had an earlier **Valid until**, that date stays. A document whose date comes from a domain rule and which had a **Valid until** in the future, or none, drops off the list, because the date is now counted from today. A document with its own **Keep until** date, or with an earlier **Valid until**, stays on the list until you extend it or request deletion.
+- **Request deletion** creates a request with the reason "Past its retention date". A company admin decides it in the **Review queue**, **Deletions**, like any other request, see [Deletion and retention](/en/admin/deletion). A rejected request puts the document back on the **Retention** list.
+
+<Frame>
+  <img src="/images/en/proposals/14-deletions-retention.png" alt="Izumi, a deletion request with the reason Past its retention date" />
+</Frame>
+
+## On hold
+
+A document on hold (a company admin puts it there, see [Holds](/en/admin/holds)) is never on the **Retention** list, and an editor cannot move its **Keep until** earlier. In the **Documents** list it has the label **On hold**, and the filters **On hold** and **Past retention date** show both states. Editors and readers see only "On hold". The name of the hold is visible only to company admins.
+
+## Limits
+
+- Izumi deletes nothing on its own. Every document past its date waits for a decision.
+- Deletion removes only Izumi's copy. For a source that Izumi reads itself (SharePoint, OneDrive, Google Drive, the agent on a server), a file that is still in the source comes back when it changes.
+- Archiving does not change the **Keep until** date on the document.
+- The **Retention** tab shows up to 50 documents per page. The rest comes with **Load more**.
+
+## Troubleshooting
+
+- _"No documents are past their retention date."_ No document is past its date, or all are on hold or already have a request.
+- _"The date must be after today."_ **Extend** needs a date after today.
+- _A document past its date is not on the list._ It may be on hold, have an open deletion request, or you may not see it because you are not an editor of its domain.
+- _"Some documents are on hold and cannot be deleted. Nothing was decided."_ An admin cannot approve a deletion while a document is on hold. Wait for the hold to be released.

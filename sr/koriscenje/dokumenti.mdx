@@ -3,7 +3,7 @@ title: "Dokumenti"
 description: "Pregled dokumenata i njihovih izvora."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-20.
+Važi za Izumi 0.10.1.
 
 **Dokumenti** je lista svih dokumenata koje smete da vidite, sa filterima i sortiranjem. Odavde otvarate dokument i čitate njegov tekst.
 
@@ -11,17 +11,17 @@ Provereno na Izumi 0.5.7, 2026-11-20.
 
 <Steps>
   <Step title="Otvorite Dokumenti">
-    Kliknite **Dokumenti** u levom meniju. Kolone su **Naslov**, **Domen**, **Izvor**, **Autor**, **Izmenjeno**, **Pregledano** i **Oznake**. Podrazumevano ide najnovije prvo.
+    Kliknite **Dokumenti** u levom meniju. Kolone su **Naslov**, **Domen**, **Izvor**, **Autor**, **Izmenjeno**, **Pregledano** i **Oznake**. Podrazumevano ide najnovije prvo. Pored naslova je oznaka važenja (**Važi**, **Nacrt**, **Stupa na snagu**, **Isteklo**, **Zamenjeno** ili **Arhivirano**) i, ako treba, oznaka **Zadržano**. Koje oznake postoje i šta znače, vidi [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija).
 
     <Frame>
       <img src="/images/sr/documents/01-documents-list.png" alt="Izumi, lista dokumenata" />
     </Frame>
   </Step>
   <Step title="Sortirajte i filtrirajte">
-    Klik na naziv kolone sortira listu. Filteri iznad liste su isti kao u pretrazi, plus **Ažurnost** (zastareo je dokument stariji od 180 dana). Lista učitava po 50 redova, ostalo dolazi preko **Učitaj još**.
+    Klik na naziv kolone sortira listu. Filteri iznad liste su isti kao u pretrazi, plus **Ažurnost** (**Zastareli (preko roka domena)**), **Važenje**, **Provera kasni**, **Ističe u 30 dana**, **Prošao rok čuvanja** i **Na zadržavanju**. Zastareo je dokument koji prelazi rok svog domena (podrazumevano 180 dana), vidi [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija#zastareo-dokument). Lista učitava po 50 redova, ostalo dolazi preko **Učitaj još**.
   </Step>
   <Step title="Otvorite dokument">
-    Kliknite naslov. Vidite naslov, domen i **Otvori izvor** (veza ka izvoru, na primer Google Drive; ako izvor nema vezu, piše "Izvor nema vezu."). Desno su podaci: **Domen**, **Izvor**, **Tip**, **Jezik**, **Autor**, **Vlasnik**, **Izmenjeno**, **Pregledano** i **Saradnici**.
+    Kliknite naslov. Vidite naslov, domen i **Otvori izvor** (veza ka izvoru, na primer Google Drive; ako izvor nema vezu, piše "Izvor nema vezu."). Desno su podaci: **Domen**, **Izvor**, **Tip**, **Jezik**, **Autor**, **Vlasnik**, **Izmenjeno**, **Pregledano** i **Saradnici**, a ispod njih panel **Stanje dokumenta** (status, datumi važenja, provera, rok čuvanja). Urednik domena ga menja, ostali ga samo čitaju. Tabovi **Tekst** i **Istorija** iznad teksta pokazuju trenutni tekst i ranije verzije, vidi [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija#istorija-verzija).
 
     <Frame>
       <img src="/images/sr/documents/02-document-view.png" alt="Izumi, stranica dokumenta" />
@@ -40,10 +40,11 @@ Provereno na Izumi 0.5.7, 2026-11-20.
 
 - Vidite samo dokumente iz domena u kojima imate ulogu. Isto važi za admina firme. Admin može da pregleda listu kao drugi član (**Pregledaj**).
 - Krug ispred domena je samo oznaka domena u boji, ne indikator učitavanja.
-- Levi meni običnog člana (proveri uživo) ima **Početna**, **Dokumenti**, **Red za pregled**, **Log pristupa**, **Struktura i zdravlje** i **Moji tokeni i profil**, a lista sadrži samo domene u kojima ima ulogu.
-- Tabela unutar PDF-a prikazuje se kao tabela u prikazu **Formatirano** (proveri uživo kao član, na PDF-u sa spiskom zaposlenih).
+- Levi meni običnog člana ima **Početna**, **Dokumenti**, **Red za pregled**, **Log pristupa**, **Struktura i zdravlje** i **Moji tokeni i profil**, a lista sadrži samo domene u kojima ima ulogu.
+- Tabela unutar PDF-a prikazuje se kao tabela u prikazu **Formatirano**.
 - Isečci sa veba imaju oznake **Isečak sa veba** i **Nepouzdano (veb)**. Tretirajte ih kao nepouzdane.
 - Obični član ne vidi **Izvori**, **Izveštaj uvoza** i **Firme i članovi**.
+- Urednik može da izabere dokumente na listi i da im zajedno promeni stanje ili ih doda u zadržavanje (do 500 odjednom), vidi [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija#izmena-više-dokumenata-odjednom).
 
 ## Rešavanje problema
 

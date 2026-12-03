@@ -1,0 +1,143 @@
+---
+title: "Važenje i istorija"
+description: "Da li dokument važi, kada ga treba proveriti i šta je u njemu ranije pisalo."
+---
+
+Važi za Izumi 0.10.1.
+
+Svaki dokument u Izumiju ima stanje: da li važi, od kada i do kada, i kada ga treba proveriti. Izumi takođe čuva ranije tekstove dokumenta. Tako pretraga i AI alati ne daju zamenjeno ili isteklo pravilo kao da je na snazi, a vi možete da vidite šta je pisalo pre izmene.
+
+## Šta znači stanje dokumenta
+
+Stanje ima status i tri datuma. Datumi nemaju vreme, a "danas" se računa po UTC datumu.
+
+| Polje | Značenje |
+|---|---|
+| **Status** | **Nacrt**, **Aktuelno**, **Zamenjeno** ili **Arhivirano**. Podrazumevano je **Aktuelno**. |
+| **Važi od** | Prvi dan važenja. Pre tog dana dokument ima oznaku **Stupa na snagu**. |
+| **Važi do** | Poslednji dan važenja. Dokument sa datumom u prošlosti ima oznaku **Isteklo**. Sam taj dan dokument još važi. |
+| **Provera do** | Do kada treba proveriti da li je dokument tačan. Kad prođe, dokument ima oznaku **Provera kasni**. |
+| **Zamenjuje ga** | Dokument koji je zamenio ovaj. Birate ga po naslovu. |
+
+Oznaka na listi **Dokumenti** i u naslovu dokumenta je ona koju Izumi izvede iz stanja: **Važi**, **Nacrt**, **Stupa na snagu**, **Isteklo**, **Zamenjeno** ili **Arhivirano**. Dokument sa statusom **Zamenjeno** ili **Arhivirano** važi do svog datuma **Važi do**, ako ga ima.
+
+<Frame>
+  <img src="/images/sr/documents/01-documents-list.png" alt="Izumi, lista dokumenata sa oznakama važenja" />
+</Frame>
+
+## Odakle dolazi stanje
+
+- **Iz fajla.** Za Markdown fajlove Izumi čita ključeve `status`, `effective_from`, `valid_until` i `review_due` iz zaglavlja fajla (front matter). Vrednosti se primene pri sledećoj sinhronizaciji fajla. Ispod stanja piše **Postavljeno iz fajla**.
+- **Ručno.** Kad urednik promeni stanje u aplikaciji, ispod piše ko je i kada promenio, a sledeće sinhronizacije ga ne menjaju. Dugme **Vrati vrednosti iz izvora** vraća čitanje iz fajla.
+- **Push API.** Poziv ima ista polja, vidi [Push API](/sr/admin/push-api).
+
+Fajl čiji `status` nije `draft`, `current`, `superseded` ili `archived`, ili čiji datum nije pravi datum u obliku `YYYY-MM-DD`, ne prolazi sinhronizaciju. Izumi čuva poslednju dobru verziju i upisuje razlog. Popravite zaglavlje u fajlu i sinhronizujte ponovo.
+
+## Pregledajte i promenite stanje
+
+<Steps>
+  <Step title="Otvorite dokument">
+    Na **Dokumenti** kliknite naslov. Desno je panel **Stanje dokumenta**. Čitalac ga vidi samo za čitanje, a urednik domena ga menja.
+
+    <Frame>
+      <img src="/images/sr/documents/02-document-view.png" alt="Izumi, stranica dokumenta sa panelom Stanje dokumenta" />
+    </Frame>
+  </Step>
+  <Step title="Promenite polja">
+    Izaberite **Status**, upišite datume i kliknite **Sačuvaj**. U polju **Zamenjuje ga** tražite dokument po naslovu. Zamenski dokument mora biti dokument iz iste firme koji i sami smete da čitate. Dokument ne može zameniti sam sebe, ni dokument koji on zamenjuje.
+
+    <Frame>
+      <img src="/images/sr/documents/05-document-state.png" alt="Izumi, panel Stanje dokumenta" />
+    </Frame>
+  </Step>
+  <Step title="Označite kao proverenu">
+    **Označi kao proverenu** upisuje vreme provere. Ako domen ima interval provere, **Provera do** se pomera na danas plus taj interval. Ako domen nema interval, datum provere ostaje i Izumi to kaže u poruci. Novi datum tada postavite sami.
+  </Step>
+</Steps>
+
+## Filteri na listi dokumenata
+
+Iznad liste **Dokumenti** su filteri za stanje:
+
+- **Važenje**: **Bilo koje**, **Važi**, **Nacrt**, **Stupa na snagu**, **Isteklo**, **Zamenjeno** ili **Arhivirano**.
+- **Provera kasni**: dokumenti kojima je **Provera do** prošao.
+- **Ističe u 30 dana**: dokumenti kojima **Važi do** pada u narednih 30 dana.
+- **Ažurnost** (**Zastareli (preko roka domena)**): dokumenti koji su zastareli po pravilu domena.
+
+Dva filtera pripadaju roku čuvanja, vidi [Rok čuvanja](/sr/koriscenje/rok-cuvanja): **Prošao rok čuvanja** i **Na zadržavanju**.
+
+## Zastareo dokument
+
+Samo dokument sa statusom **Aktuelno** ili **Nacrt** može da bude zastareo. Dokument je zastareo kad mu je **Provera do** u prošlosti. Ako **Provera do** nema, zastareo je kad je stariji od roka domena (**Zastarelo posle (dana)**, podrazumevano 180). Admin firme postavlja oba broja po domenu, vidi [Kompanije, domeni, uloge](/sr/admin/kompanije-domeni-uloge). Mapa u **Struktura i zdravlje** koristi isto pravilo.
+
+## Tab "Za proveru"
+
+U **Red za pregled** tab **Za proveru** prikazuje šta čeka proveru:
+
+1. Dokumenti kojima je **Provera do** u narednih 14 dana ili je prošao.
+2. Zatim dokumenti bez datuma provere koji su zastareli po starosti.
+
+Samo dokumenti sa statusom **Aktuelno** ili **Nacrt** su na listi. Dugme **Označi kao proverenu** u redu radi isto što i u panelu.
+
+<Frame>
+  <img src="/images/sr/proposals/10-due-for-review.png" alt="Izumi, tab Za proveru u Red za pregled" />
+</Frame>
+
+## Izmena više dokumenata odjednom
+
+Urednik može da izabere dokumente na listi (do 500 odjednom, **Izaberi sve na ovoj strani** ili **Izaberi sve u listi**) i da im zajedno postavi **Status** i datume. Izmena je "sve ili ništa": ako urednik nema pravo nad jednim od izabranih dokumenata, ništa se ne menja i Izumi kaže zašto. Datum se ne može obrisati odjednom, brišite ga u panelu, dokument po dokument.
+
+<Frame>
+  <img src="/images/sr/documents/08-bulk-bar.png" alt="Izumi, traka za izmenu više dokumenata" />
+</Frame>
+
+## Istorija verzija
+
+Kad sinhronizacija donese izmenjen tekst, Izumi sačuva tekst koji je zamenjen kao raniju verziju, sa naslovom, datumima, veličinom i autorom. Trenutni tekst je uvek sam dokument.
+
+<Steps>
+  <Step title="Otvorite tab Istorija">
+    Na stranici dokumenta kliknite **Istorija**. Lista pokazuje trenutnu verziju (**Trenutna**) i sačuvane ranije verzije, sa kolonama **Verzija**, **Sačuvana od**, **Zamenjena** i **Veličina**.
+
+    <Frame>
+      <img src="/images/sr/documents/06-history-tab.png" alt="Izumi, tab Istorija dokumenta" />
+    </Frame>
+  </Step>
+  <Step title="Otvorite raniju verziju">
+    Kliknite red sa verzijom. Ispod tabele se otvara njen tekst, sa porukom "Verzija 2 od 4, nije trenutna." i dugmetom **Prikaži trenutnu verziju**. Adresa sa `?version=2` otvara tu verziju direktno.
+
+    <Frame>
+      <img src="/images/sr/documents/07-version-view.png" alt="Izumi, ranija verzija dokumenta sa porukom da nije trenutna" />
+    </Frame>
+  </Step>
+</Steps>
+
+Šta treba znati:
+
+- Nova verzija se ne piše za novi dokument, nepromenjen fajl, izmenu samo metapodataka i isti tekst poslat ponovo. Promena naslova je izmena, pa ranija verzija može imati raniji naslov.
+- Brojevi verzija mogu da imaju rupe: verzije pre uključivanja istorije, očišćene verzije i period dok je istorija bila isključena.
+- Istorija počinje od prve sinhronizacije posle uključivanja. Tekstovi zamenjeni ranije nisu sačuvani.
+- Izumi čuva tekst onako kako ga je sinhronizovao, ne onako kako ga je držao izvorni sistem.
+- Pretraga nalazi samo trenutni tekst. Ranije verzije se ne pretražuju.
+- Dokumenti sa Google Drive-a i web isečci nemaju istoriju. Tab to kaže: "Izumi ne čuva istoriju za dokumente sa Google Drive-a i web isečke."
+- Ranija verzija se čita tamo gde se čita njen dokument, sa istim pravima po domenu. Kad dokument pređe u drugi domen, njegove verzije prelaze s njim.
+- Veza do verzije koja se više ne čuva pokazuje "Ova verzija više nije sačuvana."
+- Admin firme ima dugme **Obriši istoriju ovog dokumenta**. Briše sve ranije verzije, trenutni tekst ostaje, a radnja se ne može poništiti. Koristite je za tekst koji nije smeo da bude sačuvan, na primer broj dokumenta ili lozinku nalepljenu greškom.
+- Koliko se verzija čuva i koliko dugo postavlja admin firme, vidi [Kompanije, domeni, uloge](/sr/admin/kompanije-domeni-uloge#istorija-verzija).
+
+## Ograničenja
+
+- Stanje menja samo urednik domena u kome je dokument. Čitalac ga vidi, ali ne menja.
+- Izmena više dokumenata odjednom ne može da obriše datum.
+- Izbor zamenskog dokumenta filtrira do 1000 naslova u pregledaču.
+- Istorija nije arhiva izvornog sistema. Čuva samo ono što je Izumi sinhronizovao.
+- Tab **Istorija** se ne prikazuje u pregledu kao drugi član (**Pregledaj**).
+
+## Rešavanje problema
+
+- _"Ova verzija više nije sačuvana."_ Verzija je očišćena po pravilu čuvanja ili je istorija obrisana. Trenutni tekst je i dalje tu.
+- _"Nema sačuvanih ranijih verzija."_ Dokument se od uključivanja istorije nije menjao.
+- _"Istorija verzija je isključena u Admin podešavanjima."_ Admin firme je isključio istoriju. Uključuje se u **Firme i članovi**, **Podešavanja**.
+- _Dokument ne vidite u pretrazi, a postoji._ Možda ne važi danas. Pretraga pokazuje poruku o skrivenim dokumentima i dugme **Prikaži sve**, vidi [Pretraga](/sr/koriscenje/pretraga).
+- _"Ne možete da menjate jedan ili više ovih dokumenata. Ništa nije promenjeno."_ Niste urednik domena jednog od izabranih dokumenata.
+- _"Dokument koji ih zamenjuje više ne postoji. Ništa nije promenjeno."_ Zamenski dokument je u međuvremenu obrisan. Izaberite drugi.

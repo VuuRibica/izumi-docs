@@ -3,7 +3,7 @@ title: "Kompanije, domeni, uloge"
 description: "Ko šta vidi i menja."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21.
+Važi za Izumi 0.10.1.
 
 U Izumiju je firma (kompanija) granica podataka. Unutar firme su domeni, oblasti znanja kao što su Finansije ili Kadrovska. Uloga vezuje osobu za jedan domen. Sve se podešava na strani **Firme i članovi**, u odeljcima **Domeni** i **Podešavanja**.
 
@@ -21,7 +21,7 @@ Firme se prave samo operatorskom komandom na serveru, ne iz web strane (iz vodi�
 
 <Steps>
   <Step title="Otvorite odeljak Domeni">
-    Tabela ima kolone **Oznaka**, **Naziv (sr)**, **Naziv (en)**, **Opis**, **Članova**, **Dokumenata**, **Status** i **Radnje**. Status je **U upotrebi** ili **Arhiviran**. Broj **Dokumenata** se računa samo za domene u kojima i vi imate ulogu. Za ostale piše _"Nemate ulogu u ovom domenu, pa se njegovi dokumenti ne broje za vas."_ Slika izostavlja kolonu **Opis**, da ostane čitljiva.
+    Tabela ima kolone **Oznaka**, **Naziv (sr)**, **Naziv (en)**, **Opis**, **Članova**, **Dokumenata**, **Zastarelo posle (dana)**, **Interval provere (dana)**, **Čuvanje (godina)**, **Status** i **Radnje**. Status je **U upotrebi** ili **Arhiviran**. Broj **Dokumenata** se računa samo za domene u kojima i vi imate ulogu. Za ostale piše _"Nemate ulogu u ovom domenu, pa se njegovi dokumenti ne broje za vas."_ Slika izostavlja kolonu **Opis**, da ostane čitljiva.
 
     <Frame>
       <img src="/images/sr/companies-domains-roles/01-domains.png" alt="Izumi, lista domena firme" />
@@ -35,12 +35,26 @@ Firme se prave samo operatorskom komandom na serveru, ne iz web strane (iz vodi�
     </Frame>
   </Step>
   <Step title="Arhivirajte ili vratite domen">
-    **Arhiviraj** u koloni **Radnje** skida domen iz upotrebe, **Vrati** ga vraća. Arhiviran domen ne briše dokumente, ali uloge u njemu više ne daju pristup i novi uvozi ne idu u njega (iz koda).
+    **Arhiviraj** u koloni **Radnje** skida domen iz upotrebe, **Vrati** ga vraća. Arhiviran domen ne briše dokumente, ali uloge u njemu više ne daju pristup i novi uvozi ne idu u njega.
   </Step>
   <Step title="Dajte uloge">
     Uloge se daju u odeljku **Članovi** ili u dijalogu pozivnice. Koraci su na stranici [Korisnici i pozivnice](/sr/admin/korisnici).
   </Step>
 </Steps>
+
+## Pravila domena
+
+Tri kolone u tabeli **Domeni** su pravila koja važe za dokumente tog domena. Menjate ih direktno u redu i kliknete **Sačuvaj**.
+
+- **Zastarelo posle (dana)**: od 7 do 3650, podrazumevano 180. Dokument bez datuma **Provera do** je zastareo kad je stariji od ovog broja dana.
+- **Interval provere (dana)**: prazno znači bez intervala. Kad urednik klikne **Označi kao proverenu**, **Provera do** se pomera na danas plus ovaj broj dana.
+- **Čuvanje (godina)**: od 1 do 100, prazno znači bez pravila. Rok čuvanja se računa od kraja važenja dokumenta, a ako ga nema, od poslednje izmene ili provere. Dokumenti kojima je rok prošao pojavljuju se u tabu **Rok čuvanja**, vidi [Rok čuvanja](/sr/koriscenje/rok-cuvanja).
+
+<Frame>
+  <img src="/images/sr/companies-domains-roles/05-domain-rules.png" alt="Izumi, pravila domena: zastarelo posle, interval provere i čuvanje u godinama" />
+</Frame>
+
+Kako dokument postaje zastareo i šta znače datumi, vidi [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija).
 
 ## Podešavanja firme
 
@@ -49,16 +63,17 @@ Odeljak **Podešavanja** čuva sve vrednosti jednim klikom na **Sačuvaj podeša
 <Steps>
   <Step title="Pogledajte podešavanja">
     - **Čuvanje zapisa o pristupu (dani)**: od 30 do 3650 dana. Posle tog roka stari zapisi se brišu, vidi [Brisanje i čuvanje](/sr/admin/brisanje).
-    - **Dnevni limit za get_document po osobi**: od 1 do 100000. Toliko poziva `get_document` dnevno (UTC) prolazi po jednom tokenu ili povezanoj aplikaciji. Svaka strana dokumenta je jedan poziv (iz koda).
+    - **Dnevni limit za get_document po osobi**: od 1 do 100000. Toliko poziva `get_document` dnevno (UTC) prolazi po jednom tokenu ili povezanoj aplikaciji. Svaka strana dokumenta je jedan poziv.
     - **Dozvoljeni Google domeni (jedan po redu)** i **Dozvoljeni Microsoft tenanti (GUID, jedan po redu)**: najviše 20 unosa u svakom polju.
     - **Tekst politike za web clip**: do 1000 znakova, brojač je pored polja.
+    - **Istorija verzija**: vidi [niže](#istorija-verzija).
 
     <Frame>
       <img src="/images/sr/companies-domains-roles/03-settings.png" alt="Izumi, podešavanja firme" />
     </Frame>
   </Step>
   <Step title="Ograničite prijavu po organizaciji (opciono)">
-    Kad je bar jedno od dva polja popunjeno, osoba koja prihvata pozivnicu mora da se prijavi nalogom iz te liste: Google nalogom sa dozvoljenim domenom ili Microsoft nalogom iz dozvoljenog tenanta. Prazna polja znače bez ograničenja. Provera se radi samo pri prihvatanju pozivnice. Provereno uživo na 0.5.8 sa Microsoft tenantom: sa pogrešnim GUID-om tenanta prihvatanje je odbijeno, a posle ispravke liste isti link pozivnice je radio (odbijeno prihvatanje ne troši pozivnicu).
+    Kad je bar jedno od dva polja popunjeno, osoba koja prihvata pozivnicu mora da se prijavi nalogom iz te liste: Google nalogom sa dozvoljenim domenom ili Microsoft nalogom iz dozvoljenog tenanta. Prazna polja znače bez ograničenja. Provera se radi samo pri prihvatanju pozivnice. Odbijeno prihvatanje ne troši pozivnicu: posle ispravke liste isti link pozivnice radi.
   </Step>
   <Step title="Upišite tekst politike za web clip (opciono)">
     Tekst vidi svako ko koristi proširenje za web clip, pre slanja stranice. Prazno polje znači da se ništa ne prikazuje. Kako se tekst vidi u proširenju, vidi [Izvor: upload](/sr/admin/izvori-upload).
@@ -69,13 +84,39 @@ Odeljak **Podešavanja** čuva sve vrednosti jednim klikom na **Sačuvaj podeša
   </Step>
 </Steps>
 
+## Istorija verzija
+
+Odeljak **Podešavanja** ima i grupu **Istorija verzija**. Istorija čuva ranije tekstove dokumenata kad se oni promene, vidi [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija#istorija-verzija).
+
+- **Čuvaj ranije verzije dokumenata**: uključuje i isključuje istoriju. Isključivanje ne briše postojeće verzije, one se brišu po pravilu čuvanja.
+- **Ranijih verzija po dokumentu**: koliko verzija jedan dokument čuva, podrazumevano 20.
+- **Čuvaj ranije verzije (dana)**: koliko dana se verzija čuva, podrazumevano 730.
+
+Ispod polja piše koliko ranijih verzija i koliko teksta Izumi trenutno čuva i koliko će ih sledeće čišćenje ukloniti ("Ranijih verzija: 3, teksta: 0.0 MB. Sledeće čišćenje briše: 0."). Čišćenje radi svake noći i ne briše verziju na koju još pokazuje zapis u logu pristupa dok je taj zapis u roku čuvanja. Verzije dokumenta na zadržavanju se ne čiste, vidi [Zadržavanja](/sr/admin/zadrzavanja).
+
+<Frame>
+  <img src="/images/sr/companies-domains-roles/06-version-history-settings.png" alt="Izumi, podešavanja istorije verzija" />
+</Frame>
+
+Dokumenti sa Google Drive-a i web isečci nemaju istoriju, bez obzira na ova podešavanja.
+
+### Obrišite istoriju
+
+Kad je u istoriji završio tekst koji nije smeo da bude sačuvan, obrišite je:
+
+- Za jedan dokument: **Obriši istoriju ovog dokumenta** na tabu **Istorija** dokumenta.
+- Za ceo domen: **Obriši istoriju svih dokumenata** u redu domena u tabeli **Domeni**. Izumi traži potvrdu: "Brišu se ranije verzije svih dokumenata domena. Trenutni tekstovi ostaju. Ovo se ne može poništiti." Zatim javlja koliko je verzija obrisano.
+
+Trenutni tekstovi ostaju. Brisanje istorije se upisuje u [Log pristupa](/sr/admin/log-pristupa) kao **Istorija dokumenta obrisana**.
+
 ## Ograničenja
 
 - Firmu ne možete da napravite ni obrišete iz web strane.
-- Oznaka domena se ne menja posle pravljenja (iz koda: izmena domena menja nazive i opis).
+- Oznaka domena se ne menja posle pravljenja. Izmena domena menja nazive i opis.
 - Najviše 20 Google domena i 20 Microsoft tenanata po firmi.
-- Ako popunite samo Google domene, Microsoft nalozi ne mogu da prihvate pozivnicu, i obrnuto. Upišite oba ako vam trebaju oba (iz koda).
-- Ograničenje po domenu ili tenantu ne proverava članove koji već imaju nalog, već samo prihvatanje nove pozivnice (iz koda).
+- Obrisana istorija se ne može vratiti.
+- Ako popunite samo Google domene, Microsoft nalozi ne mogu da prihvate pozivnicu, i obrnuto. Upišite oba ako vam trebaju oba.
+- Ograničenje po domenu ili tenantu ne proverava članove koji već imaju nalog, već samo prihvatanje nove pozivnice.
 
 ## Rešavanje problema
 
@@ -83,4 +124,4 @@ Odeljak **Podešavanja** čuva sve vrednosti jednim klikom na **Sačuvaj podeša
 - _"Koristite mala slova, cifre i crtice (2 do 40 znakova)."_ Oznaka ne sme da ima razmake, velika slova ni dijakritike.
 - _"Nije ispravan naziv domena: …"_ ili _"Nije ispravan GUID: …"_ Jedan od unosa u Google domenima ili Microsoft tenantima nije ispravan. Ispravite ga ili ga obrišite.
 - _"Najviše … unosa."_ Smanjite listu na 20 unosa.
-- Pozvana osoba vidi _"Firma ne dozvoljava prijavu sa ovog naloga (dozvoljeni domeni ili tenanti). Obratite se administratoru firme."_ (proveri uživo) Proverite da li je njen Google domen ili Microsoft tenant u listi. Za prazne liste nema ograničenja.
+- Pozvana osoba vidi _"Firma ne dozvoljava prijavu sa ovog naloga (dozvoljeni domeni ili tenanti). Obratite se administratoru firme."_ Proverite da li je njen Google domen ili Microsoft tenant u listi. Za prazne liste nema ograničenja.

@@ -3,7 +3,7 @@ title: "Pretraga"
 description: "Kako da nađete odgovor u znanju vaše firme."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-20.
+Važi za Izumi 0.10.1.
 
 Pretraga je prvi ekran u Izumiju. Pišete pitanje, a Izumi vraća dokumente i odlomke koji se poklapaju, samo iz domena u kojima imate ulogu.
 
@@ -25,7 +25,7 @@ Pretraga je prvi ekran u Izumiju. Pišete pitanje, a Izumi vraća dokumente i od
     </Frame>
   </Step>
   <Step title="Suzite rezultate">
-    Na istom ekranu menjate upit i dodajete filtere: **Domen**, **Izvor**, **Tip**, **Izmenjeno od**, **Oznaka**. **Sve firme** pretražuje sve firme u kojima ste, i vidi se samo kad ste u više firmi.
+    Na istom ekranu menjate upit i dodajete filtere: **Domen**, **Izvor**, **Tip**, **Izmenjeno od**, **Oznaka**, **Važenje**, **Provera kasni**, **Ističe u 30 dana**, **Prošao rok čuvanja** i **Na zadržavanju**. **Sve firme** pretražuje sve firme u kojima ste, i vidi se samo kad ste u više firmi.
   </Step>
   <Step title="Proverite odlomak">
     Kliknite ikonu oka (**Pregled**) na rezultatu. Desno se otvara panel sa putem do odlomka (izvor, dokument, odlomak), saradnicima i odlomkom sa ikonom za kopiranje (**Kopiraj citat**). **Otvori dokument** vodi na punu stranicu.
@@ -38,6 +38,18 @@ Pretraga je prvi ekran u Izumiju. Pišete pitanje, a Izumi vraća dokumente i od
 
 Posle ranije pretrage **Početna** pokazuje listu **Nedavno** sa dugmetom **Očisti**. Ona se čuva samo u vašem pregledaču, ne na serveru.
 
+## Dokumenti koji danas ne važe
+
+Pretraga podrazumevano pokazuje samo dokumente koji danas važe. Dokument sa statusom **Nacrt**, **Zamenjeno** ili **Arhivirano**, onaj koji još nije stupio na snagu i onaj kome je **Važi do** prošao ne dolaze u rezultate. Tako zamenjeno pravilo ne izgleda kao da je na snazi.
+
+Ako je takvih dokumenata bilo među rezultatima, iznad rezultata piše koliko ih je skriveno i koji su, na primer "Skriveno dokumenata koji danas ne važe: 1 (Zamenjeno 1)." Dugme **Prikaži sve** vraća ih u rezultate, sa oznakom važenja pored naslova. Filter **Važenje** bira jedno određeno stanje.
+
+<Frame>
+  <img src="/images/sr/search/05-hidden-notice.png" alt="Izumi, pretraga sa porukom o skrivenim dokumentima i dugmetom Prikaži sve" />
+</Frame>
+
+Isto pravilo važi za AI alate, vidi [Alati i primeri pitanja](/sr/ai-alati/alati#važenje-i-istorija).
+
 ## Šta vidite kad nema rezultata
 
 Ako filteri isključe sve, piše "Nema rezultata za ovaj upit." Uklonite filtere ili promenite upit.
@@ -48,8 +60,9 @@ Ako filteri isključe sve, piše "Nema rezultata za ovaj upit." Uklonite filtere
 
 ## Ograničenja
 
-- Jedna pretraga vraća najviše 8 dokumenata. Kad je odgovor predug, Izumi ga skraćuje i prikazuje _"Prikazani su najbolji rezultati; suzite pretragu filterima."_ (proveri uživo kao član).
+- Jedna pretraga vraća najviše 8 dokumenata. Kad je odgovor predug, Izumi ga skraćuje i prikazuje _"Prikazani su najbolji rezultati; suzite pretragu filterima."_.
 - Pretraga uvek vraća najbliže rezultate, čak i za besmislen upit. Rezultat na vrhu zato ne znači da odgovara: pročitajte odlomak.
+- Pretraga nalazi samo trenutni tekst dokumenta. Ranije verzije se ne pretražuju.
 - Upit mora imati bar 2 znaka.
 - Obeležavanje prati reči iz upita, ne svaku srodnu reč.
 - Slova č, ć, š, ž i đ ne smetaju: upit bez kvačica daje iste rezultate. Upit na ćirilici nalazi dokumente na latinici i obrnuto, a upit na engleskom nalazi srpske dokumente.
@@ -61,4 +74,4 @@ Ako filteri isključe sve, piše "Nema rezultata za ovaj upit." Uklonite filtere
 - _"Upit mora imati bar 2 znaka."_ Upišite bar dva znaka.
 - _"Pretraga nije uspela."_ Pokušajte ponovo. Ako se ponavlja, javite adminu firme.
 - _Rezultati nisu ono što ste tražili._ Otvorite odlomak (ikona oka) i proverite. Formulišite pitanje kao u dokumentu ili suzite filterom **Domen**.
-- _Znate da dokument postoji, a ne vidite ga._ Nemate ulogu u njegovom domenu. Zamolite admina firme.
+- _Znate da dokument postoji, a ne vidite ga._ Možda ne važi danas: pogledajte poruku o skrivenim dokumentima i kliknite **Prikaži sve**. Ako je nema, nemate ulogu u njegovom domenu. Zamolite admina firme.

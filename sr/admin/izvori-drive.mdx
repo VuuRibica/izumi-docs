@@ -3,7 +3,7 @@ title: "Izvor: Google Drive"
 description: "Povežite Google Drive kao izvor."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21.
+Važi za Izumi 0.10.1.
 
 Izvor **Google Drive** čita foldere i fajlove sa Drive-a i uvozi ih u domene firme. Izumi samo čita (`drive.readonly`) i nikad ne menja fajlove. Vi birate šta se čita, šta se uvozi i u koji domen ide, i šta se izuzima. Pre prvog uvoza **Probni prolaz** pokazuje šta bi se uvezlo, bez ikakve izmene u Izumiju.
 
@@ -13,7 +13,7 @@ Izvor **Google Drive** čita foldere i fajlove sa Drive-a i uvozi ih u domene fi
 - Firma mora imati bar jedan domen. Bez domena **Pravila uvoza** kažu: _"Firma nema nijedan aktivan domen. Napravite ga na ekranu Firme i članovi."_
 - Google nalog kojim se povezujete mora da vidi foldere koje želite. Drvo pravila prikazuje ceo **Moj disk (My Drive)** tog naloga, ne samo ono što ćete uvesti. Povežite nalog sa kojeg se vidi samo ono što sme da se vidi.
 - Promena deljenja u Drive-u ne menja pristup u Izumiju. Pristup određuju domeni i uloge.
-- Ova instalacija ima sopstveni Google klijent, pa ne pravite ništa u Google Cloud-u. Ako vaša firma želi svoj klijent, unosi ga pod **Sopstveni OAuth klijent (napredno)** (iz koda).
+- Ova instalacija ima sopstveni Google klijent, pa ne pravite ništa u Google Cloud-u. Ako vaša firma želi svoj klijent, unosi ga pod **Sopstveni OAuth klijent (napredno)**.
 
 ## Povežite Drive
 
@@ -107,7 +107,7 @@ Poruke koje možete da vidite pri čuvanju:
     </Frame>
   </Step>
   <Step title="Podesite proveru">
-    Posle prvog uvoza dugme postaje **Uvezi sada**, a polje **Provera** određuje koliko često Izumi proverava Drive: 5, 15, 30, 60 minuta, 6 sati ili 24 sata, podrazumevano 15 minuta (iz koda). **Sledeći uvoz** pokazuje kada je sledeća provera.
+    Posle prvog uvoza dugme postaje **Uvezi sada**, a polje **Provera** određuje koliko često Izumi proverava Drive: 5, 15, 30, 60 minuta, 6 sati ili 24 sata, podrazumevano 15 minuta. **Sledeći uvoz** pokazuje kada je sledeća provera.
   </Step>
 </Steps>
 
@@ -129,7 +129,7 @@ Poruke koje možete da vidite pri čuvanju:
     </Frame>
   </Step>
   <Step title="Obrišite izvor">
-    Meni sa tri tačke ima **Obriši izvor**. Potvrda **Obrisati izvor?** kaže: _"Izvor „…” i svi dokumenti koje je uvezao (N dokumenata) biće uklonjeni iz Izumija. Ovo se ne može poništiti."_ Kliknite **Obriši**. Poruka je _"Izvor je obrisan."_ Brisanje uklanja i redove tog izvora iz **Izveštaj uvoza**. Dok uvoz radi, brisanje se odbija (iz koda). Fajlovi na Drive-u ostaju netaknuti.
+    Meni sa tri tačke ima **Obriši izvor**. Potvrda **Obrisati izvor?** kaže: _"Izvor „…” i svi dokumenti koje je uvezao (N dokumenata) biće uklonjeni iz Izumija. Ovo se ne može poništiti."_ Kliknite **Obriši**. Poruka je _"Izvor je obrisan."_ Brisanje uklanja i redove tog izvora iz **Izveštaj uvoza**. Dok uvoz radi, brisanje se odbija. Fajlovi na Drive-u ostaju netaknuti.
 
     <Frame>
       <img src="/images/sr/sources-drive/13-source-menu.png" alt="Izumi, meni izvora" />
@@ -152,7 +152,7 @@ Poruke koje možete da vidite pri čuvanju:
     </Frame>
   </Step>
   <Step title="Otvorite jedan uvoz">
-    **Otvori** daje zbirne brojeve po ishodu, filter **Ishod**, **Preuzmi CSV** i tabelu **Putanja**, **Tip**, **Veličina**, **Domen**, **Ishod**, **Razlog**. Ishodi su **Dodato**, **Izmenjeno**, **Nepromenjeno**, **Uklonjeno**, **Isključeno**, **Preskočeno: nepodržan tip**, **Preskočeno: bez teksta**, **Preskočeno: preveliko** i **Neuspešno**. Uživo je viđeno samo **Dodato**, ostali ishodi su iz koda. **Nazad na uvoze** vraća na listu. Slika izostavlja kolonu **Razlog**.
+    **Otvori** daje zbirne brojeve po ishodu, filter **Ishod**, **Preuzmi CSV** i tabelu **Putanja**, **Tip**, **Veličina**, **Domen**, **Ishod**, **Razlog**. Ishodi su **Dodato**, **Izmenjeno**, **Nepromenjeno**, **Uklonjeno**, **Isključeno**, **Preskočeno: nepodržan tip**, **Preskočeno: bez teksta**, **Preskočeno: preveliko** i **Neuspešno**. **Nazad na uvoze** vraća na listu. Slika izostavlja kolonu **Razlog**.
 
     <Frame>
       <img src="/images/sr/sources-drive/16-run-detail.png" alt="Izumi, detalj jednog uvoza" />
@@ -163,20 +163,20 @@ Poruke koje možete da vidite pri čuvanju:
 ## Ograničenja
 
 - Samo čitanje. Izumi nikad ne menja fajlove na Drive-u.
-- Fajl veći od 50 MB se preskače kao preveliki (iz koda).
+- Fajl veći od 50 MB se preskače kao preveliki.
+- Dokumenti sa Google Drive-a nemaju istoriju verzija, a fajl koji se ukloni sa Drive-a ne ostaje u Izumiju čak ni na zadržavanju. Vidi [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija#istorija-verzija) i [Zadržavanja](/sr/admin/zadrzavanja).
 - Uvoze se samo tipovi iz liste **Tipovi fajlova**. Ostalo se broji kao nepodržano.
-- Proveren je samo **Moj disk (My Drive)**. Zajednički diskovi nisu provereni.
-- Izvori u firmi mogu da dele isti Google nalog. Opoziv pristupa na Google nalogu gasi tokene svih izvora koji dele klijenta i nalog (ponašanje Google-a, nije provereno uživo).
-- Dok je uvoz ili probni prolaz u toku, opseg, pravila i povezivanje se ne menjaju: _"Uvoz ili probni prolaz ovog izvora je već u toku. Kartica pokazuje kad se završi."_ (iz koda)
+- Izvori u firmi mogu da dele isti Google nalog. Opoziv pristupa na Google nalogu gasi tokene svih izvora koji dele klijenta i nalog.
+- Dok je uvoz ili probni prolaz u toku, opseg, pravila i povezivanje se ne menjaju: _"Uvoz ili probni prolaz ovog izvora je već u toku. Kartica pokazuje kad se završi."_
 
 ## Rešavanje problema
 
-- _"Povezivanje je isteklo. Pokušajte ponovo."_ Prozor za odobrenje je predugo bio otvoren. Ponovite **Poveži Google Drive** (iz koda).
-- _"Pristup je odbijen na Google ekranu."_ Odbili ste ili zatvorili Google ekran. Ponovite i odobrite čitanje (iz koda).
-- _"Čitanje Drive-a nije odobreno. Odobrite ga i pokušajte ponovo."_ Na Google ekranu je ostalo neoznačeno čitanje Drive-a (iz koda).
-- _"Google nije vratio trajnu dozvolu. Pokušajte ponovo."_ Ponovite povezivanje (iz koda).
-- _"Povezivanje nije uspelo. Pokušajte ponovo."_ Opšta greška. Ako se ponavlja, najčešći uzrok je isključen Drive API u Google Cloud projektu sopstvenog OAuth klijenta (iz koda i vodiča za instalaciju).
-- Oznaka **Potrebno ponovno povezivanje** sa porukom _"Povežite ponovo da bi se uvoz nastavio."_ Google je odbio sačuvani token (opoziv, istek, promena lozinke). Kliknite **Poveži ponovo** (iz koda).
-- Oznaka **Greška** sa _Poslednja greška: …_ i _Sledeći pokušaj: …_ Prolazna greška, na primer Google nije dostupan. Izumi sam ponavlja (iz koda).
+- _"Povezivanje je isteklo. Pokušajte ponovo."_ Prozor za odobrenje je predugo bio otvoren. Ponovite **Poveži Google Drive**.
+- _"Pristup je odbijen na Google ekranu."_ Odbili ste ili zatvorili Google ekran. Ponovite i odobrite čitanje.
+- _"Čitanje Drive-a nije odobreno. Odobrite ga i pokušajte ponovo."_ Na Google ekranu je ostalo neoznačeno čitanje Drive-a.
+- _"Google nije vratio trajnu dozvolu. Pokušajte ponovo."_ Ponovite povezivanje.
+- _"Povezivanje nije uspelo. Pokušajte ponovo."_ Opšta greška. Ako se ponavlja, najčešći uzrok je isključen Drive API u Google Cloud projektu sopstvenog OAuth klijenta.
+- Oznaka **Potrebno ponovno povezivanje** sa porukom _"Povežite ponovo da bi se uvoz nastavio."_ Google je odbio sačuvani token (opoziv, istek, promena lozinke). Kliknite **Poveži ponovo**.
+- Oznaka **Greška** sa _Poslednja greška: …_ i _Sledeći pokušaj: …_ Prolazna greška, na primer Google nije dostupan. Izumi sam ponavlja.
 - **Pokreni uvoz** je siv. Probni prolaz na trenutnim pravilima nije gotov. Sačekajte ga ili kliknite **Probni prolaz**.
 - Probni prolaz javlja 0 fajlova. Pravila su prazna ili tipovi i šabloni isključuju sve.

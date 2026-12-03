@@ -3,7 +3,7 @@ title: "Companies, domains, roles"
 description: "Who sees and changes what."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21.
+Applies to Izumi 0.10.1.
 
 In Izumi, a company is the boundary of the data. Inside a company are domains, areas of knowledge such as Finance or HR. A role ties a person to one domain. Everything is set on the **Companies and members** page, in the **Domains** and **Settings** sections.
 
@@ -15,13 +15,13 @@ In Izumi, a company is the boundary of the data. Inside a company are domains, a
 - A **Company admin** manages members, domains, sources and settings. An admin is not automatically an editor of any domain. You give them the editor role like any other member.
 - Documents, sources and access log entries belong to the company. Another company does not see them.
 
-Companies are created only with an operator command on the server, not from the web page (from the install guide). This page works on the company chosen in the header.
+Companies are created only with an operator command on the server, not from the web page. This page works on the company chosen in the header.
 
 ## Domains
 
 <Steps>
   <Step title="Open the Domains section">
-    The table has the columns **Slug**, **Name (sr)**, **Name (en)**, **Description**, **Members**, **Documents**, **Status** and **Actions**. The status is **In use** or **Archived**. The **Documents** count includes only domains where you also have a role. For the others it says _"You have no role in this domain, so its documents are not counted for you."_ The picture leaves out the **Description** column so it stays readable.
+    The table has the columns **Slug**, **Name (sr)**, **Name (en)**, **Description**, **Members**, **Documents**, **Stale after (days)**, **Review interval (days)**, **Retention (years)**, **Status** and **Actions**. The status is **In use** or **Archived**. The **Documents** count includes only domains where you also have a role. For the others it says _"You have no role in this domain, so its documents are not counted for you."_ The picture leaves out the **Description** column so it stays readable.
 
     <Frame>
       <img src="/images/en/companies-domains-roles/01-domains.png" alt="Izumi, the domains of a company" />
@@ -35,12 +35,26 @@ Companies are created only with an operator command on the server, not from the 
     </Frame>
   </Step>
   <Step title="Archive or restore a domain">
-    **Archive** in the **Actions** column takes a domain out of use, **Restore** brings it back. An archived domain does not delete documents, but roles in it no longer give access and new imports do not go into it (from the code).
+    **Archive** in the **Actions** column takes a domain out of use, **Restore** brings it back. An archived domain does not delete documents, but roles in it no longer give access and new imports do not go into it.
   </Step>
   <Step title="Give roles">
     Roles are given in the **Members** section or in the invitation dialog. The steps are on the page [People and invitations](/en/admin/people).
   </Step>
 </Steps>
+
+## Domain rules
+
+Three columns in the **Domains** table are rules that apply to the documents of that domain. You change them in the row and click **Save**.
+
+- **Stale after (days)**: from 7 to 3650, 180 by default. A document with no **Review due** is stale when it is older than this number of days.
+- **Review interval (days)**: empty means no interval. When an editor clicks **Mark as reviewed**, **Review due** moves to today plus this number of days.
+- **Retention (years)**: from 1 to 100, empty means no rule. The retention date is counted from the end of the document's validity, or else from its last change or review. Documents past their date appear in the **Retention** tab, see [Retention](/en/using/retention).
+
+<Frame>
+  <img src="/images/en/companies-domains-roles/05-domain-rules.png" alt="Izumi, domain rules: stale after, review interval and retention in years" />
+</Frame>
+
+How a document becomes stale and what the dates mean is on [Validity and history](/en/using/validity-and-history).
 
 ## Company settings
 
@@ -49,16 +63,17 @@ The **Settings** section saves all values with one click on **Save settings**.
 <Steps>
   <Step title="Look at the settings">
     - **Audit retention (days)**: from 30 to 3650 days. After that period old entries are deleted, see [Deletion and retention](/en/admin/deletion).
-    - **Daily limit of get_document per person**: from 1 to 100000. This many `get_document` calls per UTC day are allowed per token or connected app. Each page of a document is one call (from the code).
+    - **Daily limit of get_document per person**: from 1 to 100000. This many `get_document` calls per UTC day are allowed per token or connected app. Each page of a document is one call.
     - **Allowed Google domains (one per line)** and **Allowed Microsoft tenants (GUIDs, one per line)**: at most 20 entries in each field.
     - **Web clip policy text**: up to 1000 characters, the counter is next to the field.
+    - **Version history**: see [below](#version-history).
 
     <Frame>
       <img src="/images/en/companies-domains-roles/03-settings.png" alt="Izumi, company settings" />
     </Frame>
   </Step>
   <Step title="Restrict sign-in by organization (optional)">
-    When at least one of the two fields is filled in, a person who accepts an invitation must sign in with an account from that list: a Google account with an allowed domain, or a Microsoft account from an allowed tenant. Empty fields mean no restriction. The check is done only when an invitation is accepted. Checked live on 0.5.8 with a Microsoft tenant: with a wrong tenant GUID the accept was refused, and after the list was fixed the same invitation link worked (a refused accept does not use up the invitation).
+    When at least one of the two fields is filled in, a person who accepts an invitation must sign in with an account from that list: a Google account with an allowed domain, or a Microsoft account from an allowed tenant. Empty fields mean no restriction. The check is done only when an invitation is accepted. With a wrong tenant GUID the accept was refused, and after the list was fixed the same invitation link worked (a refused accept does not use up the invitation).
   </Step>
   <Step title="Enter a web clip policy text (optional)">
     Everyone who uses the web clip extension sees the text before sending a page. An empty field means nothing is shown. How the text looks in the extension is on the page [Source: upload](/en/admin/sources-upload).
@@ -69,13 +84,39 @@ The **Settings** section saves all values with one click on **Save settings**.
   </Step>
 </Steps>
 
+## Version history
+
+The **Settings** section also has a **Version history** group. History keeps the earlier texts of documents when they change, see [Validity and history](/en/using/validity-and-history#version-history).
+
+- **Keep earlier versions of documents**: turns history on and off. Turning it off deletes no existing versions. They are removed by the keep rule.
+- **Earlier versions per document**: how many versions one document keeps, 20 by default.
+- **Keep earlier versions for (days)**: how many days a version is kept, 730 by default.
+
+Under the fields it shows how many earlier versions and how much text Izumi keeps now, and how many the next cleanup will remove ("Earlier versions: 3, text: 0.0 MB. The next cleanup removes: 0."). The cleanup runs every night. It never removes a version that an access log entry still points to while that entry is within the audit retention. Versions of a document on hold are not cleaned up, see [Holds](/en/admin/holds).
+
+<Frame>
+  <img src="/images/en/companies-domains-roles/06-version-history-settings.png" alt="Izumi, the version history settings" />
+</Frame>
+
+Google Drive documents and web clips have no history, whatever these settings say.
+
+### Delete history
+
+When text ended up in the history that should not have been kept, delete it:
+
+- For one document: **Delete history of this document** on the document's **History** tab.
+- For a whole domain: **Delete history of all documents** in the domain's row in the **Domains** table. Izumi asks you to confirm: "Earlier versions of every document in the domain are deleted. The current texts stay. This cannot be undone." Then it reports how many versions were deleted.
+
+The current texts stay. Deleting history is written to the [Access log](/en/admin/access-log) as **Document history deleted**.
+
 ## Limits
 
 - You cannot create or delete a company from the web page.
-- The slug of a domain does not change after creation (from the code: editing a domain changes names and description).
+- The slug of a domain does not change after creation. Editing a domain changes its names and description.
 - At most 20 Google domains and 20 Microsoft tenants per company.
-- If you fill in only Google domains, Microsoft accounts cannot accept an invitation, and the other way round. Enter both if you need both (from the code).
-- The restriction by domain or tenant does not check members who already have an account, only the acceptance of a new invitation (from the code).
+- Deleted history cannot be restored.
+- If you fill in only Google domains, Microsoft accounts cannot accept an invitation, and the other way round. Enter both if you need both.
+- The restriction by domain or tenant does not check members who already have an account, only the acceptance of a new invitation.
 
 ## Troubleshooting
 
@@ -83,4 +124,4 @@ The **Settings** section saves all values with one click on **Save settings**.
 - _"Use lower case letters, digits and dashes (2 to 40 characters)."_ The slug must not have spaces, capital letters or diacritics.
 - _"Not a valid domain name: …"_ or _"Not a valid GUID: …"_ One of the entries in the Google domains or Microsoft tenants is not valid. Fix it or delete it.
 - _"At most … entries."_ Cut the list down to 20 entries.
-- An invited person sees _"This company does not allow sign-in from this account (its allowed domains or tenants). Ask a company admin."_ (checked live) Check whether their Google domain or Microsoft tenant is on the list. With empty lists there is no restriction.
+- An invited person sees _"This company does not allow sign-in from this account (its allowed domains or tenants). Ask a company admin."_ Check whether their Google domain or Microsoft tenant is on the list. With empty lists there is no restriction.

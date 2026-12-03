@@ -3,9 +3,9 @@ title: "Agent on a server"
 description: "Let Izumi follow a shared folder on your server by itself."
 ---
 
-<Note>This page describes Izumi 0.7.1 and agent 1.0.1, from the code.</Note>
+Applies to Izumi 0.10.1 and agent 1.0.1.
 
-The agent is a small program on the server that holds a shared folder. Every 15 minutes it looks at the folder and sends Izumi the new, changed, moved and vanished files. It feeds one **Files from a folder** source (from the code).
+The agent is a small program on the server that holds a shared folder. Every 15 minutes it looks at the folder and sends Izumi the new, changed, moved and vanished files. It feeds one **Files from a folder** source.
 
 - It runs as a Windows service or as a Docker container (Synology, QNAP, Linux).
 - It only reads the folder. It never writes, deletes or changes files on the share.
@@ -60,7 +60,7 @@ The card refreshes by itself while the code is shown. Once the agent uses the co
   </Step>
 </Steps>
 
-What install does (from the code):
+What install does:
 
 - It copies the agent to `C:\Program Files\Izumi Agent` and creates the service **Izumi Agent** (service name `IzumiAgent`).
 - It keeps the agent's state (pairing, log) in `C:\ProgramData\Izumi Agent`. The log is in the `logs` subfolder.

@@ -3,7 +3,7 @@ title: "Push API"
 description: "Pošaljite dokumente u Izumi iz drugih sistema."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21.
+Važi za Izumi 0.10.1.
 
 Push API je za sistem ili osobu koja šalje svoje Markdown dokumente u Izumi spolja, na primer za n8n tok. Dokument ne ide u red za pregled. Radnik ga indeksira za nekoliko sekundi, autor je vlasnik tokena, nikad nije označen kao pregledan i nema oznaku beleške. Ko želi pregledanu belešku, koristi MCP alat `propose_note` (vidi [Pregled predloga](/sr/admin/pregled-predloga)).
 
@@ -19,7 +19,7 @@ Poređenje je na stranici [Izvor: fajlovi iz foldera](/sr/admin/izvori-upload#pu
 ## Pre nego što počnete
 
 - Nalog u Izumiju i uloga **urednika** u domenu u koji šaljete dokumente.
-- Izvor "Push" ne pravite sami. Nastaje sam pri prvom push pozivu u firmi, tačno jedan po firmi (iz koda).
+- Izvor "Push" ne pravite sami. Nastaje sam pri prvom push pozivu u firmi, tačno jedan po firmi.
 - Token pravite u **Moji tokeni i profil**. Vrednost tokena se vidi samo jednom, pri pravljenju.
 
 ## Napravite push token
@@ -52,7 +52,7 @@ Token ne stavljajte u kod ni u poruke. Opoziv radite u listi tokena, **Opozovi**
 
 <Steps>
   <Step title="Pošaljite POST">
-    `POST /v1/push/documents` sa zaglavljem `Authorization: Bearer <token>` i JSON telom (`Content-Type: application/json`). Obavezna polja su `company` (slug firme), `domain` (slug domena, morate biti urednik tog domena), `external_id` (vaš id dokumenta, 1 do 500 vidljivih ASCII znakova bez razmaka), `title` (1 do 300 znakova) i `markdown` (najmanje 1 znak, najviše 1 MiB UTF-8). Opciona polja su `url` (http ili https, do 2048 znakova), `updated_at` (ISO 8601 sa zonom) i `language` (`sr`, `en` ili `other`).
+    `POST /v1/push/documents` sa zaglavljem `Authorization: Bearer <token>` i JSON telom (`Content-Type: application/json`). Obavezna polja su `company` (slug firme), `domain` (slug domena, morate biti urednik tog domena), `external_id` (vaš id dokumenta, 1 do 500 vidljivih ASCII znakova bez razmaka), `title` (1 do 300 znakova) i `markdown` (najmanje 1 znak, najviše 1 MiB UTF-8). Opciona polja su `url` (http ili https, do 2048 znakova), `updated_at` (ISO 8601 sa zonom), `language` (`sr`, `en` ili `other`) i polja stanja dokumenta: `status` (`draft`, `current`, `superseded` ili `archived`), `effective_from`, `valid_until`, `review_due` i `retain_until` (datumi u obliku `YYYY-MM-DD`). Šta ta polja znače, vidi [Važenje i istorija](/sr/koriscenje/vazenje-i-istorija) i [Rok čuvanja](/sr/koriscenje/rok-cuvanja).
 
     ```
     curl -sS https://izumi.example.com/v1/push/documents \
@@ -74,7 +74,7 @@ Token ne stavljajte u kod ni u poruke. Opoziv radite u listi tokena, **Opozovi**
   </Step>
 </Steps>
 
-Spoljni id pripada osobi koja ga je prva poslala, po firmi. Isti id opet je ažuriranje, nema posebne rute za izmenu. Isti naslov i tekst se ne indeksiraju ponovo. Izumi sam piše zaglavlje dokumenta (naslov, jezik, autor, vreme, bez oznaka) ispred vašeg Markdowna. Ako vaš Markdown počinje blokom `---`, on ostaje običan tekst i ne može da postavi oznake ni drugog autora.
+Spoljni id pripada osobi koja ga je prva poslala, po firmi. Isti id opet je ažuriranje, nema posebne rute za izmenu. Isti naslov i tekst se ne indeksiraju ponovo. Izumi sam piše zaglavlje dokumenta (naslov, jezik, autor, vreme, polja stanja ako ste ih poslali, bez oznaka) ispred vašeg Markdowna. Ako vaš Markdown počinje blokom `---`, on ostaje običan tekst i ne može da postavi oznake ni drugog autora.
 
 ## Uklonite dokument
 
@@ -82,7 +82,7 @@ Spoljni id pripada osobi koja ga je prva poslala, po firmi. Isti id opet je ažu
 
 ## Pošaljite fajlove iz foldera
 
-Ista ruta sa tokenom prima i cele fajlove, u izvor **Fajlovi iz foldera** sa ručnim uploadom (iz koda).
+Ista ruta sa tokenom prima i cele fajlove, u izvor **Fajlovi iz foldera** sa ručnim uploadom.
 
 - Admin firme pravi izvor na stranici **Izvori**. Id izvora čita iz `GET /v1/companies/<slug firme>/sources`, polje `id`, dok je prijavljen.
 - Treba vam token sa dozvolom `push` i uloga **urednika** u domenu izvora.
@@ -114,7 +114,7 @@ Kad izvoz sadrži ceo folder, otvorite sesiju, pošaljite jedan upload po zip fa
 
 ## n8n
 
-U n8n koristite HTTP Request čvor (iz vodiča za instalaciju, nije provereno uživo).
+U n8n koristite HTTP Request čvor.
 
 - Kredencijal tipa `Header Auth`: `Name` `Authorization`, `Value` `Bearer tb_pat_...`.
 - Push: `Method` `POST`, `URL` `https://<adresa Izumija>/v1/push/documents`, uključen `Send Body`, JSON sa poljima iznad. Izostavite `url`, `updated_at` i `language` kad nemaju vrednost, jer se prazan string odbija.
