@@ -3,17 +3,17 @@ title: "Pregled predloga"
 description: "Odobrite ili odbijte predložene beleške."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21.
+Važi za Izumi 0.10.1.
 
 Predlog je beleška koju AI alat (ili osoba kroz svoj token) predlaže za jedan domen. Dok je urednik tog domena ne odobri, beleška se ne pretražuje. Ova stranica je za admina: ko odlučuje, kako to podesiti i šta se dešava sa predlozima. Korak po korak za urednika je na stranici [Predlozi i pregled](/sr/koriscenje/predlozi).
 
 ## Ko odlučuje
 
 - Odlučuje urednik domena na koji se predlog odnosi. U **Red za pregled** vidi predloge svojih domena i svoje predloge i ima dugmad **Odobri** i **Odbij**.
-- Admin firme nije automatski urednik. Predloge domena vidi i o njima odlučuje samo ko ima ulogu **Urednik** u tom domenu (iz koda: pregled gleda samo ulogu urednika).
-- Predlagač koji nije urednik vidi samo svoje predloge i može samo da ih povuče (**Povuci**), ne i da ih odobri (iz koda).
+- Admin firme nije automatski urednik. Predloge domena vidi i o njima odlučuje samo ko ima ulogu **Urednik** u tom domenu.
+- Predlagač koji nije urednik vidi samo svoje predloge i može samo da ih povuče (**Povuci**), ne i da ih odobri.
 - Član bez uloge urednika i bez svojih predloga vidi prazan red. Tuđi predlog otvara **Predlog nije pronađen**.
-- Admin firme u **Red za pregled** vidi i drugu karticu, **Brisanja**: fajlove koji su nestali iz foldera izvora **Fajlovi iz foldera**. Ništa se ne briše dok admin ne odluči. Vidi [Zahtevi za brisanje](/sr/admin/izvori-upload#zahtevi-za-brisanje).
+- Admin firme u **Red za pregled** vidi i karticu **Brisanja**: zahteve za fajlove koji su nestali iz foldera izvora i za dokumente kojima je prošao rok čuvanja, a urednik je zatražio brisanje. Ništa se ne briše dok admin ne odluči. Vidi [Zahtevi za brisanje](/sr/admin/brisanje).
 
 <Info>
 Admin firme koji nije urednik ne vidi predloge. Ako je domen bez urednika, predlozi tog domena čekaju dok ne isteknu. Dajte ulogu **Urednik** bar jednoj osobi u svakom domenu u koji AI alati mogu da predlažu.
@@ -46,15 +46,15 @@ Admin firme koji nije urednik ne vidi predloge. Ako je domen bez urednika, predl
 - Odobren predlog: dobija status **Odobreno**. Beleška se za nekoliko minuta pojavljuje u **Dokumenti** sa oznakom **Beleška**, a autor je predlagač. Izumi je čuva kroz izvor kompanije za beleške.
 - Odbijen predlog: beleška ne nastaje i ne pojavljuje se u pretrazi. Razlog vidi predlagač.
 - Povučen predlog: predlagač je odustao. Niko ga više ne može odobriti.
-- Istekao predlog: predlog važi 30 dana. Radnik jednom na sat postavlja status **Isteklo** predlozima kojima je istekao rok i za svaki upisuje red `proposal.expire` u [Log pristupa](/sr/admin/log-pristupa) (iz koda).
+- Istekao predlog: predlog važi 30 dana. Radnik jednom na sat postavlja status **Isteklo** predlozima kojima je istekao rok i za svaki upisuje red `proposal.expire` u [Log pristupa](/sr/admin/log-pristupa).
 
 Odobreni i odbijeni predlozi ostaju vidljivi u redu pod statusima **Odobreno**, **Odbijeno** i **Sve**.
 
 ## Ograničenja
 
 - Predlog važi 30 dana, rok se vidi u koloni **Ističe za**.
-- Izumi ne šalje mejl o predlozima. Urednik vidi samo broj pored **Red za pregled**, a predlagač ishod vidi kad otvori svoj predlog (u kodu nema slanja pošte).
-- Odobrena beleška ne može da se obriše iz liste **Dokumenti** ni sa stranice dokumenta. Obrisati se može samo ceo izvor beleški na stranici **Izvori**, što briše sve odobrene beleške firme (iz koda, vidi [Brisanje i čuvanje](/sr/admin/brisanje)).
+- Izumi ne šalje mejl o predlozima. Urednik vidi samo broj pored **Red za pregled**, a predlagač ishod vidi kad otvori svoj predlog.
+- Odobrena beleška ne može da se obriše iz liste **Dokumenti** ni sa stranice dokumenta. Obrisati se može samo ceo izvor beleški na stranici **Izvori**, što briše sve odobrene beleške firme (vidi [Brisanje i čuvanje](/sr/admin/brisanje)).
 - Predloge pravi AI alat kroz MCP alat `propose_note`, nema drugog načina da se predlog napravi.
 
 ## Rešavanje problema

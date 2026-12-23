@@ -3,7 +3,7 @@ title: "Connectors (Google Cloud, Microsoft Graph)"
 description: "Set up the connectors for sources."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21 (code and production, read only).
+Applies to Izumi 0.10.1.
 
 Connectors let Izumi read documents from Google Drive and SharePoint. This page describes the operator and server side: the Google Cloud client, the Microsoft app registration and the variables in `.env`. The dialog in Izumi where a company admin connects a source is in the Administration tab: [Google Drive](/en/admin/sources-drive) and [Microsoft 365](/en/admin/sources-microsoft).
 
@@ -102,8 +102,7 @@ The company's IT registers an app in its own Entra tenant. The whole procedure w
 
 - The image also shows `User.Read` (Delegated): Entra adds it to a new registration by itself and it can stay.
 - With `Files.Read.All` the app sees the libraries of all sites in the tenant. Izumi imports only the library and folders the admin chooses.
-- On the test tenant `Files.Read.All` found the site root even without a library ID. For a site below the root the form asks for the drive ID (from the code).
-- The permission `Sites.Selected` has not been checked with an import. Use `Files.Read.All`.
+- For the tenant root, `Files.Read.All` needs no library ID. For a site below the root, if the app may not read the site data, the form asks for the library ID.
 
 ## Limits
 

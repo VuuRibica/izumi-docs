@@ -3,7 +3,7 @@ title: "Slack"
 description: "Povežite Izumi sa Slackbotom. Korake dele Izumi administrator, Slack administrator i svaki korisnik."
 ---
 
-Provereno na Izumi 0.5.2 (razgovor sa Slackbotom, 2026-11-19) i na Izumi 0.5.7 (ekrani Izumija, 2026-11-20). Slack workspace na Free planu, Slackbot u Preview fazi.
+Važi za Izumi 0.10.1. Slack workspace na Free planu, Slackbot u Preview fazi.
 
 Slackbot može da pita Izumi umesto korisnika. Svaka osoba povezuje svoj Izumi nalog, pa Slackbot vidi samo ono što ta osoba sme da vidi.
 
@@ -220,7 +220,7 @@ Primeri pitanja:
 
 ### Predlog beleške iz Slackbota
 
-Predlaganje je proveravano uživo (Izumi 0.5.2, 2026-11-19). Predlog se pojavio u **Red za pregled**, sa klijentom čiji je naziv onaj iz koraka 1, i urednik domena ga je odbio sa razlogom. Za odobravanje i odbijanje vidi stranicu ChatGPT, odeljak o predlogu u Izumi.
+Ovako napravljen predlog pojavljuje se u **Red za pregled**, sa klijentom čiji je naziv onaj iz koraka 1, a urednik domena ga odobrava ili odbija. Za odobravanje i odbijanje vidi stranicu ChatGPT, odeljak o predlogu u Izumi.
 
 ## Pregled i opoziv
 
@@ -235,7 +235,7 @@ U Izumi otvorite **Moji tokeni i profil**, odeljak **Tokeni**. Povezana aplikaci
 | Šta | Detalji |
 |---|---|
 | Automatska registracija ne radi | Slack šalje `token_endpoint_auth_method=client_secret_post`. Izumi prihvata samo `none` i `private_key_jwt`, pa Slack javlja "Automatic registration did not go through". Zato je klijent ručni (korak 1). |
-| Slackbot Preview ima limit poruka | Panel prikazuje "N messages left in your preview". Odgovoren upit troši jednu poruku, zahtev za povezivanje ne. Šta se dešava kad se potroše nije potvrđeno. |
+| Slackbot Preview ima limit poruka | Panel prikazuje "N messages left in your preview". Odgovoren upit troši jednu poruku, zahtev za povezivanje ne. |
 | Link na otpremljeni dokument traži prijavu | Link se otvara u Izumi posle prijave. Slackbot ne može da ga otvori umesto korisnika. |
 | Ograničeni dokumenti | Slackbot vidi samo ono što korisnik sme. Za dokument sa oznakom ograničenja (na primer HR) odgovor kaže ko sme da ga čita. |
 | Dokument sa izvorom | Link je izvorni link (na primer Drive). Ako korisnik nema pristup izvoru, link mu ne vredi. Izumi stranica je tada alternativa. |

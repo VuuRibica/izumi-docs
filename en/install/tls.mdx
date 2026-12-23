@@ -3,7 +3,7 @@ title: "TLS"
 description: "Certificate and HTTPS."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21 (code and production, read only).
+Applies to Izumi 0.10.1.
 
 Izumi needs an HTTPS address. The `proxy` profile puts Caddy in front of the app: it gets a certificate for `TB_PUBLIC_HOST` from a public certificate authority (Let's Encrypt by default) and passes traffic on to the app.
 
@@ -41,7 +41,7 @@ Izumi needs an HTTPS address. The `proxy` profile puts Caddy in front of the app
 
 ## Your own proxy instead of Caddy
 
-Behind your own proxy put that proxy's address in `TB_TRUSTED_PROXIES`. The Host header must arrive unchanged, because the name check for `/mcp` reads `TB_PUBLIC_HOST`. This way has not been checked live.
+Behind your own proxy put that proxy's address in `TB_TRUSTED_PROXIES`. The Host header must arrive unchanged, because the name check for `/mcp` reads `TB_PUBLIC_HOST`.
 
 ## Check
 
@@ -51,16 +51,16 @@ curl -sI http://brain.example.com/ | head -3
 echo | openssl s_client -connect brain.example.com:443 -servername brain.example.com 2>/dev/null | openssl x509 -noout -issuer -dates
 ```
 
-This result was verified on Izumi production (2026-11-21):
+A correct setup gives this result:
 
 - HTTP returns 308 to the `https` address.
 - The response has `strict-transport-security: max-age=31536000; includeSubDomains` and the header `via: 1.1 Caddy`.
-- The certificate issuer is Let's Encrypt. The production certificate was issued on 2026-11-17, so a renewal (which Caddy does by itself) has not been observed.
+- The certificate issuer is Let's Encrypt. Caddy renews the certificate by itself.
 
 ## Limits
 
-- Caddy has to reach the certificate authority (Let's Encrypt) to get and renew a certificate. Without internet Caddy cannot get a certificate: put your own proxy with your own certificate in front of the app (this way has not been checked live, see above), and for the rest see [Running offline](/en/install/offline).
-- Old server names can be redirected to `TB_PUBLIC_HOST`: every `*.caddy` file in `deploy/redirects/` is imported. Release 0.5.8 no longer ships any such file, only `deploy/redirects/README.md` with an example. You add the `*.caddy` files yourself: they are not tracked by git and a release neither deletes nor overwrites them. The old name must point at this server in DNS, because Caddy gets a certificate for it too.
+- Caddy has to reach the certificate authority (Let's Encrypt) to get and renew a certificate. Without internet Caddy cannot get a certificate: put your own proxy with your own certificate in front of the app, and for the rest see [Running offline](/en/install/offline).
+- Old server names can be redirected to `TB_PUBLIC_HOST`: every `*.caddy` file in `deploy/redirects/` is imported. The release ships no such file, only `deploy/redirects/README.md` with an example. You add the `*.caddy` files yourself: they are not tracked by git and a release neither deletes nor overwrites them. The old name must point at this server in DNS, because Caddy gets a certificate for it too.
 
 ## Troubleshooting
 

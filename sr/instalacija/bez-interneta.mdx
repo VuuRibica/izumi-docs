@@ -3,7 +3,7 @@ title: "Rad bez interneta"
 description: "Instalacija u mreži bez pristupa internetu."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21 (iz koda, bez pokretanja).
+Važi za Izumi 0.10.1.
 
 Izumi nema telemetriju, proveru ažuriranja ni poziv ka nekoj Akia usluzi. Dokumenti, delovi teksta, vektori, zapisi o pristupu, ključevi i backupi ostaju na serveru. Ova stranica navodi jedine spoljne pozive i kako se server postavlja bez interneta.
 
@@ -34,7 +34,7 @@ Model i slike pripremite na mašini sa internetom i istom CPU arhitekturom kao s
     Napravite sliku i pokrenite instalaciju jednom dok `/readyz` ne bude 200 (embedder je tada preuzeo model). Zatim izvezite slike i volumen modela:
 
     ```
-    docker save team-brain:0.5.7 pgvector/pgvector:0.8.7-pg18-bookworm ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.4 caddy:2.11.6 node:22.23.4-bookworm-slim | gzip > tb-images.tar.gz
+    docker save team-brain:0.10.1 pgvector/pgvector:0.8.7-pg18-bookworm ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.4 caddy:2.11.6 node:22.23.4-bookworm-slim | gzip > tb-images.tar.gz
     docker run --rm -v team-brain_embed-models:/data:ro -v "$PWD:/out" pgvector/pgvector:0.8.7-pg18-bookworm tar czf /out/tb-models.tar.gz -C /data .
     ```
   </Step>

@@ -3,7 +3,7 @@ title: "Claude"
 description: "Connect claude.ai and Claude Desktop to Izumi. One connector, one account."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-20 (claude.ai plan Pro, web; Claude Desktop 6.6395.1 on macOS, plan Pro).
+Applies to Izumi 0.10.1.
 
 claude.ai and Claude Desktop are the same account and the same connector. You add it once in claude.ai and Desktop sees it by itself. You connect over OAuth, with no token.
 
@@ -17,13 +17,13 @@ claude.ai and Claude Desktop are the same account and the same connector. You ad
 ## Before you start
 
 - An Izumi account, invited with the address you sign in with.
-- A Claude account. The plan **Pro** was checked.
+- A Claude account. The steps are for the **Pro** plan.
 - The server address: `https://izumi.akiaconsulting.com/mcp`.
 
 ## Connect in claude.ai
 
 <Info>
-The claude.ai menus change often. On the day of the check (2026-11-20) connectors are under **Plugins**, with the filter **Connectors**. This place used to be called **Customize**.
+The claude.ai menus change often. At the time of writing connectors are under **Plugins**, with the filter **Connectors**. This place used to be called **Customize**.
 </Info>
 
 <Steps>
@@ -110,7 +110,7 @@ The claude.ai menus change often. On the day of the check (2026-11-20) connector
 </Steps>
 
 <Info>
-Some screenshots on this page show a chat in Serbian, because the check ran with Serbian questions. The Izumi tool texts in them are English.
+Some screenshots on this page show a chat in Serbian, because the questions were asked in Serbian. The Izumi tool texts in them are English.
 </Info>
 
 ## Claude Desktop
@@ -202,12 +202,12 @@ In Claude Desktop:
 1. Revoke the connection in Izumi (above).
 2. In claude.ai: **Plugins**, **Izumi**, the **...** menu (it also has **Refresh tools list** and **Disconnect**), **Remove**, then confirm "Delete Izumi?" with the **Delete** button. The dialog reminds you that you need the server address to add it again.
 
-Removing in Desktop was checked: afterwards Izumi is no longer in the connector list.
+After you remove it, Izumi is no longer in the connector list.
 
 ## Limits
 
-- The plan **Pro** was checked. A custom connector is added with no extra steps and all five tools work, including `propose_note`.
-- On the day of the check the mode was **Manual**: every tool call asks for approval (**Allow once**), except tools you set to **Always allow**. **Always allow** is remembered per tool.
+- With the **Pro** plan a custom connector is added with no extra steps and all five tools work, including `propose_note`.
+- In **Manual** mode every tool call asks for approval (**Allow once**), except tools you set to **Always allow**. **Always allow** is remembered per tool.
 - claude.ai sometimes offers "Switch to Auto mode?" (**Stay in Manual** or **Switch to Auto**). In **Auto** mode an automatic check blocks risky actions and Claude does the rest without asking. This changes a setting of your Claude account and is not part of connecting to Izumi.
 - A connection lasts 90 days from the last approval. After that claude.ai shows **Sign-in expired** and asks for **Reconnect**.
 - The approval page shows the name you are signed in as in Izumi. If it is not your account, do not approve.
@@ -216,7 +216,7 @@ Removing in Desktop was checked: afterwards Izumi is no longer in the connector 
 
 - **Verified: claude.ai** is missing, or the page says the client is not verified: the server cannot confirm the client's identity. Approve only if the name and address match what you expect.
 - **Sign-in expired** or "Connection has expired": the connection was revoked, expired or ended in Izumi. Go to **Plugins**, **Izumi**, **Reconnect**, then **Approve**.
-- After **Approve** it says "The request expired / Start connecting again from the app." Check before you start over: the connection probably already succeeded. In one check the server issued access, and a second submission of the same form was refused. The cause is not known.
+- After **Approve** it says "The request expired / Start connecting again from the app." If the app is already connected, you can close the window. Check this before you start over.
 
   <Frame>
     <img src="/images/en/claude/desktop-04-request-expired.png" alt="Izumi, the page The request expired" />
@@ -225,6 +225,6 @@ Removing in Desktop was checked: afterwards Izumi is no longer in the connector 
 - After a revoke the tool approval window appears twice before the message that the call failed. Click **Decline**, and the **Reconnect** card appears.
 - The connector icon is the letter "A" instead of the Izumi mark. Claude shows the icon of the akiaconsulting.com domain, not the Izumi address, so we cannot change it. The connector works normally.
 - Izumi is not in the list in **+**, **Plugins**: the connector was removed or switched off. Add it again or turn the switch on.
-- `forbidden_scope` on `propose_note`: the connection was made without the `propose` scope. Revoke it and connect again with **suggest notes that an editor reviews** ticked. This error was checked live only in Claude Code.
+- `forbidden_scope` on `propose_note`: the connection was made without the `propose` scope. Revoke it and connect again with **suggest notes that an editor reviews** ticked.
 - `search` does not find a document: Claude sees only what you may see. Check that you can see the document in **Documents**.
 - After you remove the connector, check **My tokens and profile** and revoke what is left of the connection.

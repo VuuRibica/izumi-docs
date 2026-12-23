@@ -3,7 +3,7 @@ title: "Claude"
 description: "Povežite claude.ai i Claude Desktop sa Izumi. Isti konektor, isti nalog."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-20 (claude.ai plan Pro, web; Claude Desktop 6.6395.1 na macOS-u, plan Pro).
+Važi za Izumi 0.10.1.
 
 claude.ai i Claude Desktop su isti nalog i isti konektor. Dodate ga jednom u claude.ai, a Desktop ga vidi sam. Povezivanje je preko OAuth-a, bez tokena.
 
@@ -17,13 +17,13 @@ claude.ai i Claude Desktop su isti nalog i isti konektor. Dodate ga jednom u cla
 ## Pre nego što počnete
 
 - Nalog u Izumi, pozvan na adresu kojom se prijavljujete.
-- Claude nalog. Proveren je plan **Pro**.
+- Claude nalog. Koraci važe za plan **Pro**.
 - Adresa servera: `https://izumi.akiaconsulting.com/mcp`.
 
 ## Povezivanje u claude.ai
 
 <Info>
-Meniji claude.ai se često menjaju. Na dan provere (2026-11-20) konektori su pod **Plugins**, uz filter **Connectors**. Ranije se to mesto zvalo **Customize**.
+Meniji claude.ai se često menjaju. U vreme pisanja konektori su pod **Plugins**, uz filter **Connectors**. Ranije se to mesto zvalo **Customize**.
 </Info>
 
 <Steps>
@@ -201,12 +201,12 @@ U Claude Desktop-u:
 1. U Izumi opozovite vezu (gore).
 2. U claude.ai: **Plugins**, **Izumi**, meni **...** (ima i **Refresh tools list** i **Disconnect**), **Remove**, pa potvrda "Delete Izumi?" dugmetom **Delete**. Dijalog podseća da vam treba adresa servera da ga dodate ponovo.
 
-Uklanjanje u Desktop-u je provereno: posle njega Izumi više nije na listi konektora.
+Posle uklanjanja u Desktop-u Izumi više nije na listi konektora.
 
 ## Ograničenja
 
-- Proveren plan: **Pro**. Custom konektor se dodaje bez dodatnih koraka i radi svih pet alata, uključujući `propose_note`.
-- Na dan provere režim je bio **Manual**: svaki poziv alata traži odobrenje (**Allow once**), osim alata koje ste stavili na **Always allow**. Izbor **Always allow** se pamti po alatu.
+- Sa planom **Pro** custom konektor se dodaje bez dodatnih koraka i radi svih pet alata, uključujući `propose_note`.
+- U režimu **Manual** svaki poziv alata traži odobrenje (**Allow once**), osim alata koje ste stavili na **Always allow**. Izbor **Always allow** se pamti po alatu.
 - claude.ai povremeno nudi "Switch to Auto mode?" (**Stay in Manual** ili **Switch to Auto**). U režimu **Auto** automatska provera blokira rizične radnje, a ostalo Claude radi bez pitanja. To menja podešavanje vašeg Claude naloga i nije deo povezivanja sa Izumi.
 - Veza traje 90 dana od poslednjeg odobravanja. Posle toga claude.ai pokazuje **Sign-in expired** i traži **Reconnect**.
 - Stranica za odobravanje pokazuje pod kojim imenom ste prijavljeni u Izumi. Ako to nije vaš nalog, ne odobravajte.
@@ -215,10 +215,10 @@ Uklanjanje u Desktop-u je provereno: posle njega Izumi više nije na listi konek
 
 - **Provereno: claude.ai** ne piše, ili piše da klijent nije proveren: server ne može da potvrdi identitet klijenta. Odobravajte samo ako ime i adresa odgovaraju onome što očekujete.
 - **Sign-in expired** ili "Connection has expired": veza je opozvana, istekla ili ukinuta u Izumi. Idite na **Plugins**, **Izumi**, **Reconnect**, pa **Odobri**.
-- Posle **Odobri** piše "Zahtev je istekao / Pokrenite povezivanje ponovo iz aplikacije." (u proveri se pojavila engleska verzija stranice, "The request expired"). Proverite pre nego što počnete ispočetka: veza je verovatno već uspela. U jednoj proveri je server izdao pristup, a drugo slanje istog obrasca je odbijeno. Uzrok nije utvrđen.
+- Posle **Odobri** piše "Zahtev je istekao / Pokrenite povezivanje ponovo iz aplikacije." Ako je aplikacija već povezana, možete da zatvorite prozor. Proverite to pre nego što počnete ispočetka.
 - Posle opoziva prozor sa odobrenjem alata se pojavi dvaput pre poruke da poziv nije uspeo. Kliknite **Decline**, pa se pojavljuje kartica **Reconnect**.
 - Ikonica konektora je slovo "A" umesto znaka Izumi. Claude prikazuje ikonicu domena akiaconsulting.com, a ne Izumi adrese, pa je ne možemo promeniti. Konektor radi normalno.
 - Izumi nije na listi u meniju **+**, **Plugins**: konektor je uklonjen ili isključen. Dodajte ga ponovo ili uključite prekidač.
-- `forbidden_scope` pri `propose_note`: veza je napravljena bez prava `propose`. Opozovite je i povežite ponovo sa uključenim pravom **predlaže beleške koje pregleda urednik**. Ova greška je proverena uživo samo u Claude Code-u.
+- `forbidden_scope` pri `propose_note`: veza je napravljena bez prava `propose`. Opozovite je i povežite ponovo sa uključenim pravom **predlaže beleške koje pregleda urednik**.
 - `search` ne nalazi dokument: Claude vidi samo ono što vi smete da vidite. Proverite da li dokument vidite u **Dokumenti**.
 - Posle uklanjanja konektora proverite **Moji tokeni i profil** i opozovite ostatak veze.

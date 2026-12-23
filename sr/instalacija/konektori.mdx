@@ -3,7 +3,7 @@ title: "Konektori (Google Cloud, Microsoft Graph)"
 description: "Podesite konektore za izvore."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21 (kod i produkcija, samo čitanje).
+Važi za Izumi 0.10.1.
 
 Konektori puštaju Izumi da čita dokumente iz Google Drive-a i SharePoint-a. Ova stranica opisuje stranu operatora i servera: Google Cloud klijent, Microsoft registraciju aplikacije i promenljive u `.env`. Dijalog u Izumiju, gde admin firme povezuje izvor, je u kartici Administracija: [Google Drive](/sr/admin/izvori-drive) i [Microsoft 365](/sr/admin/izvori-microsoft).
 
@@ -102,8 +102,7 @@ IT firme registruje aplikaciju u svom Entra tenantu. Ceo postupak sa slikama je 
 
 - Na slici je uz `Files.Read.All` i `User.Read` (Delegated): Entra ga dodaje novoj registraciji sama i može da ostane.
 - Sa `Files.Read.All` aplikacija vidi biblioteke svih sajtova u tenantu. Izumi uvozi samo biblioteku i foldere koje admin izabere.
-- Na probnom tenantu `Files.Read.All` je našao koren sajta i bez ID-a biblioteke. Za sajt ispod korena forma traži ID diska (iz koda).
-- Dozvola `Sites.Selected` nije proverena sa uvozom. Koristite `Files.Read.All`.
+- Za koren tenanta `Files.Read.All` ne traži ID biblioteke. Za sajt ispod korena, ako aplikacija ne sme da čita podatke sajta, forma traži ID biblioteke.
 
 ## Ograničenja
 

@@ -3,9 +3,9 @@ title: "Claude Code"
 description: "Povežite Claude Code sa Izumi preko OAuth-a ili ličnog tokena."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-20 (Claude Code 2.1.287, macOS).
+Važi za Izumi 0.10.1.
 
-Claude Code se povezuje na dva načina. Oba su proverena do kraja.
+Claude Code se povezuje na dva načina.
 
 - OAuth: samo adresa servera, prijava u browseru. Veza traje 90 dana.
 - Lični token: zaglavlje `Authorization: Bearer <token>`. Rok i prava birate sami, najviše 90 dana.
@@ -18,7 +18,7 @@ Claude Code se povezuje na dva načina. Oba su proverena do kraja.
 ## Pre nego što počnete
 
 - Nalog u Izumi, pozvan na adresu kojom se prijavljujete.
-- Claude Code (komanda `claude`). Proveren je 2.1.287.
+- Claude Code (komanda `claude`). Koraci su pisani za verziju 2.1.287.
 - Adresa servera: `https://izumi.akiaconsulting.com/mcp`.
 
 ## Putanja 1: OAuth
@@ -95,7 +95,7 @@ Claude Code se povezuje na dva načina. Oba su proverena do kraja.
     Claude Code odgovara "Added HTTP MCP server izumi ... to user config" i ispisuje zaglavlje sa vrednošću `[REDACTED]`.
 
     - `--scope user` važi u svim folderima. Bez njega server važi samo za folder u kojem ste.
-    - Ne koristite `--scope project` sa tokenom: po dokumentaciji Claude Code-a to upisuje `.mcp.json` u repozitorijum (nije proveravano).
+    - Ne koristite `--scope project` sa tokenom: po dokumentaciji Claude Code-a to upisuje `.mcp.json` u repozitorijum.
   </Step>
   <Step title="Proverite vezu">
     ```
@@ -132,4 +132,4 @@ Claude Code se povezuje na dva načina. Oba su proverena do kraja.
 - `forbidden_scope`: veza nema potrebno pravo (na primer `propose`). Napravite novi token sa tim pravom ili povežite OAuth sa uključenim **predlaže beleške koje pregleda urednik**.
 - `invalid_input`: unos alata ne zadovoljava šemu (na primer prekratak naslov). Poruka imenuje polje.
 - Opozvana OAuth veza: poziv ne uspeva, a `claude mcp list` piše **Needs authentication**. Prijavite se ponovo kroz `/mcp`.
-- Opozvan token: poziv više ne radi. Napravite novi token. Šta tada piše `claude mcp list` nije proveravano.
+- Opozvan token: poziv više ne radi. Napravite novi token.

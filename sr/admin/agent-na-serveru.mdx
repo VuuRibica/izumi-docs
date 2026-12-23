@@ -50,10 +50,10 @@ Kartica se sama osvežava dok je kod prikazan. Kad agent upotrebi kod, kod nesta
     Nalepite **Windows komanda** i zamenite `D:\YOUR-SHARED-FOLDER` punom putanjom foldera:
 
     ```
-    izumi-agent.exe install --url https://izumi.example.com --code ABCD-EFGH --root "D:\Deljeno"
+    izumi-agent.exe install --url https://izumi.example.com --code ABCD-EFGH --root "D:\Shared"
     ```
 
-    Za folder na drugom računaru dodajte `--user` sa nalogom servisa, na primer `--root "\\fs01\deljeno" --user "FIRMA\svc-izumi"`. Agent pita lozinku naloga u konzoli, nikad je ne uzima iz komande.
+    Za folder na drugom računaru dodajte `--user` sa nalogom servisa, na primer `--root "\\fs01\shared" --user "FIRMA\svc-izumi"`. Agent pita lozinku naloga u konzoli, nikad je ne uzima iz komande.
   </Step>
   <Step title="Proverite">
     Poruka je _"Servis Izumi Agent je instaliran i pokrenut. Proverite ga komandom izumi-agent.exe status."_ Kartica u Izumiju prvo kaže _"Agent je uparen. Čeka se prvi izveštaj."_, a posle prvog prolaza _"Agent radi."_ sa **Poslednji izveštaj** i **Verzija agenta**.
@@ -87,7 +87,7 @@ Nalog servisa (`--user`):
     Nalepite **Docker komanda** i zamenite `/YOUR-SHARED-FOLDER` putanjom foldera na serveru:
 
     ```
-    docker run -d --restart unless-stopped -v /volume1/deljeno:/share:ro -v izumi-agent:/state -e IZUMI_URL=https://izumi.example.com -e IZUMI_PAIRING_CODE=ABCD-EFGH izumi-agent:1.0.1
+    docker run -d --restart unless-stopped -v /volume1/shared:/share:ro -v izumi-agent:/state -e IZUMI_URL=https://izumi.example.com -e IZUMI_PAIRING_CODE=ABCD-EFGH izumi-agent:1.0.1
     ```
 
     Folder je montiran samo za čitanje (`:ro`). Volumen `izumi-agent` čuva uparivanje i log.

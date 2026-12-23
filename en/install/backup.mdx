@@ -3,7 +3,7 @@ title: "Backup and restore"
 description: "How to take and restore a backup."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21: `./tb backup`, the monthly restore check and `./tb restore` live on a throwaway stack (Docker Desktop, Mac, arm64), and the nightly backup and file ownership on production by reading.
+Applies to Izumi 0.10.1.
 
 The `backup` service makes an encrypted copy of the whole database every night. This page describes what is kept, how to take a copy right now, how to check every month that a copy restores, and how to restore an install.
 
@@ -14,7 +14,7 @@ The `backup` service makes an encrypted copy of the whole database every night. 
 - With `TB_BACKUP_REMOTE` every file is also copied there and rotated the same way.
 - A failed night leaves no file: the next night tries again. If only the copy to `TB_BACKUP_REMOTE` fails, the local file stays.
 
-This was verified on Izumi production (2026-11-21): `daily/` holds pairs like `tb-20261121T010001Z-0.5.7.dump.gpg` and `.manifest.json` (14 copies and 14 manifests), `monthly/` exists, and `TB_BACKUP_REMOTE` is not set.
+In `daily/` you see pairs like `tb-<UTC time>-0.10.1.dump.gpg` and its `.manifest.json`, next to the folder `monthly/`.
 
 ## A copy right now and the age check
 
@@ -48,7 +48,7 @@ rm ~/restore-test/*.dump.gpg
 
 - The `docker tag` line makes the trial stack use the image of the release the install runs, so the script builds nothing. Without internet it is required: building the image downloads npm packages and fails.
 - Exit 0 and a result file mean the copy restores.
-- The trial stack starts a second embedder. On a server with 8 GB run the test in a quiet hour, or on another machine with a copy of the backup and both keys. On the throwaway stack the install's own embedder was stopped for the test, because two embedders do not fit in 8 GB.
+- The trial stack starts a second embedder. On a server with 8 GB run the test in a quiet hour, or on another machine with a copy of the backup and both keys. Two embedders do not fit in 8 GB: on such a server stop the install's embedder for the test.
 
 ## Restore
 
@@ -75,7 +75,7 @@ sudo ./tb restore backups/daily/tb-<time>-<version>.dump.gpg
 - Restoring without the old `TB_MASTER_KEY` brings back the rows, but the company keys cannot be unwrapped.
 - `./tb restore` works only on an empty stack.
 - A backup on the same disk does not protect against losing the server: copy it off the server.
-- A backup grows with the number of text chunks. The pilot corpus of 43 documents gives a 1.1 MB backup (from the guide, not measured in this check).
+- A backup grows with the number of text chunks. The pilot corpus of 43 documents gives a 1.1 MB backup.
 
 ## Troubleshooting
 

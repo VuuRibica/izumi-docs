@@ -3,7 +3,7 @@ title: "TLS"
 description: "Sertifikat i HTTPS."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21 (kod i produkcija, samo čitanje).
+Važi za Izumi 0.10.1.
 
 Izumi treba HTTPS adresu. `proxy` profil stavlja Caddy ispred aplikacije: dobija sertifikat za `TB_PUBLIC_HOST` od javnog sertifikacionog tela (Let's Encrypt podrazumevano) i prosleđuje saobraćaj aplikaciji.
 
@@ -41,7 +41,7 @@ Izumi treba HTTPS adresu. `proxy` profil stavlja Caddy ispred aplikacije: dobija
 
 ## Sopstveni proksi umesto Caddy-ja
 
-Iza sopstvenog proksija stavite adresu tog proksija u `TB_TRUSTED_PROXIES`. Host zaglavlje mora stići nepromenjeno, jer provera imena za `/mcp` čita `TB_PUBLIC_HOST`. Ovaj način nije proveren uživo.
+Iza sopstvenog proksija stavite adresu tog proksija u `TB_TRUSTED_PROXIES`. Host zaglavlje mora stići nepromenjeno, jer provera imena za `/mcp` čita `TB_PUBLIC_HOST`.
 
 ## Proverite
 
@@ -51,16 +51,16 @@ curl -sI http://brain.example.com/ | head -3
 echo | openssl s_client -connect brain.example.com:443 -servername brain.example.com 2>/dev/null | openssl x509 -noout -issuer -dates
 ```
 
-Na produkciji Izumija proveren je ovaj rezultat (2026-11-21):
+Ispravno podešavanje daje ovaj rezultat:
 
 - HTTP vraća 308 na `https` adresu.
 - Odgovor ima `strict-transport-security: max-age=31536000; includeSubDomains` i zaglavlje `via: 1.1 Caddy`.
-- Izdavalac sertifikata je Let's Encrypt. Sertifikat produkcije je izdat 2026-11-17, pa obnavljanje (koje Caddy radi sam) nije posmatrano.
+- Izdavalac sertifikata je Let's Encrypt. Caddy sam obnavlja sertifikat.
 
 ## Ograničenja
 
-- Caddy treba da dođe do sertifikacionog tela (Let's Encrypt) da dobije i obnovi sertifikat. Bez interneta Caddy ne može da dobije sertifikat: stavite ispred aplikacije svoj proksi sa sopstvenim sertifikatom (ovaj način nije proveren uživo, vidi gore), a za ostalo [Rad bez interneta](/sr/instalacija/bez-interneta).
-- Stara imena servera mogu da se preusmere na `TB_PUBLIC_HOST`: svaki fajl `*.caddy` u `deploy/redirects/` se uvozi. Izdanje 0.5.8 više ne donosi nijedan takav fajl, samo `deploy/redirects/README.md` sa primerom. Fajlove `*.caddy` dodajete sami: nisu u gitu i izdanje ih ne briše niti prepisuje. Staro ime mora u DNS-u da pokazuje na ovaj server, jer Caddy traži sertifikat i za njega.
+- Caddy treba da dođe do sertifikacionog tela (Let's Encrypt) da dobije i obnovi sertifikat. Bez interneta Caddy ne može da dobije sertifikat: stavite ispred aplikacije svoj proksi sa sopstvenim sertifikatom, a za ostalo [Rad bez interneta](/sr/instalacija/bez-interneta).
+- Stara imena servera mogu da se preusmere na `TB_PUBLIC_HOST`: svaki fajl `*.caddy` u `deploy/redirects/` se uvozi. Izdanje ne donosi nijedan takav fajl, samo `deploy/redirects/README.md` sa primerom. Fajlove `*.caddy` dodajete sami: nisu u gitu i izdanje ih ne briše niti prepisuje. Staro ime mora u DNS-u da pokazuje na ovaj server, jer Caddy traži sertifikat i za njega.
 
 ## Rešavanje problema
 

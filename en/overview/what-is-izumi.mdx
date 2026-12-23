@@ -3,7 +3,7 @@ title: "What is Izumi"
 description: "What Izumi does and who it is for."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21.
+Applies to Izumi 0.10.1.
 
 Izumi is a shared knowledge layer for a company. You ask, and Izumi returns passages from your company's documents, with the source, author and freshness. Izumi does not write the answer. You, or the AI tool you use, put the answer together.
 
@@ -18,12 +18,12 @@ Izumi is a shared knowledge layer for a company. You ask, and Izumi returns pass
 - Only what you may see. The company is the data boundary, a domain is an area of knowledge, and a role binds a person to a domain. The same holds for an AI tool you connect.
 - Note proposals. An AI tool can propose a note, and the editor of the domain approves or rejects it in the **Review queue**. Until it is approved, nobody finds it by search.
 - An overview of the knowledge: the **Documents** list and **Structure & health**, a map that shows where knowledge comes from and how fresh it is, not the content itself.
-- "Who knows": you ask your AI tool who in the company knows a topic and get a list of colleagues. It is a suggestion of whom to ask, not a guarantee (described from the code).
+- "Who knows": you ask your AI tool who in the company knows a topic and get a list of colleagues. It is a suggestion of whom to ask, not a guarantee.
 
 ## Where the knowledge comes from
 
 - Google Drive and SharePoint, read only. Izumi does not change files in Drive or SharePoint.
-- Upload of Markdown (.md) and text (.txt) files, and a .zip of them. Other types are skipped (from the code).
+- Upload of Word, Excel, CSV, PDF, Markdown, text and HTML files, on their own or in a .zip. Other types are skipped.
 - The push API, to send documents from other systems.
 - Web clip: a Chrome or Edge extension saves the page you are reading, only when you press the button, and only into a domain where you are an editor.
 
@@ -37,7 +37,7 @@ Izumi is a shared knowledge layer for a company. You ask, and Izumi returns pass
 ## Limits
 
 - Search always returns the closest results, even for a nonsense query. The top result does not mean it matches: read the passage.
-- Izumi does not write answers. From the code, it does not send email and does not delete documents by age.
+- Izumi does not write answers. It does not send email and does not delete documents by age.
 - Cursor, Windsurf, Cline, VS Code, Zed and Continue have not been tested. For them there is a general page, [Other clients](/en/ai-tools/other-clients).
 
 ## Next

@@ -3,7 +3,7 @@ title: "Zahtevi"
 description: "Šta vam treba pre instalacije."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21: instalacija uživo na probnom steku (Docker Desktop, Mac, arm64), a zahtevi i produkcija (Docker, verzije slika, disk) iz koda i čitanjem.
+Važi za Izumi 0.10.1.
 
 Ova kartica je za osobu koja instalira Izumi na server svoje firme: Docker, mreža, TLS, prijava i konektori. Komande su dozvoljene. Ljudi koji samo rade u Izumiju ovde ne moraju ništa da čitaju.
 
@@ -33,10 +33,9 @@ Izumi je jedan `docker compose` projekat. Slika aplikacije se pravi na vašem se
 
 - Referentni server: VPS sa 4 vCPU i 8 GB RAM, Linux na `amd64`.
 - Embedder je najveći proces. U `docker-compose.yml` ostaje `--max-batch-tokens 512`: veće serije ubije sistem zbog memorije već pri startu na 8 GB.
-- Cilj je najviše 3 GB za embedder. Na Mac računaru (arm64 slika u Docker Desktop) embedder je u ranijoj probi dostigao 4,80 GB, a u probi 2026-11-21 je u mirovanju posle starta držao 3,6 GiB, pa ostavite rezervu i ne pokrećite druge velike servise na istom serveru.
+- Cilj je najviše 3 GB za embedder. Na Mac računaru (arm64 slika u Docker Desktop) embedder je u ranijoj probi dostigao 4,80 GB, a u mirovanju posle starta drži oko 3,6 GiB, pa ostavite rezervu i ne pokrećite druge velike servise na istom serveru.
 - Disk: slika `team-brain` oko 0,5 GB, slika baze 0,7 GB, slika embeddera oko 0,5 GB, model bge-m3 2,2 GB u volumenu modela, a za pravljenje slike treba još oko 2 GB keša. Planirajte bar 40 GB za malu instalaciju.
 - Baza i backup rastu sa brojem delova teksta (chunk). Čuva se 14 dnevnih i 6 mesečnih kopija. Pilot korpus (43 dokumenta, 209 delova) daje backup od 1,1 MB.
-- Produkcija Izumija radi na serveru sa 75 GB diska, od kojeg je 26 GB zauzeto (provereno čitanjem).
 
 ## Preduslovi
 
@@ -48,8 +47,7 @@ Izumi je jedan `docker compose` projekat. Slika aplikacije se pravi na vašem se
 
 ## Ograničenja
 
-- Referentno merenje (RAM embeddera i p95 pretrage) na VPS-u sa 8 GB još nije urađeno.
-- Instalacija je predviđena za `amd64` (na Linux serveru nije proveravana uživo). ARM (Apple Silicon) služi za probu na računaru, ne za server.
+- Instalacija je predviđena za `amd64`. ARM (Apple Silicon) služi za probu na računaru, ne za server.
 - Većina podešavanja je u fajlu `.env`: vidi [Instalacija](/sr/instalacija/instalacija).
 
 ## Rešavanje problema

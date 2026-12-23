@@ -3,7 +3,7 @@ title: "Monitoring"
 description: "Šta pratiti i kako."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21: `./tb status` i `/metrics` uživo na probnom steku, a `/healthz`, `/readyz` i `/metrics` bez tokena i na produkciji.
+Važi za Izumi 0.10.1.
 
 Izumi ima dve javne provere zdravlja, listu mera za Prometheus, komandu `./tb status` i blok sa stanjem u aplikaciji. Ništa se ne šalje van servera.
 
@@ -17,7 +17,7 @@ curl -s https://brain.example.com/healthz
 curl -s https://brain.example.com/readyz
 ```
 
-Na produkciji: `/healthz` vraća 200, a `/readyz` vraća `{"ok":true,"checks":{"db":true,"schema":true,"embedder":true,"worker":true}}`.
+Zdrava instalacija na `/healthz` vraća 200, a na `/readyz` `{"ok":true,"checks":{"db":true,"schema":true,"embedder":true,"worker":true}}`.
 
 ## Mere (/metrics)
 
@@ -25,7 +25,6 @@ Na produkciji: `/healthz` vraća 200, a `/readyz` vraća `{"ok":true,"checks":{"
 
 - Bez postavljenog `TB_METRICS_TOKEN`: 404 (isto kao nepoznata adresa).
 - Bez zaglavlja ili sa pogrešnim tokenom: 401, i to se računa kao neuspela provera tokena (`tb_auth_failures_total`). Kad je kapija puna, odgovor je 429.
-- Produkcija ima token: poziv bez zaglavlja vraća 401.
 - Odgovor ne nosi ime firme, osobe, naslov ni putanju.
 
 Neke od mera:

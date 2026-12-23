@@ -3,7 +3,7 @@ title: "Sign-in (Google, Entra)"
 description: "Set up sign-in with Google or Microsoft accounts."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21 (code and production, read only).
+Applies to Izumi 0.10.1.
 
 Izumi has no passwords. People sign in with a Google or Microsoft (Entra ID) account. Here you set up those two sign-ins on the server. Sign-in for reading documents from Drive or SharePoint is a different thing: you set that up in [Connectors](/en/install/connectors).
 
@@ -18,7 +18,7 @@ Izumi has no passwords. People sign in with a Google or Microsoft (Entra ID) acc
   <img src="/images/en/sign-in/01-sign-in-page.png" alt="Izumi sign-in page with two providers, Google and Microsoft Entra" />
 </Frame>
 
-The image is the production sign-in page, where Google and Microsoft Entra are set up. The Microsoft tile is dark on purpose.
+In the image Google and Microsoft Entra are set up. The Microsoft tile is dark on purpose.
 
 ## Google
 
@@ -65,7 +65,7 @@ This app is only for signing people in. The app registration for reading SharePo
 - Every company can restrict who may accept an invitation (allowed Google domains, allowed Microsoft tenants) in its settings, see [Companies, domains, roles](/en/admin/companies-domains-roles).
 
 ## What a Microsoft sign-in looks like
-After the person signs in with the Microsoft account (and does the multi-factor step your tenant asks for), Izumi opens **Home** for that person. The images are from a test tenant with a member who has the role Reader in one domain.
+After the person signs in with the Microsoft account (and does the multi-factor step your tenant asks for), Izumi opens **Home** for that person. The images show a member who has the role Reader in one domain.
 <Frame>
   <img src="/images/en/sign-in/02-home-after-microsoft.png" alt="Izumi Home after signing in with a Microsoft account" />
 </Frame>
@@ -75,8 +75,8 @@ On **My tokens and profile** the section **Linked accounts** shows the Microsoft
 </Frame>
 ## Limits
 
-- Sign-in with a Microsoft account was checked live on Izumi 0.5.8 on 2026-11-21, on a test tenant with a single-tenant app registration: an admin and two members signed in from invitations, a later invitation worked, and sign-out returned to the sign-in page. Not checked live: the default `organizations` setting and the rejection of a personal Microsoft account (Microsoft's own rule for work accounts only). Go through the flow once on your own tenant before you offer it to a company.
-- Signing out of Izumi does not sign you out of Microsoft. Since Izumi 0.5.9 the Microsoft button always opens Microsoft's account picker ("Pick an account"), so the last account is no longer signed in silently. Checked live on 0.5.9 on 2026-11-21: after signing out of Izumi, the button showed the picker with the account still marked "Signed in". On a shared computer the next person picks or adds their own account; to end the Microsoft session itself, sign out of Microsoft too, or use a private window.
+- With a single-tenant app registration, set its tenant GUID in `TB_OIDC_ENTRA_TENANT`.
+- Signing out of Izumi does not sign you out of Microsoft. Since Izumi 0.5.9 the Microsoft button always opens Microsoft's account picker ("Pick an account"), so the last account is no longer signed in silently. On a shared computer the next person picks or adds their own account; to end the Microsoft session itself, sign out of Microsoft too, or use a private window.
 - The app has no password sign-in and no other provider.
 
 ## Troubleshooting

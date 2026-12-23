@@ -3,17 +3,17 @@ title: "Review queue"
 description: "Approve or reject proposed notes."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21.
+Applies to Izumi 0.10.1.
 
 A proposal is a note that an AI tool (or a person through their token) proposes for one domain. Until an editor of that domain approves it, the note is not searchable. This page is for the admin: who decides, how to set that up and what happens to proposals. The step-by-step for the editor is on the page [Proposals and review](/en/using/proposals).
 
 ## Who decides
 
 - The editor of the domain a proposal belongs to decides. In the **Review queue** they see the proposals of their domains and their own proposals, and have the buttons **Approve** and **Reject**.
-- A company admin is not automatically an editor. Only someone with the **Editor** role in that domain sees and decides its proposals (from the code: the review looks only at the editor role).
-- A proposer who is not an editor sees only their own proposals and can only withdraw them (**Withdraw**), not approve them (from the code).
+- A company admin is not automatically an editor. Only someone with the **Editor** role in that domain sees and decides its proposals.
+- A proposer who is not an editor sees only their own proposals and can only withdraw them (**Withdraw**), not approve them.
 - A member without the editor role and without their own proposals sees an empty queue. Another person's proposal opens **Proposal not found**.
-- A company admin also sees a second tab in **Review queue**, **Deletions**: files that disappeared from the folder of a **Files from a folder** source. Nothing is deleted until the admin decides. See [Deletion requests](/en/admin/sources-upload#deletion-requests).
+- A company admin also sees the tab **Deletions** in **Review queue**: requests for files that disappeared from a source folder, and for documents past their retention date that an editor asked to delete. Nothing is deleted until the admin decides. See [Deletion requests](/en/admin/deletion#deletion-requests).
 
 <Info>
 A company admin who is not an editor does not see proposals. If a domain has no editor, its proposals wait until they expire. Give the **Editor** role to at least one person in every domain where AI tools may propose.
@@ -46,15 +46,15 @@ A company admin who is not an editor does not see proposals. If a domain has no 
 - An approved proposal gets the status **Approved**. The note appears in **Documents** within a few minutes with the label **Note**, and the author is the proposer. Izumi keeps it in the notes source of the company.
 - A rejected proposal: no note is created and it does not appear in search. The proposer sees the reason.
 - A withdrawn proposal: the proposer gave up. Nobody can approve it any more.
-- An expired proposal: a proposal is valid for 30 days. The worker checks once an hour, sets the status **Expired** on every proposal past its deadline and writes one `proposal.expire` row per proposal in the [Access log](/en/admin/access-log) (from the code).
+- An expired proposal: a proposal is valid for 30 days. The worker checks once an hour, sets the status **Expired** on every proposal past its deadline and writes one `proposal.expire` row per proposal in the [Access log](/en/admin/access-log).
 
 Approved and rejected proposals stay visible in the queue under the statuses **Approved**, **Rejected** and **All**.
 
 ## Limits
 
 - A proposal is valid for 30 days, the deadline is visible in the **Expires in** column.
-- Izumi does not send email about proposals. The editor sees only the number next to **Review queue**, and the proposer sees the outcome when they open their proposal (there is no mail sending in the code).
-- An approved note cannot be deleted from the **Documents** list or from the document page. Only the whole notes source can be deleted on the **Sources** page, which deletes all approved notes of the company (from the code, see [Deletion and retention](/en/admin/deletion)).
+- Izumi does not send email about proposals. The editor sees only the number next to **Review queue**, and the proposer sees the outcome when they open their proposal.
+- An approved note cannot be deleted from the **Documents** list or from the document page. Only the whole notes source can be deleted on the **Sources** page, which deletes all approved notes of the company (see [Deletion and retention](/en/admin/deletion)).
 - Proposals are created by an AI tool through the MCP tool `propose_note`, there is no other way to create a proposal.
 
 ## Troubleshooting

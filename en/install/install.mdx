@@ -3,7 +3,7 @@ title: "Install"
 description: "Install Izumi on your server."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21: live on a throwaway stack (a new, empty Docker stack on a Mac, arm64, Docker Desktop with 8 GB, address `http://localhost:18080`), and the variables and service names also against the code and production (read only, no values).
+Applies to Izumi 0.10.1.
 
 All commands run in the install directory unless a step says otherwise. Before you start, check the [Requirements](/en/install/requirements).
 
@@ -13,7 +13,7 @@ Put the release in a directory called `team-brain`, for example `/opt/team-brain
 
 ```
 cd /opt/team-brain
-docker build -t team-brain:0.5.7 .
+docker build -t team-brain:0.10.1 .
 ```
 
 ## The .env file
@@ -47,7 +47,7 @@ All configuration is in the `.env` file in the install directory. Both `docker c
     `set_role` writes one password into its own `TB_*_PASSWORD` line and into the `CHANGE_ME` of the matching `DATABASE_URL_*`. Base64 and hex values contain no `|` or `&`, so `sed` takes them as they are.
   </Step>
   <Step title="Set the address and the version">
-    In `.env` set `TB_PUBLIC_URL` (the address people open, for example `https://brain.example.com`, must be `https` except for `localhost`, `127.0.0.1` and `[::1]`), `TB_PUBLIC_HOST` (the same host) and `TB_IMAGE_TAG=0.5.7` (the `.env.example` file of release 0.5.7 has `TB_IMAGE_TAG=0.4.0`, so always set this value). For HTTPS in front of the app see [TLS](/en/install/tls).
+    In `.env` set `TB_PUBLIC_URL` (the address people open, for example `https://brain.example.com`, must be `https` except for `localhost`, `127.0.0.1` and `[::1]`), `TB_PUBLIC_HOST` (the same host) and `TB_IMAGE_TAG=0.10.1` (the `.env.example` file may hold an older tag, so always set this value). For HTTPS in front of the app see [TLS](/en/install/tls).
   </Step>
 </Steps>
 
@@ -62,7 +62,7 @@ All configuration is in the `.env` file in the install directory. Both `docker c
 | Variable | Required | Meaning |
 |---|---|---|
 | `TB_IMAGE` | no | Image name without a tag (default `team-brain`). |
-| `TB_IMAGE_TAG` | set it | The version the stack runs, for example `0.5.7`. `./tb upgrade` rewrites it. Empty: compose uses the tag `local` and builds a new image from the directory instead of running yours. |
+| `TB_IMAGE_TAG` | set it | The version the stack runs, for example `0.10.1`. `./tb upgrade` rewrites it. Empty: compose uses the tag `local` and builds a new image from the directory instead of running yours. |
 | `TB_PUBLIC_URL` | yes | The address people open. Must be `https` except for `localhost`, `127.0.0.1` and `[::1]`. |
 | `TB_PUBLIC_HOST` | yes | The host from `TB_PUBLIC_URL`, exactly as clients send it in the Host header (with `:port` when the port is not 80 or 443). It is also the allow list of names for `/mcp` and the name Caddy requests a certificate for. |
 | `TB_HTTP_PORT` | no | The app port on the server (default `8080`, on all interfaces). With a proxy set `127.0.0.1:8080`. |
@@ -97,6 +97,7 @@ All configuration is in the `.env` file in the install directory. Both `docker c
 | `TZ` | no | Time zone for the backup hour (default `Europe/Belgrade`). |
 | `TB_PROPOSAL_EXPIRY_MS` | no | How often the worker voids expired proposals (default one hour). |
 | `TB_AUDIT_PURGE_MS` | no | How often the worker deletes access records older than the retention period (default one day). |
+| `TB_HISTORY_PRUNE_MS` | no | How often the worker prunes earlier document versions (default one day). |
 | `TB_RETENTION_MIN_DAYS`, `TB_RETENTION_MAX_DAYS` | no | Narrow the range of days for the retention period (default 30 and 3650). |
 | `TB_LOG_LEVEL` | no | `trace`, `debug`, `info` (default), `warn` or `error`. |
 
@@ -119,7 +120,7 @@ In the shell, not in `.env`, you set: `TB_COMPOSE_PROJECT` (the compose project 
     `docker compose up -d` starts `db`, runs `migrate`, then starts `app`, `worker`, `embedder` and `backup`. With a proxy add `--profile proxy`. At the first start the embedder downloads the bge-m3 model (about 2.2 GB) from `huggingface.co` into the model volume, which takes a few minutes.
   </Step>
   <Step title="Wait for readiness">
-    `/readyz` answers 503 until the database, the schema, the embedder and the worker heartbeat are fine, then 200 with `"ok":true`. The response body has `checks` for `db`, `schema`, `embedder` and `worker`. In production it looks like this:
+    `/readyz` answers 503 until the database, the schema, the embedder and the worker heartbeat are fine, then 200 with `"ok":true`. The response body has `checks` for `db`, `schema`, `embedder` and `worker`. A ready instance answers like this:
 
     ```
     {"ok":true,"checks":{"db":true,"schema":true,"embedder":true,"worker":true}}

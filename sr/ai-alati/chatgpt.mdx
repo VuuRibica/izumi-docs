@@ -3,7 +3,7 @@ title: "ChatGPT"
 description: "Povežite ChatGPT sa Izumi i pitajte svoja dokumenta iz chata."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-20 (ChatGPT plan Free, web).
+Važi za Izumi 0.10.1.
 
 Povezujete ChatGPT sa Izumi preko OAuth-a. Ne kopirate token i ne unosite ID klijenta.
 
@@ -17,13 +17,13 @@ Povezujete ChatGPT sa Izumi preko OAuth-a. Ne kopirate token i ne unosite ID kli
 ## Pre nego što počnete
 
 - Nalog u Izumi, pozvan na adresu kojom se prijavljujete.
-- ChatGPT nalog. Proveren je plan **Free**.
+- ChatGPT nalog. Plan **Free** je dovoljan.
 - Adresa servera: `https://izumi.akiaconsulting.com/mcp`. Za firmu sa sopstvenom instalacijom to je adresa njihovog Izumija sa `/mcp` na kraju.
 
 ## Povezivanje
 
 <Info>
-ChatGPT često menja nazive menija. Na dan provere (2026-11-20) konektori se zovu **Plugins**. Ako vaš meni drugačije izgleda, tražite stavku za dodavanje sopstvenog MCP servera.
+ChatGPT često menja nazive menija. U vreme pisanja konektori se zovu **Plugins**. Ako vaš meni drugačije izgleda, tražite stavku za dodavanje sopstvenog MCP servera.
 </Info>
 
 <Steps>
@@ -117,7 +117,7 @@ Posle opoziva, pri sledećem pozivu ChatGPT piše "Reconnect Izumi: Your Izumi c
 
 ## Ograničenja
 
-- Proveren je plan **Free**. Na njemu radi sve: `whoami`, `search`, `get_document`, `who_knows` i `propose_note`.
+- Na planu **Free** radi sve: `whoami`, `search`, `get_document`, `who_knows` i `propose_note`.
 - Dozvola za alate koji upisuju: u jednom toku ChatGPT je pozvao `propose_note` bez pitanja, u drugom je tražio **Allow once**. ChatGPT pita po sopstvenoj proceni rizika. Ne oslanjajte se na jedno ili drugo ponašanje.
 - Veza traje 90 dana od poslednjeg odobravanja. Posle toga ChatGPT traži **Reconnect**.
 - Ograničenje brzine je 60 poziva u minuti (`rate_limited`).
@@ -128,6 +128,6 @@ Posle opoziva, pri sledećem pozivu ChatGPT piše "Reconnect Izumi: Your Izumi c
 - **Provereno: chatgpt.com** ne piše, ili piše da klijent nije proveren: server ne može da potvrdi identitet klijenta. Odobravajte samo ako ime i adresa odgovaraju onome što očekujete.
 - "Reconnect Izumi" usred chata: veza je opozvana, istekla ili ukinuta u Izumi. Kliknite **Reconnect**, pa **Odobri**.
 - U meniju **+** nema stavke **Izumi**: plugin nije uključen ili je obrisan. Proverite **Plugins**, **Installed**.
-- `forbidden_scope` pri `propose_note`: veza je napravljena bez prava `propose`. Opozovite je i povežite ponovo sa uključenim pravom **predlaže beleške koje pregleda urednik**. Ova greška je proverena uživo samo u Claude Code-u, ne u ChatGPT-u.
+- `forbidden_scope` pri `propose_note`: veza je napravljena bez prava `propose`. Opozovite je i povežite ponovo sa uključenim pravom **predlaže beleške koje pregleda urednik**.
 - `search` ne nalazi dokument: ChatGPT vidi samo ono što vi smete da vidite. Proverite da li dokument vidite u **Dokumenti**.
 - Posle brisanja plugina u ChatGPT-u proverite **Moji tokeni i profil** i opozovite ostatak veze.

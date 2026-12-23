@@ -3,7 +3,7 @@ title: "Monitoring"
 description: "What to watch and how."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21: `./tb status` and `/metrics` live on a throwaway stack, and `/healthz`, `/readyz` and `/metrics` without a token also on production.
+Applies to Izumi 0.10.1.
 
 Izumi has two public health checks, a list of metrics for Prometheus, the `./tb status` command and a status block in the app. Nothing is sent outside the server.
 
@@ -17,7 +17,7 @@ curl -s https://brain.example.com/healthz
 curl -s https://brain.example.com/readyz
 ```
 
-On production: `/healthz` returns 200, and `/readyz` returns `{"ok":true,"checks":{"db":true,"schema":true,"embedder":true,"worker":true}}`.
+A healthy instance returns 200 on `/healthz`, and on `/readyz` `{"ok":true,"checks":{"db":true,"schema":true,"embedder":true,"worker":true}}`.
 
 ## Metrics (/metrics)
 
@@ -25,7 +25,6 @@ On production: `/healthz` returns 200, and `/readyz` returns `{"ok":true,"checks
 
 - Without `TB_METRICS_TOKEN` set: 404 (the same as an unknown address).
 - Without the header or with a wrong token: 401, and it counts as a failed token check (`tb_auth_failures_total`). When the gate is full, the answer is 429.
-- Production has a token: a call without the header returns 401.
 - The response carries no company name, person, title or path.
 
 Some of the metrics:

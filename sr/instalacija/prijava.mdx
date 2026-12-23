@@ -3,7 +3,7 @@ title: "Prijava (Google, Entra)"
 description: "Podesite prijavu preko Google ili Microsoft naloga."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21 (kod i produkcija, samo čitanje).
+Važi za Izumi 0.10.1.
 
 Izumi nema lozinke. Ljudi se prijavljuju Google ili Microsoft (Entra ID) nalogom. Ovde podešavate te dve prijave na serveru. Prijava za čitanje dokumenata iz Drive-a ili SharePoint-a je druga stvar: nju podešavate u [Konektorima](/sr/instalacija/konektori).
 
@@ -18,7 +18,7 @@ Izumi nema lozinke. Ljudi se prijavljuju Google ili Microsoft (Entra ID) nalogom
   <img src="/images/sr/sign-in/01-sign-in-page.png" alt="Izumi, stranica prijave sa dva provajdera, Google i Microsoft Entra" />
 </Frame>
 
-Slika je stranica prijave produkcije, gde su podešeni Google i Microsoft Entra. Microsoft pločica je namerno tamna.
+Na slici su podešeni Google i Microsoft Entra. Microsoft pločica je namerno tamna.
 
 ## Google
 
@@ -75,8 +75,8 @@ Na **Moji tokeni i profil** odeljak **Povezani nalozi** prikazuje Microsoft nalo
 </Frame>
 ## Ograničenja
 
-- Prijava Microsoft nalogom je proverena uživo na Izumiju 0.5.8, 2026-11-21, na probnom tenantu sa registracijom aplikacije za jedan tenant: admin i dva člana su se prijavili iz pozivnica, kasnija pozivnica je radila, a odjava vraća na stranicu za prijavu. Nije proveravano uživo: podrazumevano podešavanje `organizations` i odbijanje ličnog Microsoft naloga (pravilo samog Microsofta za radne naloge). Prođite tok jednom na svom tenantu pre nego što ga ponudite firmi.
-- Odjava iz Izumija ne odjavljuje vas sa Microsofta. Od Izumija 0.5.9 dugme Microsoft uvek otvara Microsoftov izbor naloga ("Pick an account"), pa se poslednji nalog više ne prijavljuje tiho. Proveravano uživo na 0.5.9, 2026-11-21: posle odjave iz Izumija dugme je prikazalo izbor naloga, a nalog je i dalje bio označen kao "Signed in". Na deljenom računaru sledeća osoba bira ili dodaje svoj nalog; da biste završili samu Microsoft sesiju, odjavite se i sa Microsofta ili koristite privatni prozor.
+- Uz registraciju aplikacije za jedan tenant, upišite GUID tog tenanta u `TB_OIDC_ENTRA_TENANT`.
+- Odjava iz Izumija ne odjavljuje vas sa Microsofta. Od Izumija 0.5.9 dugme Microsoft uvek otvara Microsoftov izbor naloga ("Pick an account"), pa se poslednji nalog više ne prijavljuje tiho. Na deljenom računaru sledeća osoba bira ili dodaje svoj nalog; da biste završili samu Microsoft sesiju, odjavite se i sa Microsofta ili koristite privatni prozor.
 - Aplikacija nema prijavu lozinkom ni drugi provajder.
 
 ## Rešavanje problema

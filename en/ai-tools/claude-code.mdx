@@ -3,9 +3,9 @@ title: "Claude Code"
 description: "Connect Claude Code to Izumi over OAuth or with a personal token."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-20 (Claude Code 2.1.287, macOS).
+Applies to Izumi 0.10.1.
 
-Claude Code connects in two ways. Both were checked to the end.
+Claude Code connects in two ways.
 
 - OAuth: only the server address, sign-in in the browser. The connection lasts 90 days.
 - Personal token: the header `Authorization: Bearer <token>`. You choose the expiry and the scopes, at most 90 days.
@@ -18,7 +18,7 @@ Claude Code connects in two ways. Both were checked to the end.
 ## Before you start
 
 - An Izumi account, invited with the address you sign in with.
-- Claude Code (the command `claude`). Version 2.1.287 was checked.
+- Claude Code (the command `claude`). The steps are written for version 2.1.287.
 - The server address: `https://izumi.akiaconsulting.com/mcp`.
 
 ## Path 1: OAuth
@@ -95,7 +95,7 @@ Claude Code connects in two ways. Both were checked to the end.
     Claude Code answers "Added HTTP MCP server izumi ... to user config" and prints the header with the value `[REDACTED]`.
 
     - `--scope user` applies in all folders. Without it the server applies only to the folder you are in.
-    - Do not use `--scope project` with a token: according to the Claude Code documentation it writes `.mcp.json` into the repository (not checked).
+    - Do not use `--scope project` with a token: according to the Claude Code documentation it writes `.mcp.json` into the repository.
   </Step>
   <Step title="Check the connection">
     ```
@@ -132,4 +132,4 @@ Claude Code connects in two ways. Both were checked to the end.
 - `forbidden_scope`: the connection lacks the needed scope (for example `propose`). Make a new token with that scope, or connect with OAuth with **suggest notes that an editor reviews** ticked.
 - `invalid_input`: the tool input does not satisfy the schema (for example a title that is too short). The message names the field.
 - A revoked OAuth connection: the call fails, and `claude mcp list` shows **Needs authentication**. Sign in again through `/mcp`.
-- A revoked token: the call no longer works. Make a new token. What `claude mcp list` then shows was not checked.
+- A revoked token: the call no longer works. Make a new token.

@@ -3,7 +3,7 @@ title: "Running offline"
 description: "Install in a network without internet access."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-21 (from the code, nothing run).
+Applies to Izumi 0.10.1.
 
 Izumi has no telemetry, no update check and no call to any Akia service. Documents, text chunks, vectors, access records, keys and backups stay on the server. This page lists the only outside calls and how to set a server up without internet.
 
@@ -34,7 +34,7 @@ Prepare the model and the images on a machine with internet and the same CPU arc
     Build the image and run the install once until `/readyz` is 200 (the embedder has then downloaded the model). Then export the images and the model volume:
 
     ```
-    docker save team-brain:0.5.7 pgvector/pgvector:0.8.7-pg18-bookworm ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.4 caddy:2.11.6 node:22.23.4-bookworm-slim | gzip > tb-images.tar.gz
+    docker save team-brain:0.10.1 pgvector/pgvector:0.8.7-pg18-bookworm ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.4 caddy:2.11.6 node:22.23.4-bookworm-slim | gzip > tb-images.tar.gz
     docker run --rm -v team-brain_embed-models:/data:ro -v "$PWD:/out" pgvector/pgvector:0.8.7-pg18-bookworm tar czf /out/tb-models.tar.gz -C /data .
     ```
   </Step>

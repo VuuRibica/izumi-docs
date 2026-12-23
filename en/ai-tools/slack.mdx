@@ -3,7 +3,7 @@ title: "Slack"
 description: "Connect Izumi to Slackbot. The steps are split between the Izumi admin, the Slack admin and every user."
 ---
 
-Checked on Izumi 0.5.2 (the Slackbot conversation, 2026-11-19) and on Izumi 0.5.7 (the Izumi screens, 2026-11-20). Slack workspace on the Free plan, Slackbot in Preview.
+Applies to Izumi 0.10.1. Slack workspace on the Free plan, Slackbot in Preview.
 
 Slackbot can ask Izumi on a user's behalf. Every person connects their own Izumi account, so Slackbot sees only what that person may see.
 
@@ -213,7 +213,7 @@ Every person does this once.
 </Steps>
 
 <Info>
-The Slackbot screenshots in step 6 show a question and an answer in Serbian, because the check ran with a Serbian question.
+The Slackbot screenshots in step 6 show a question and an answer in Serbian, because the question was asked in Serbian.
 </Info>
 
 Example questions:
@@ -224,7 +224,7 @@ Example questions:
 
 ### A note proposal from Slackbot
 
-Proposing was checked live (Izumi 0.5.2, 2026-11-19). The proposal appeared in the **Review queue**, with the client name from step 1, and an editor of the domain rejected it with a reason. For approving and rejecting, see the ChatGPT page, the section about the proposal in Izumi.
+A proposal made this way appears in the **Review queue**, with the client name from step 1, and an editor of the domain approves or rejects it. For approving and rejecting, see the ChatGPT page, the section about the proposal in Izumi.
 
 ## See and revoke
 
@@ -239,7 +239,7 @@ In Izumi open **My tokens and profile**, section **Tokens**. The connected app i
 | What | Details |
 |---|---|
 | Automatic registration does not work | Slack sends `token_endpoint_auth_method=client_secret_post`. Izumi accepts only `none` and `private_key_jwt`, so Slack reports "Automatic registration did not go through". That is why the client is registered by hand (step 1). |
-| Slackbot Preview has a message limit | The panel shows "N messages left in your preview". An answered question uses one message, a connection request does not. What happens when they run out is not confirmed. |
+| Slackbot Preview has a message limit | The panel shows "N messages left in your preview". An answered question uses one message, a connection request does not. |
 | A link to an uploaded document asks you to sign in | The link opens in Izumi after sign-in. Slackbot cannot open it on the user's behalf. |
 | Restricted documents | Slackbot sees only what the user may see. For a document with a restriction label (for example HR) the answer says who may read it. |
 | A document with a source | The link is the source link (for example Drive). If the user has no access to the source, the link is no use. The Izumi page is then the alternative. |

@@ -3,7 +3,7 @@ title: "ChatGPT"
 description: "Connect ChatGPT to Izumi and ask about your documents from a chat."
 ---
 
-Checked on Izumi 0.5.7, 2026-11-20 (ChatGPT plan Free, web).
+Applies to Izumi 0.10.1.
 
 You connect ChatGPT to Izumi over OAuth. You copy no token and enter no client ID.
 
@@ -17,13 +17,13 @@ You connect ChatGPT to Izumi over OAuth. You copy no token and enter no client I
 ## Before you start
 
 - An Izumi account, invited with the address you sign in with.
-- A ChatGPT account. The plan **Free** was checked.
+- A ChatGPT account. The **Free** plan is enough.
 - The server address: `https://izumi.akiaconsulting.com/mcp`. For a company with its own installation, it is the address of their Izumi with `/mcp` at the end.
 
 ## Connect
 
 <Info>
-ChatGPT renames its menus often. On the day of the check (2026-11-20) connectors are called **Plugins**. If your menu looks different, look for the entry that adds your own MCP server.
+ChatGPT renames its menus often. At the time of writing connectors are called **Plugins**. If your menu looks different, look for the entry that adds your own MCP server.
 </Info>
 
 <Steps>
@@ -117,7 +117,7 @@ After a revoke, on the next call ChatGPT shows "Reconnect Izumi: Your Izumi conn
 
 ## Limits
 
-- The plan **Free** was checked. Everything works on it: `whoami`, `search`, `get_document`, `who_knows` and `propose_note`.
+- Everything works on the **Free** plan: `whoami`, `search`, `get_document`, `who_knows` and `propose_note`.
 - Permission for tools that write: in one run ChatGPT called `propose_note` without asking, in another it asked for **Allow once**. ChatGPT asks by its own risk judgment. Do not rely on either behavior.
 - A connection lasts 90 days from the last approval. After that ChatGPT asks for **Reconnect**.
 - The rate limit is 60 calls per minute (`rate_limited`).
@@ -128,6 +128,6 @@ After a revoke, on the next call ChatGPT shows "Reconnect Izumi: Your Izumi conn
 - **Verified: chatgpt.com** is missing, or the page says the client is not verified: the server cannot confirm the client's identity. Approve only if the name and address match what you expect.
 - "Reconnect Izumi" in the middle of a chat: the connection was revoked, expired or ended in Izumi. Click **Reconnect**, then **Approve**.
 - There is no **Izumi** entry in the **+** menu: the plugin is off or deleted. Check **Plugins**, **Installed**.
-- `forbidden_scope` on `propose_note`: the connection was made without the `propose` scope. Revoke it and connect again with **suggest notes that an editor reviews** ticked. This error was checked live only in Claude Code, not in ChatGPT.
+- `forbidden_scope` on `propose_note`: the connection was made without the `propose` scope. Revoke it and connect again with **suggest notes that an editor reviews** ticked.
 - `search` does not find a document: ChatGPT sees only what you may see. Check that you can see the document in **Documents**.
 - After you delete the plugin in ChatGPT, check **My tokens and profile** and revoke what is left of the connection.

@@ -3,7 +3,7 @@ title: "OAuth za MCP klijente"
 description: "Uključite OAuth da se AI alati povežu samo adresom."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21 (kod i produkcija, samo čitanje).
+Važi za Izumi 0.10.1.
 
 Sa uključenim OAuth-om ChatGPT, claude.ai i Claude Code povezuju se na `<TB_PUBLIC_URL>/mcp` bez ličnog tokena. Osoba se prijavi u Izumi u pregledaču, odobri klijenta na Izumi stranici pristanka i klijent dobija OAuth token koji radi kao ta osoba. Opseg je `read` i, kad osoba to štiklira, `propose`. Izumi je sam svoj server za autorizaciju. Koraci za svaki klijent su u kartici AI alati: [Pregled](/sr/ai-alati/pregled).
 
@@ -23,7 +23,7 @@ Postavite ih u `.env`, pa `docker compose up -d`.
 | `TB_OAUTH_CIMD` | `on` | Čita se samo uz `TB_OAUTH=on`. Klijent čiji je `client_id` adresa na `claude.ai` ili `chatgpt.com` prepoznaje se po dokumentu sa metapodacima na toj adresi (CIMD). `off` za zatvoren izlaz. |
 | `TB_OAUTH_DCR` | `on` | Čita se samo uz `TB_OAUTH=on`. Dinamička registracija klijenata na `/oauth/register`: klijent bez CIMD dokumenta, ili bilo koji klijent kad je CIMD isključen, registruje se sam. Stranica pristanka takvog klijenta označava kao neproverenog. |
 
-## Šta server poziva i kada (iz koda)
+## Šta server poziva i kada
 
 - Samo uz `TB_OAUTH=on` i `TB_OAUTH_CIMD` uključen, i samo kad klijent čiji je `client_id` adresa na `claude.ai` ili `chatgpt.com` započne povezivanje, server preuzima dokument sa metapodacima tog klijenta i JWKS koji dokument navodi.
 - Nijedan drugi host se nikad ne poziva: dva hosta su fiksirana u kodu.
@@ -34,7 +34,7 @@ Postavite ih u `.env`, pa `docker compose up -d`.
 
 ## Proverite da radi
 
-Produkcija ima OAuth uključen. Ove adrese su javne i ne traže prijavu:
+Kad je OAuth uključen, ove adrese su javne i ne traže prijavu:
 
 ```
 curl -s https://brain.example.com/.well-known/oauth-authorization-server
@@ -87,14 +87,14 @@ Za klijenta koji ne podržava ni CIMD ni DCR, ili kad su oba isključena, regist
 - Zajednički ključ za celu firmu nije podržan: svaka osoba povezuje svog klijenta i odobrava ga sopstvenom prijavom, a veza čita samo ono što ta osoba čita.
 - ChatGPT može da predlaže beleške preko `propose_note` i na planu Free. Business ili Enterprise radni prostor nije potreban.
 - Odobravanje klijenata za celu kompaniju preko administratora provajdera identiteta (Enterprise-Managed Authorization) stiže kasnije.
-- Sama Entra prijava je proverena uživo na Izumiju 0.5.8 (2026-11-21, vidi [Prijava](/sr/instalacija/prijava)). Povezivanje preko OAuth-a kao osoba koja se prijavila Microsoftom proveravano je uživo na Izumiju 0.5.9, 2026-11-21, sa Claude Code: stranica odobravanja je prikazala ime prijavljene osobe (admin kompanije koji se prijavio Microsoftom), posle Approve se token pojavio na My tokens and profile kao povezana aplikacija sa `read` i `propose`, a Revoke ga je uklonio. Nije proveravano uživo: claude.ai i ChatGPT kao osoba prijavljena Microsoftom. Probajte jednom sa svojom aplikacijom pre nego što se OAuth ponudi firmi sa Microsoft 365.
-- Veza traje 90 dana od poslednjeg odobravanja, pa klijent traži novo povezivanje. Refresh token klijenta važi 30 dana: klijent koji se 30 dana ne koristi mora da se poveže ponovo ranije (iz koda).
+- Povezivanje preko OAuth-a radi i za osobu koja se u Izumi prijavljuje Microsoftom, vidi [Prijava](/sr/instalacija/prijava).
+- Veza traje 90 dana od poslednjeg odobravanja, pa klijent traži novo povezivanje. Refresh token klijenta važi 30 dana: klijent koji se 30 dana ne koristi mora da se poveže ponovo ranije.
 
 ## Rešavanje problema
 
 | Šta vidite | Šta proveriti |
 |---|---|
-| Aplikacija ne startuje sa `TB_OAUTH=on`, log kaže `TB_OAUTH=on needs an https TB_PUBLIC_URL`, `... without a path`, `... needs TB_PUBLIC_URL` ili `... needs TB_MASTER_KEY` (iz koda) | `TB_PUBLIC_URL` mora biti `https` bez putanje, i `TB_MASTER_KEY` mora postojati. `TB_OAUTH` mora biti tačno `on` ili `off`. |
+| Aplikacija ne startuje sa `TB_OAUTH=on`, log kaže `TB_OAUTH=on needs an https TB_PUBLIC_URL`, `... without a path`, `... needs TB_PUBLIC_URL` ili `... needs TB_MASTER_KEY` | `TB_PUBLIC_URL` mora biti `https` bez putanje, i `TB_MASTER_KEY` mora postojati. `TB_OAUTH` mora biti tačno `on` ili `off`. |
 | Klijent javlja `invalid_client` | CIMD poziv nije uspeo (zatvorena mreža, ili adresa nije na `claude.ai` ili `chatgpt.com`). Uključite DCR ili registrujte klijenta unapred. |
 | Povezani klijent odjednom traži novo povezivanje | Nije korišćen 30 dana (refresh token ističe) ili je prošlo 90 dana od odobravanja. Takođe: Svako osvežavanje daje klijentu novi refresh token. Ako se već iskorišćen (rotiran) refresh token ponovo pojavi, cela veza se prekida i osoba povezuje klijenta iznova. Ili je veza opozvana na strani **Moji tokeni i profil**. |
 | Posle promene `TB_MASTER_KEY` povezivanje pada | Pokrenite `./tb admin oauth rotate-keys --reset` i restartujte `app`. |

@@ -3,7 +3,7 @@ title: "Instalacija"
 description: "Instalirajte Izumi na svoj server."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21: uživo na probnom steku (novi, prazan Docker stek na Mac računaru, arm64, Docker Desktop sa 8 GB, adresa `http://localhost:18080`), a promenljive i imena servisa i prema kodu i produkciji (samo čitanje, bez vrednosti).
+Važi za Izumi 0.10.1.
 
 Sve komande rade u instalacionom direktorijumu osim ako korak kaže drugačije. Pre početka proverite [Zahteve](/sr/instalacija/zahtevi).
 
@@ -13,7 +13,7 @@ Stavite izdanje u direktorijum koji se zove `team-brain`, na primer `/opt/team-b
 
 ```
 cd /opt/team-brain
-docker build -t team-brain:0.5.7 .
+docker build -t team-brain:0.10.1 .
 ```
 
 ## Fajl .env
@@ -47,7 +47,7 @@ Celo podešavanje je u fajlu `.env` u instalacionom direktorijumu. Čitaju ga i 
     `set_role` upisuje jednu lozinku u svoj red `TB_*_PASSWORD` i u `CHANGE_ME` odgovarajućeg `DATABASE_URL_*`. Base64 i hex vrednosti nemaju `|` ni `&`, pa ih `sed` uzima kakve jesu.
   </Step>
   <Step title="Postavite adresu i verziju">
-    U `.env` postavite `TB_PUBLIC_URL` (adresa koju ljudi otvaraju, na primer `https://brain.example.com`, mora biti `https` osim za `localhost`, `127.0.0.1` i `[::1]`), `TB_PUBLIC_HOST` (isti host) i `TB_IMAGE_TAG=0.5.7` (fajl `.env.example` izdanja 0.5.7 ima `TB_IMAGE_TAG=0.4.0`, pa ovu vrednost uvek postavite). Za HTTPS ispred aplikacije vidi [TLS](/sr/instalacija/tls).
+    U `.env` postavite `TB_PUBLIC_URL` (adresa koju ljudi otvaraju, na primer `https://brain.example.com`, mora biti `https` osim za `localhost`, `127.0.0.1` i `[::1]`), `TB_PUBLIC_HOST` (isti host) i `TB_IMAGE_TAG=0.10.1` (u fajlu `.env.example` može stajati starija oznaka, pa ovu vrednost uvek postavite). Za HTTPS ispred aplikacije vidi [TLS](/sr/instalacija/tls).
   </Step>
 </Steps>
 
@@ -62,7 +62,7 @@ Celo podešavanje je u fajlu `.env` u instalacionom direktorijumu. Čitaju ga i 
 | Promenljiva | Obavezno | Značenje |
 |---|---|---|
 | `TB_IMAGE` | ne | Ime slike bez oznake (podrazumevano `team-brain`). |
-| `TB_IMAGE_TAG` | podesite | Verzija koju stek pokreće, na primer `0.5.7`. `./tb upgrade` je prepisuje. Prazno: compose koristi oznaku `local` i gradi novu sliku iz direktorijuma umesto da pokrene vašu. |
+| `TB_IMAGE_TAG` | podesite | Verzija koju stek pokreće, na primer `0.10.1`. `./tb upgrade` je prepisuje. Prazno: compose koristi oznaku `local` i gradi novu sliku iz direktorijuma umesto da pokrene vašu. |
 | `TB_PUBLIC_URL` | da | Adresa koju ljudi otvaraju. Mora biti `https` osim za `localhost`, `127.0.0.1` i `[::1]`. |
 | `TB_PUBLIC_HOST` | da | Host iz `TB_PUBLIC_URL`, tačno kako ga klijenti šalju u Host zaglavlju (sa `:port` kad port nije 80 ili 443). Ujedno je lista dozvoljenih imena za `/mcp` i ime za koje Caddy traži sertifikat. |
 | `TB_HTTP_PORT` | ne | Port aplikacije na serveru (podrazumevano `8080`, na svim interfejsima). Sa proksijem postavite `127.0.0.1:8080`. |
@@ -97,6 +97,7 @@ Celo podešavanje je u fajlu `.env` u instalacionom direktorijumu. Čitaju ga i 
 | `TZ` | ne | Vremenska zona za sat backupa (podrazumevano `Europe/Belgrade`). |
 | `TB_PROPOSAL_EXPIRY_MS` | ne | Koliko često worker poništava istekle predloge (podrazumevano jedan sat). |
 | `TB_AUDIT_PURGE_MS` | ne | Koliko često worker briše zapise o pristupu stariji od roka čuvanja (podrazumevano jedan dan). |
+| `TB_HISTORY_PRUNE_MS` | ne | Koliko često radnik čisti ranije verzije dokumenata (podrazumevano jedan dan). |
 | `TB_RETENTION_MIN_DAYS`, `TB_RETENTION_MAX_DAYS` | ne | Sužavaju raspon dana za rok čuvanja (podrazumevano 30 i 3650). |
 | `TB_LOG_LEVEL` | ne | `trace`, `debug`, `info` (podrazumevano), `warn` ili `error`. |
 
@@ -119,7 +120,7 @@ U ljusci, ne u `.env`, postavljate: `TB_COMPOSE_PROJECT` (compose projekat za `.
     `docker compose up -d` pokreće `db`, izvrši `migrate`, pa pokreće `app`, `worker`, `embedder` i `backup`. Uz proksi dodajte `--profile proxy`. Pri prvom startu embedder preuzima model bge-m3 (oko 2,2 GB) sa `huggingface.co` u volumen modela, što traje nekoliko minuta.
   </Step>
   <Step title="Sačekajte spremnost">
-    `/readyz` odgovara 503 dok baza, šema, embedder i otkucaj workera nisu u redu, pa 200 sa `"ok":true`. Telo odgovora ima `checks` za `db`, `schema`, `embedder` i `worker`. Na produkciji izgleda ovako:
+    `/readyz` odgovara 503 dok baza, šema, embedder i otkucaj workera nisu u redu, pa 200 sa `"ok":true`. Telo odgovora ima `checks` za `db`, `schema`, `embedder` i `worker`. Spremna instalacija odgovara ovako:
 
     ```
     {"ok":true,"checks":{"db":true,"schema":true,"embedder":true,"worker":true}}

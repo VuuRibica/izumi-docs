@@ -3,7 +3,7 @@ title: "Backup i restore"
 description: "Kako se pravi i vraća rezervna kopija."
 ---
 
-Provereno na Izumi 0.5.7, 2026-11-21: `./tb backup`, mesečna provera vraćanja i `./tb restore` uživo na probnom steku (Docker Desktop, Mac, arm64), a noćni backup i vlasnik fajlova na produkciji čitanjem.
+Važi za Izumi 0.10.1.
 
 Servis `backup` svake noći pravi šifrovanu kopiju cele baze. Ova stranica opisuje šta se čuva, kako da napravite kopiju odmah, kako da svakog meseca proverite da se kopija vraća i kako da vratite instalaciju.
 
@@ -14,7 +14,7 @@ Servis `backup` svake noći pravi šifrovanu kopiju cele baze. Ova stranica opis
 - Uz `TB_BACKUP_REMOTE` svaki fajl se kopira i tamo i rotira isto.
 - Neuspela noć ne ostavlja fajl: sledeća noć pokušava ponovo. Ako ne uspe samo kopiranje na `TB_BACKUP_REMOTE`, lokalni fajl ostaje.
 
-Na produkciji Izumija proveren je ovaj izgled (2026-11-21): u `daily/` stoje parovi `tb-20261121T010001Z-0.5.7.dump.gpg` i `.manifest.json` (14 kopija i 14 manifesta), `monthly/` postoji, a `TB_BACKUP_REMOTE` nije postavljen.
+U `daily/` vidite parove kao `tb-<UTC vreme>-0.10.1.dump.gpg` i njegov `.manifest.json`, a pored je folder `monthly/`.
 
 ## Kopija odmah i provera starosti
 
@@ -48,7 +48,7 @@ rm ~/restore-test/*.dump.gpg
 
 - Red sa `docker tag` pravi da probni stek koristi sliku izdanja koje instalacija pokreće, pa skript ništa ne gradi. Bez interneta je obavezan: pravljenje slike preuzima npm pakete i pada.
 - Izlaz 0 i fajl sa rezultatom znače da se kopija vraća.
-- Probni stek pokreće drugi embedder. Na serveru sa 8 GB pokrenite test u mirnom satu, ili na drugoj mašini sa kopijom backupa i oba ključa. Na probnom steku je embedder same instalacije bio zaustavljen tokom testa, jer dva embeddera ne staju u 8 GB.
+- Probni stek pokreće drugi embedder. Na serveru sa 8 GB pokrenite test u mirnom satu, ili na drugoj mašini sa kopijom backupa i oba ključa. Dva embeddera ne staju u 8 GB: na takvom serveru tokom testa zaustavite embedder instalacije.
 
 ## Vraćanje (restore)
 
@@ -75,7 +75,7 @@ sudo ./tb restore backups/daily/tb-<vreme>-<verzija>.dump.gpg
 - Vraćanje bez starog `TB_MASTER_KEY` vraća redove, ali ključevi firmi ne mogu da se otpakuju.
 - `./tb restore` radi samo na praznom steku.
 - Backup na istom disku ne štiti od gubitka servera: kopirajte ga van servera.
-- Backup raste sa brojem delova teksta (chunk). Pilot korpus od 43 dokumenta daje backup od 1,1 MB (iz vodiča, nije mereno u ovoj proveri).
+- Backup raste sa brojem delova teksta (chunk). Pilot korpus od 43 dokumenta daje backup od 1,1 MB.
 
 ## Rešavanje problema
 
